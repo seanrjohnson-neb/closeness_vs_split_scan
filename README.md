@@ -32,8 +32,8 @@ Requirements:
 The build needs network access to GitHub, PyPI and crates.io; the download needs Zenodo.
 
 ```bash
-git clone https://github.com/seanrjohnson-neb/closness_vs_split_scan.git
-cd closness_vs_split_scan
+git clone https://github.com/seanrjohnson-neb/closeness_vs_split_scan.git
+cd closeness_vs_split_scan
 
 # 1. Build the image (~400 MB).
 apptainer build --fakeroot hornung_benchmark.sif hornung_benchmark.def

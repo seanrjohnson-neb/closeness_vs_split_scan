@@ -162,7 +162,6 @@ exact recipe.
 | `closeness_rs/` | Rust crate, binary `closeness_sweep` |
 | `data/hdf/` | `SHA256SUMS` and a conversion record per network; the networks themselves (`<FAM>.hdf`) are downloaded here |
 | `prerun/` | results of a full run, with `system.json` |
-| `docs/optimization_assessment/` | the profiling that preceded the current domainator / domainatoredux versions, and timings from before (historical) |
 
 ## Outputs
 
@@ -558,42 +557,9 @@ below 4.2 GB.
      - domainatoredux `matrix_report` and `build_ssn` each take 3.8 s (11 CPU-s). That is
        about 780× less CPU than the threaded closeness sweep.
 
-### Effect of the split-event optimizations
+### Where the split-event time goes
 
-The split-event scans of both tools were profiled with this benchmark and then optimized
-upstream ([`docs/optimization_assessment/`](docs/optimization_assessment/)):
-- domainator: compiled spanning-tree scan, radix sort, no mirroring of the stored triangle;
-- domainatoredux: edges read straight from the matrix and sorted once in parallel, no dense
-  copies in `build_ssn`.
-
-[`docs/optimization_assessment/before_optimization/`](docs/optimization_assessment/before_optimization/)
-holds the earlier timings, from the same machine and the same networks. The versions then were
-domainator 1.0.0-rc.3 at `3f2dc42` and domainatoredux `1954a94`. That run used a conda
-environment instead of the container, with `closeness_rs` built for `target-cpu=native`.
-
-The Rust closeness timings, whose code did not change, agree with the earlier run to within
-about ±15%. The exceptions are two sub-second 20-thread runs with reuse (GH55, PL26). This confirms that
-the two runs are comparable.
-
-| | GH51 before | GH51 now | speedup | speedup on the other 6 networks |
-|---|---|---|---|---|
-| domainator `matrix_report` | 80 s | 5.6 s | 14× | 1.3–14× |
-| domainator `build_ssn` | 78 s | 6.0 s | 13× | 1.1–13× |
-| domainatoredux `matrix_report` | 45 s, 5.2 GB | 2.3 s, 1.8 GB | 20× | 7.5–19× |
-| domainatoredux `build_ssn` | 9.2 s, 3.6 GB | 2.0 s, 1.6 GB | 4.5× | 2–5× |
-
-In the synthetic series, A_n20000 changed as follows:
-
-| | before | now |
-|---|---|---|
-| domainator `matrix_report` | 147 s | 17 s |
-| domainatoredux `matrix_report` | 99 s, 9.1 GB | 3.8 s, 3.1 GB |
-| domainatoredux `build_ssn` | 34 s, 9.3 GB | 3.8 s, 2.8 GB |
-
-domainatoredux `build_ssn` used to make two dense n × n copies of the matrix, which kept it from
-running on B_n40000 and B_n80000. It now runs on both, at 1.8 and 3.7 s with 2.0 GB at most.
-
-Where the time goes now on GH51, from `--profile_stages`, in seconds:
+Time per stage on GH51, from `--profile_stages`, in seconds:
 
 | stage | domainator | domainatoredux, 1 thread | domainatoredux, 10 threads |
 |---|---|---|---|
@@ -602,8 +568,8 @@ Where the time goes now on GH51, from `--profile_stages`, in seconds:
 | spanning tree + split events | 0.2 | 0.2 | 0.2 |
 | render outputs | 0.2 | 0.02 | 0.02 |
 
-The scan is now dominated by one sort of the edges and by reading the matrix. That was the floor
-estimated in the assessment: about 2–2.5 s on one thread, about 1 s on all cores.
+In both tools the scan is dominated by one sort of the edges and by reading the matrix. Building the
+spanning tree and the split events takes 0.2 s.
 
 ## Caveats
 

@@ -6,7 +6,6 @@
 work/
 # Rust and Python build artefacts
 closeness_rs/target/
-docs/optimization_assessment/prototypes/rust_edge_pipeline/target/
 __pycache__/
 *.pyc
 # input networks: downloaded from Zenodo (scripts/download_data.py); only SHA256SUMS and
@@ -14,3 +13,5 @@ __pycache__/
 data/hdf/*.hdf
 data/hdf/*.zip
 data/hdf/*.part
+# historical optimization assessment: kept locally, not published
+docs/

@@ -1,0 +1,22 @@
+{
+  "source": "GH19_network_cutoff_10E-10.gml.bz2",
+  "hdf": "data/hdf/GH19.hdf",
+  "nodes": 11290,
+  "nodes_without_edges": 1,
+  "directed_edges_in_gml": 46501852,
+  "self_loops_dropped": 0,
+  "undirected_edges": 23516536,
+  "pairs_in_both_directions": 22985316,
+  "pairs_in_one_direction": 531220,
+  "direction_score_diff_median": 0.053916977878998296,
+  "direction_score_diff_max": 63.977949859256924,
+  "zero_evalue_directed_edges": 287791,
+  "zero_evalue_score": 181.0,
+  "undirected_edges_at_zero_evalue_score": 143897,
+  "score_min": 10.000434511774017,
+  "score_max_finite": 180.0,
+  "label_collisions_renamed": 0,
+  "parse_seconds": 108.6,
+  "write_seconds": 5.18,
+  "roundtrip_ok": true
+}

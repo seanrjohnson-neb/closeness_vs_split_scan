@@ -1,0 +1,106 @@
+network	method	variant	repeat	wall_s	user_s	sys_s	max_rss_mb	status	stage_load_matrix	stage_build_graph	stage_sweep	stage_build_edge_table	stage_build_max_tree	stage_render_outputs	stage_matrix_report_total
+A_n2500	closeness_rs	threads20	0	0.63	7.06	0.24	494.6328125	ok	0.028628875	0.06947378	0.516577841				
+A_n2500	closeness_rs	threads1	0	3.05	2.86	0.18	455.5234375	ok	0.026252568	0.161872321	2.8456741880000003				
+A_n2500	domainator_rs	build_ssn	0	0.09	0.14	0.06	81.45703125	ok							
+A_n2500	domainator_rs	matrix_report	0	0.06	0.1	0.05	81.15234375	ok	0.028			0.023	0.005	0.004	0.034
+A_n2500	domainator_rs	build_ssn_threads1	0	0.13	0.08	0.05	81.93359375	ok							
+A_n2500	domainator_rs	matrix_report_threads1	0	0.11	0.07	0.04	81.76171875	ok	0.037			0.066	0.005	0.004	0.077
+A_n2500	domainator_py	matrix_report	0	1.08	0.97	0.1	224.08203125	ok	0.143			0.107	0.139	0.026	0.283
+C_k250	closeness_rs	threads20	0	0.38	3.12	0.46	636.3515625	ok	0.040457605	0.113718097	0.200773125				
+C_k250	closeness_rs	threads1	0	2.1	1.85	0.25	644.44140625	ok	0.035671593	0.254105764	1.78459506				
+C_k250	domainator_rs	build_ssn	0	0.19	0.3	0.06	140.046875	ok							
+C_k250	domainator_rs	matrix_report	0	0.12	0.2	0.08	103.82421875	ok	0.047			0.034	0.008	0.021	0.066
+C_k250	domainator_rs	build_ssn_threads1	0	0.24	0.19	0.04	106.484375	ok							
+C_k250	domainator_rs	matrix_report_threads1	0	0.18	0.16	0.02	105.62109375	ok	0.056			0.093	0.008	0.022	0.125
+C_k250	domainator_py	matrix_report	0	1.62	1.51	0.1	256.2265625	ok	0.557			0.267	0.012	0.149	0.477
+B_n5000	closeness_rs	threads20	0	3.17	48.05	1.11	1342.0390625	ok	0.071153486	0.227423994	2.841663722				
+B_n5000	closeness_rs	threads1	0	16.68	16.32	0.33	1213.59375	ok	0.066672774	0.620340824	15.968194079				
+B_n5000	domainator_rs	build_ssn	0	0.21	0.45	0.09	191.5	ok							
+B_n5000	domainator_rs	matrix_report	0	0.17	0.33	0.15	201.79296875	ok	0.074			0.067	0.013	0.008	0.09
+B_n5000	domainator_rs	build_ssn_threads1	0	0.35	0.27	0.06	198.4453125	ok							
+B_n5000	domainator_rs	matrix_report_threads1	0	0.3	0.22	0.08	198.22265625	ok	0.11			0.166	0.013	0.007	0.188
+B_n5000	domainator_py	matrix_report	0	1.46	1.36	0.09	317.44140625	ok	0.287			0.466	0.012	0.055	0.559
+C_k500	closeness_rs	threads20	0	1.05	10.51	0.86	1243.19140625	ok	0.068480189	0.30388784	0.631825845				
+C_k500	closeness_rs	threads1	0	5.24	4.8	0.43	1216.62109375	ok	0.06158097	0.585622218	4.555848116				
+C_k500	domainator_rs	build_ssn	0	0.25	0.44	0.15	199.59765625	ok							
+C_k500	domainator_rs	matrix_report	0	0.19	0.4	0.11	200.26953125	ok	0.077			0.069	0.014	0.019	0.104
+C_k500	domainator_rs	build_ssn_threads1	0	0.43	0.31	0.09	198.69921875	ok							
+C_k500	domainator_rs	matrix_report_threads1	0	0.34	0.25	0.07	197.7734375	ok	0.117			0.179	0.014	0.02	0.215
+C_k500	domainator_py	matrix_report	0	1.84	1.7	0.13	317.53515625	ok	0.559			0.446	0.018	0.144	0.662
+A_n5000	closeness_rs	threads20	0	4.97	69.89	1.65	1966.71875	ok	0.101153264	0.450165379	4.406610001				
+A_n5000	closeness_rs	threads1	0	22.75	22.19	0.55	1737.43359375	ok	0.101265268	1.031671634	21.582896512				
+A_n5000	domainator_rs	build_ssn	0	0.26	0.51	0.17	293.6875	ok							
+A_n5000	domainator_rs	matrix_report	0	0.24	0.51	0.14	293.15234375	ok	0.103			0.093	0.019	0.006	0.122
+A_n5000	domainator_rs	build_ssn_threads1	0	0.47	0.36	0.11	235.890625	ok							
+A_n5000	domainator_rs	matrix_report_threads1	0	0.5	0.37	0.08	235.41015625	ok	0.2			0.265	0.02	0.006	0.294
+A_n5000	domainator_py	matrix_report	0	1.56	1.47	0.08	384.0703125	ok	0.296			0.585	0.012	0.047	0.669
+B_n10000	closeness_rs	threads20	0	14.41	256.28	2.64	1982.6875	ok	0.115152604	0.627190455	13.618221073				
+B_n10000	closeness_rs	threads1	0	71.94	71.11	0.78	1819.01953125	ok	0.129269032	1.522205	70.242757802				
+B_n10000	domainator_rs	build_ssn	0	0.42	0.83	0.27	364.97265625	ok							
+B_n10000	domainator_rs	matrix_report	0	0.35	0.77	0.23	394.73046875	ok	0.155			0.135	0.027	0.013	0.179
+B_n10000	domainator_rs	build_ssn_threads1	0	0.76	0.57	0.18	286.13671875	ok							
+B_n10000	domainator_rs	matrix_report_threads1	0	0.7	0.51	0.18	285.63671875	ok	0.27			0.377	0.026	0.013	0.419
+B_n10000	domainator_py	matrix_report	0	2.27	2.05	0.21	451.8359375	ok	0.571			0.892	0.03	0.131	1.1
+B_n20000	closeness_rs	threads20	0	12.88	198.26	2.63	2730.92578125	ok	0.258295204	1.6172603250000002	10.922521012				
+B_n20000	closeness_rs	threads1	0	68.17	66.82	1.31	2554.98046875	ok	0.260653617	3.631910989	64.198933767				
+B_n20000	domainator_rs	build_ssn	0	0.82	1.92	0.45	512.10546875	ok							
+B_n20000	domainator_rs	matrix_report	0	0.76	2.14	0.49	536.29296875	ok	0.303			0.343	0.058	0.03	0.442
+B_n20000	domainator_rs	build_ssn_threads1	0	1.59	1.19	0.35	478.54296875	ok							
+B_n20000	domainator_rs	matrix_report_threads1	0	1.46	1.07	0.35	489.51171875	ok	0.517			0.832	0.056	0.028	0.924
+B_n20000	domainator_py	matrix_report	0	4.13	3.93	0.19	693.046875	ok	1.145			1.967	0.064	0.223	2.351
+C_k2000	closeness_rs	threads20	0	31.18	553.39	3.93	2731.48828125	ok	0.264142669	1.624446115	29.218927054				
+C_k2000	closeness_rs	threads1	0	190.15	188.56	1.55	2542.921875	ok	0.274597582	3.590796889	186.237799087				
+C_k2000	domainator_rs	build_ssn	0	0.71	1.63	0.4	479.01171875	ok							
+C_k2000	domainator_rs	matrix_report	0	0.66	1.53	0.48	535.04296875	ok	0.282			0.291	0.051	0.011	0.362
+C_k2000	domainator_rs	build_ssn_threads1	0	1.5	1.04	0.41	475.8984375	ok							
+C_k2000	domainator_rs	matrix_report_threads1	0	1.45	1.05	0.35	485.546875	ok	0.549			0.803	0.053	0.012	0.877
+C_k2000	domainator_py	matrix_report	0	3.46	3.2	0.25	689.1015625	ok	0.606			1.996	0.034	0.132	2.209
+A_n10000	closeness_rs	threads20	0	47.59	819.33	4.81	2874.0546875	ok	0.405812817	2.707069087	44.399653552				
+A_n10000	closeness_rs	threads1	0	238.33	235.41	2.87	2788.015625	ok	0.446810994	6.29880387	231.525928731				
+A_n10000	domainator_rs	build_ssn	0	0.99	2.35	0.68	751.3984375	ok							
+A_n10000	domainator_rs	matrix_report	0	0.97	2.42	0.64	799.72265625	ok	0.404			0.428	0.077	0.011	0.527
+A_n10000	domainator_rs	build_ssn_threads1	0	2.17	1.57	0.57	697.74609375	ok							
+A_n10000	domainator_rs	matrix_report_threads1	0	2.14	1.51	0.59	706.5546875	ok	0.81			1.182	0.08	0.011	1.29
+A_n10000	domainator_py	matrix_report	0	4.84	4.26	0.56	937.41796875	ok	0.678			3.269	0.036	0.128	3.484
+B_n40000	closeness_rs	threads20	0	11.67	126.91	4.2	3483.77734375	ok	0.557133141	4.262049736	6.700977124				
+B_n40000	closeness_rs	threads1	0	50.07	47.88	2.16	3076.10546875	ok	0.496282994	8.826744219	40.643499922				
+B_n40000	domainator_rs	build_ssn	0	1.76	4.32	0.9	971.21484375	ok							
+B_n40000	domainator_rs	matrix_report	0	1.48	4.16	0.89	1022.36328125	ok	0.582			0.66	0.128	0.055	0.86
+B_n40000	domainator_rs	build_ssn_threads1	0	3.43	2.65	0.76	930.703125	ok							
+B_n40000	domainator_rs	matrix_report_threads1	0	3.19	2.46	0.72	949.52734375	ok	1.187			1.751	0.13	0.059	1.962
+B_n40000	domainator_py	matrix_report	0	8.42	7.65	0.74	1189.40625	ok	2.303			4.738	0.155	0.384	5.51
+C_k4000	closeness_rs	threads20	0	59.09	1006.41	7.2	2697.2265625	ok	0.519802552	3.600468122	54.890938617				
+C_k4000	closeness_rs	threads1	0	304.45	301.89	2.48	2521.77734375	ok	0.479776328	7.764212841	296.133465592				
+C_k4000	domainator_rs	build_ssn	0	1.24	3.3	0.67	940.875	ok							
+C_k4000	domainator_rs	matrix_report	0	1.26	3.33	0.8	1037.59765625	ok	0.491			0.608	0.101	0.01	0.732
+C_k4000	domainator_rs	build_ssn_threads1	0	2.8	2.06	0.71	926.70703125	ok							
+C_k4000	domainator_rs	matrix_report_threads1	0	2.85	2.14	0.67	943.640625	ok	1.094			1.597	0.102	0.01	1.723
+C_k4000	domainator_py	matrix_report	0	6.02	5.31	0.63	1185.578125	ok	0.663			4.469	0.04	0.128	4.687
+A_n14000	closeness_rs	threads20	0	146.66	2560.17	15.16	4192.34765625	ok	0.815407297	5.776270052	139.933411626				
+A_n14000	closeness_rs	threads1	0	873.73	868.68	4.89	3625.515625	ok	0.767654788	13.236484234	859.622032271				
+A_n14000	domainator_rs	build_ssn	0	1.99	5.26	1.29	1417.11328125	ok							
+A_n14000	domainator_rs	matrix_report	0	1.94	5.4	1.29	1614.33984375	ok	0.792			0.906	0.155	0.014	1.096
+A_n14000	domainator_rs	build_ssn_threads1	0	4.27	3.23	1.03	1357.265625	ok							
+A_n14000	domainator_rs	matrix_report_threads1	0	4.46	3.33	1.08	1374.421875	ok	1.74			2.469	0.15	0.014	2.658
+A_n14000	domainator_py	matrix_report	0	10.56	7.94	2.6	1652.390625	ok	0.994			8.675	0.074	0.17	8.986
+B_n80000	closeness_rs	threads20	0	35.74	469.92	10.74	4037.546875	ok	1.096801073	10.184903959	24.317886844				
+B_n80000	closeness_rs	threads1	0	184.73	180.04	4.61	3885.0078125	ok	1.117664253	21.21031529	162.262196342				
+B_n80000	domainator_rs	build_ssn	0	3.72	10.34	1.98	2005.17578125	ok							
+B_n80000	domainator_rs	matrix_report	0	3.12	9.26	1.81	2242.59375	ok	1.132			1.443	0.319	0.095	1.89
+B_n80000	domainator_rs	build_ssn_threads1	0	7.04	5.46	1.52	1860.1484375	ok							
+B_n80000	domainator_rs	matrix_report_threads1	0	6.63	5.15	1.42	1865.77734375	ok	2.513			3.598	0.317	0.099	4.052
+B_n80000	domainator_py	matrix_report	0	19.33	16.38	2.91	2193.66015625	ok	4.584			12.495	0.345	0.822	14.128
+C_k8000	closeness_rs	threads20	0	80.48	1326.65	13.21	3204.6875	ok	1.238025389	8.171241695	70.981963002				
+C_k8000	closeness_rs	threads1	0	387.08	380.47	6.51	3054.4296875	ok	0.89136943	17.485285411	368.631372558				
+C_k8000	domainator_rs	build_ssn	0	2.4	6.72	1.73	1978.94140625	ok							
+C_k8000	domainator_rs	matrix_report	0	2.62	6.86	2.1	2062.93359375	ok	1.04			1.279	0.212	0.009	1.524
+C_k8000	domainator_rs	build_ssn_threads1	0	5.44	4.07	1.34	1842.22265625	ok							
+C_k8000	domainator_rs	matrix_report_threads1	0	5.66	4.25	1.38	1842.90234375	ok	2.091			3.258	0.206	0.01	3.508
+C_k8000	domainator_py	matrix_report	0	11.25	9.39	1.83	2177.59765625	ok	0.832			9.502	0.054	0.155	9.773
+A_n20000	closeness_rs	threads20	0	471.05	8649.7	27.71	3999.6171875	ok	1.97868175	14.121078428	454.804738857				
+A_n20000	closeness_rs	threads1	0	2919.33	2907.79	11.14	3925.6328125	ok	1.64496409	30.335953186	2887.232015759				
+A_n20000	domainator_rs	build_ssn	0	3.8	11.05	2.65	2757.59765625	ok							
+A_n20000	domainator_rs	matrix_report	0	3.76	10.61	2.46	3058.61328125	ok	1.413			1.864	0.333	0.02	2.256
+A_n20000	domainator_rs	build_ssn_threads1	0	8.74	6.71	2.0	2757.890625	ok							
+A_n20000	domainator_rs	matrix_report_threads1	0	8.86	6.75	2.06	2759.8359375	ok	3.337			5.064	0.313	0.019	5.446
+A_n20000	domainator_py	matrix_report	0	17.28	13.59	3.65	3170.1640625	ok	1.525			14.683	0.149	0.233	15.164

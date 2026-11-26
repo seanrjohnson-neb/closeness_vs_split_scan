@@ -1,0 +1,112 @@
+Bootstrap: docker
+From: python:3.13-slim-trixie
+
+# Hornung & Terrapon closeness vs. domainator split-event scanning: benchmark container.
+#
+# Build from the repository root (needs network access to GitHub, PyPI and crates.io):
+#     apptainer build --fakeroot hornung_benchmark.sif hornung_benchmark.def
+# Without newuidmap (Debian/Ubuntu package uidmap) add --ignore-subuid; that mode runs the
+# host's fakeroot inside the image, which is why the base is Debian trixie (glibc 2.41).
+# Override a pin with --build-arg, e.g. --build-arg TARGET_CPU=x86-64-v2.
+#
+# The image holds the benchmark code and every tool it times. The input networks are not
+# in the image: the runner reads them from ./data/hdf of the directory it is started in,
+# and `apptainer run hornung_benchmark.sif download` fetches them there from Zenodo.
+
+%arguments
+    DOMAINATOR_COMMIT=e9ad2339eebf08ff2e0ad69eec57d4b7164ff217
+    DOMAINATOREDUX_COMMIT=1076d6976efb0540270147666e7ddfe663075ddf
+    RUST_TOOLCHAIN=1.99.0
+    TARGET_CPU=x86-64-v3
+
+%labels
+    org.opencontainers.image.title hornung-benchmark
+    org.opencontainers.image.description Closeness centrality (Hornung & Terrapon 2023) vs. domainator split-event scanning
+    domainator.commit {{ DOMAINATOR_COMMIT }}
+    domainatoredux.commit {{ DOMAINATOREDUX_COMMIT }}
+
+%files
+    Makefile /opt/hornung_benchmark/Makefile
+    config.yaml /opt/hornung_benchmark/config.yaml
+    scripts /opt/hornung_benchmark/scripts
+    closeness_rs /opt/hornung_benchmark/closeness_rs
+    container /opt/hornung_benchmark/container
+
+%post
+    set -eu
+    export DEBIAN_FRONTEND=noninteractive
+    apt-get update
+    # build-essential: C compiler for ring (rustls) and the Python wheels' fallbacks;
+    # time: /usr/bin/time for wall/CPU/RSS; util-linux: taskset for the 1-core runs.
+    apt-get install -y --no-install-recommends build-essential curl ca-certificates make time \
+        util-linux procps
+    rm -rf /var/lib/apt/lists/*
+
+    B=/opt/build
+    mkdir -p $B
+    export RUSTUP_HOME=$B/rustup CARGO_HOME=$B/cargo PATH=$B/cargo/bin:$PATH
+    curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | \
+        sh -s -- -y --profile minimal --default-toolchain {{ RUST_TOOLCHAIN }} --no-modify-path
+
+    # Python: pinned packages, then domainator at the pinned commit.
+    pip install --no-cache-dir -r /opt/hornung_benchmark/container/requirements.txt
+    pip install --no-cache-dir -c /opt/hornung_benchmark/container/requirements.txt \
+        "domainator @ https://github.com/nebiolabs/domainator/archive/{{ DOMAINATOR_COMMIT }}.tar.gz"
+
+    # domainatoredux at the pinned commit: a stock release build of its CLI.
+    curl -sSfL https://github.com/nebiolabs/domainatoredux/archive/{{ DOMAINATOREDUX_COMMIT }}.tar.gz \
+        | tar -xz -C $B
+    cd $B/domainatoredux-{{ DOMAINATOREDUX_COMMIT }}
+    cargo build --release --locked -p domainator-cli
+    install -m 755 target/release/domainatoredux /usr/local/bin/domainatoredux
+
+    # The Rust closeness sweep, tested, then built for TARGET_CPU (x86-64-v3 = AVX2).
+    cd /opt/hornung_benchmark/closeness_rs
+    export CARGO_TARGET_DIR=$B/closeness_rs RUSTFLAGS="-C target-cpu={{ TARGET_CPU }}"
+    cargo test --release --locked
+    cargo build --release --locked
+    install -m 755 $CARGO_TARGET_DIR/release/closeness_sweep /usr/local/bin/closeness_sweep
+
+    # Record what was built, for <out>/system.json.
+    RUSTC="$(rustc --version)" python3 - <<'EOF'
+import json, os, platform, datetime
+from importlib import metadata
+json.dump({
+    "built": datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds"),
+    "domainator_commit": "{{ DOMAINATOR_COMMIT }}",
+    "domainator_version": metadata.version("domainator"),
+    "domainatoredux_commit": "{{ DOMAINATOREDUX_COMMIT }}",
+    "rustc": os.environ["RUSTC"],
+    "rust_target_cpu": "{{ TARGET_CPU }}",
+    "python": platform.python_version(),
+}, open("/opt/hornung_benchmark/versions.json", "w"), indent=2)
+EOF
+    cat /opt/hornung_benchmark/versions.json
+
+    # The toolchain and build trees are not needed at run time.
+    cd /
+    rm -rf $B /root/.cache
+    chmod -R a+rX /opt/hornung_benchmark
+    chmod 755 /opt/hornung_benchmark/container/run_benchmark.sh
+
+%environment
+    export HB_VERSIONS=/opt/hornung_benchmark/versions.json
+    export PYTHONDONTWRITEBYTECODE=1
+
+%runscript
+    exec /opt/hornung_benchmark/container/run_benchmark.sh "$@"
+
+%test
+    set -e
+    domainatoredux --version
+    closeness_sweep --help 2>&1 | grep -q '^usage: closeness_sweep'
+    python3 -I -c "import domainator, networkx, scipy, pandas, matplotlib, yaml; print('domainator', domainator.__version__)"
+    command -v taskset make /usr/bin/time > /dev/null
+
+%help
+    From the repository root, download the input networks once, then run the benchmark
+    into a named folder:
+        apptainer run hornung_benchmark.sif download
+        apptainer run hornung_benchmark.sif <out-dir> [target ...] [VAR=value ...]
+    Targets: all (default), smoke, sweeps, bench, baselines, validate, analyze, scaling,
+    parity, figures. See README.md.

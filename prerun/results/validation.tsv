@@ -1,0 +1,15 @@
+network	method	thresholds_with_counts	thresholds_with_closeness	max_abs_diff	edges_match	components_match
+GH55	scipy	176	176	2.6645352591003757e-15	True	True
+GH55	networkx	176	176	2.4424906541753444e-15	True	True
+GH68	scipy	176	176	1.887379141862766e-15	True	True
+GH68	networkx	10	0		True	True
+PL26	scipy	176	176	5.440092820663267e-15	True	True
+PL26	networkx	10	10	4.218847493575595e-15	True	True
+GH54	scipy	176	176	5.551115123125783e-15	True	True
+GH54	networkx	10	0		True	True
+GH45	scipy	10	10	4.440892098500626e-16	True	True
+GH45	networkx	10	0		True	True
+GH19	scipy	10	0		True	True
+GH19	networkx	10	0		True	True
+GH51	scipy	10	0		True	True
+GH51	networkx	10	0		True	True

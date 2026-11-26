@@ -1,0 +1,23 @@
+network=GH55	split_event_total=21	listed_py=21	listed_rs=21	totals_equal=True	lists_identical=True
+network=GH68	split_event_total=63	listed_py=63	listed_rs=63	totals_equal=True	lists_identical=True
+network=PL26	split_event_total=5	listed_py=5	listed_rs=5	totals_equal=True	lists_identical=True
+network=GH54	split_event_total=116	listed_py=116	listed_rs=116	totals_equal=True	lists_identical=True
+network=GH45	split_event_total=2797	listed_py=2797	listed_rs=2797	totals_equal=True	lists_identical=True
+network=GH19	split_event_total=6481	listed_py=6481	listed_rs=6481	totals_equal=True	lists_identical=True
+network=GH51	split_event_total=447	listed_py=447	listed_rs=447	totals_equal=True	lists_identical=True
+network=A_n10000	split_event_total=45	listed_py=45	listed_rs=45	totals_equal=True	lists_identical=True
+network=A_n14000	split_event_total=41	listed_py=41	listed_rs=41	totals_equal=True	lists_identical=True
+network=A_n20000	split_event_total=42	listed_py=42	listed_rs=42	totals_equal=True	lists_identical=True
+network=A_n2500	split_event_total=56	listed_py=56	listed_rs=56	totals_equal=True	lists_identical=True
+network=A_n5000	split_event_total=47	listed_py=47	listed_rs=47	totals_equal=True	lists_identical=True
+network=B_n10000	split_event_total=213	listed_py=213	listed_rs=213	totals_equal=True	lists_identical=True
+network=B_n20000	split_event_total=428	listed_py=428	listed_rs=428	totals_equal=True	lists_identical=True
+network=B_n40000	split_event_total=1098	listed_py=1098	listed_rs=1098	totals_equal=True	lists_identical=True
+network=B_n5000	split_event_total=121	listed_py=121	listed_rs=121	totals_equal=True	lists_identical=True
+network=B_n80000	split_event_total=2908	listed_py=2908	listed_rs=2908	totals_equal=True	lists_identical=True
+network=C_k2000	split_event_total=114	listed_py=114	listed_rs=114	totals_equal=True	lists_identical=True
+network=C_k250	split_event_total=1122	listed_py=1122	listed_rs=1122	totals_equal=True	lists_identical=True
+network=C_k4000	split_event_total=33	listed_py=33	listed_rs=33	totals_equal=True	lists_identical=True
+network=C_k500	split_event_total=501	listed_py=501	listed_rs=501	totals_equal=True	lists_identical=True
+network=C_k8000	split_event_total=7	listed_py=7	listed_rs=7	totals_equal=True	lists_identical=True
+wrote <repo>/prerun/results/split_event_parity.tsv

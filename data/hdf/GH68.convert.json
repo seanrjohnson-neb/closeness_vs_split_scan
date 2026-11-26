@@ -1,0 +1,22 @@
+{
+  "source": "GH68_network_cutoff_10E-5.gml.bz2",
+  "hdf": "data/hdf/GH68.hdf",
+  "nodes": 1510,
+  "nodes_without_edges": 0,
+  "directed_edges_in_gml": 2273418,
+  "self_loops_dropped": 0,
+  "undirected_edges": 1137111,
+  "pairs_in_both_directions": 1136307,
+  "pairs_in_one_direction": 804,
+  "direction_score_diff_median": 0.03163284786906928,
+  "direction_score_diff_max": 41.20171391289005,
+  "zero_evalue_directed_edges": 505628,
+  "zero_evalue_score": 181.0,
+  "undirected_edges_at_zero_evalue_score": 254211,
+  "score_min": 5.000434511774018,
+  "score_max_finite": 180.0,
+  "label_collisions_renamed": 0,
+  "parse_seconds": 5.67,
+  "write_seconds": 0.16,
+  "roundtrip_ok": true
+}

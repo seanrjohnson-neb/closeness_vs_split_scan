@@ -1,0 +1,16 @@
+# container image and build scratch
+*.sif
+# benchmark runs other than the bundled pre-run results
+/run/
+/runs/
+work/
+# Rust and Python build artefacts
+closeness_rs/target/
+docs/optimization_assessment/prototypes/rust_edge_pipeline/target/
+__pycache__/
+*.pyc
+# input networks: downloaded from Zenodo (scripts/download_data.py); only SHA256SUMS and
+# the conversion records are tracked
+data/hdf/*.hdf
+data/hdf/*.zip
+data/hdf/*.part

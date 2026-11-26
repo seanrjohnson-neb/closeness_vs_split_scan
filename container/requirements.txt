@@ -1,0 +1,25 @@
+# Python packages for the benchmark container, pinned to the versions the pre-run results
+# used. domainator itself is installed from GitHub at a pinned commit (see the .def file),
+# with these as constraints.
+numpy==2.5.4
+scipy==1.18.1
+pandas==3.1.0
+matplotlib==3.11.2
+networkx==3.7
+numba==0.68.0
+llvmlite==0.50.0
+h5py==3.16.0
+PyYAML==6.0.3
+scikit-learn==1.9.1
+joblib==1.6.0
+threadpoolctl==3.7.0
+biopython==1.88
+pyhmmer==0.12.3
+pyinfernal==0.1.1
+pyrodigal==3.7.1
+jsonargparse==4.52.0
+shtab==1.13.0
+psutil==7.2.2
+tqdm==4.70.1
+requests==2.34.2
+urllib3==2.8.0

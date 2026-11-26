@@ -1,0 +1,12 @@
+GH45.hdf: 3200 nodes, 2570368 edges, loaded in 0.64s
+  t=5: 2570368 edges, ok, closeness 1009.43s (all sources), avg nan
+  t=24: 2058964 edges, ok, closeness 815.93s (all sources), avg nan
+  t=44: 1743451 edges, ok, closeness 656.04s (all sources), avg nan
+  t=63: 1321537 edges, ok, closeness 473.72s (all sources), avg nan
+  t=83: 614143 edges, ok, closeness 169.16s (all sources), avg nan
+  t=102: 122396 edges, ok, closeness 12.23s (all sources), avg nan
+  t=122: 21038 edges, ok, closeness 0.29s (all sources), avg nan
+  t=141: 4976 edges, ok, closeness 0.03s (all sources), avg nan
+  t=161: 33 edges, ok, closeness 0.01s (all sources), avg nan
+  t=180: 10 edges, ok, closeness 0.01s (all sources), avg nan
+wrote results/closeness_networkx/GH45.tsv

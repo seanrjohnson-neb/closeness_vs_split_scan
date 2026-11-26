@@ -1,0 +1,22 @@
+{
+  "source": "GH51_network_cutoff_10E-10.gml.bz2",
+  "hdf": "data/hdf/GH51.hdf",
+  "nodes": 10086,
+  "nodes_without_edges": 0,
+  "directed_edges_in_gml": 66700176,
+  "self_loops_dropped": 0,
+  "undirected_edges": 33530398,
+  "pairs_in_both_directions": 33169778,
+  "pairs_in_one_direction": 360620,
+  "direction_score_diff_median": 0.02435934585944466,
+  "direction_score_diff_max": 116.50960700880114,
+  "zero_evalue_directed_edges": 3696257,
+  "zero_evalue_score": 181.0,
+  "undirected_edges_at_zero_evalue_score": 1872211,
+  "score_min": 10.000434511774017,
+  "score_max_finite": 180.0,
+  "label_collisions_renamed": 0,
+  "parse_seconds": 166.84,
+  "write_seconds": 6.98,
+  "roundtrip_ok": true
+}

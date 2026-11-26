@@ -1,0 +1,37 @@
+{
+  "recorded": "2026-11-26T09:28:28-05:00",
+  "hardware": {
+    "cpu": "Intel(R) Core(TM) i9-10900K CPU @ 3.70GHz",
+    "physical_cores": 10,
+    "logical_cpus": 20,
+    "avx2": true,
+    "avx512f": false,
+    "mem_gb": 31.2
+  },
+  "kernel": "6.18.58.1-microsoft-standard-WSL2",
+  "wsl": true,
+  "in_container": true,
+  "os": "Debian GNU/Linux 13 (trixie)",
+  "build": {
+    "built": "2026-11-26T14:26:00+00:00",
+    "domainator_commit": "e9ad2339eebf08ff2e0ad69eec57d4b7164ff217",
+    "domainator_version": "1.0.0rc3",
+    "domainatoredux_commit": "1076d6976efb0540270147666e7ddfe663075ddf",
+    "rustc": "rustc 1.99.0 (b940084d7 2026-09-28)",
+    "rust_target_cpu": "x86-64-v3",
+    "python": "3.13.18"
+  },
+  "python": "3.13.18",
+  "packages": {
+    "domainator": "1.0.0rc3",
+    "numpy": "2.5.4",
+    "scipy": "1.18.1",
+    "pandas": "3.1.0",
+    "networkx": "3.7",
+    "numba": "0.68.0",
+    "llvmlite": "0.50.0",
+    "h5py": "3.16.0",
+    "matplotlib": "3.11.2",
+    "PyYAML": "6.0.3"
+  }
+}

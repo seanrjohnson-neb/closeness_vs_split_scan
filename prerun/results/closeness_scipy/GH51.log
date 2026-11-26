@@ -1,0 +1,12 @@
+GH51.hdf: 10086 nodes, 33530398 edges, loaded in 4.55s
+  t=10: 33530398 edges, 1792.25s
+  t=29: 23594806 edges, 1193.03s
+  t=48: 17314275 edges, 829.14s
+  t=67: 12115770 edges, 319.35s
+  t=86: 8939312 edges, 240.52s
+  t=104: 6512794 edges, 111.77s
+  t=123: 5719626 edges, 93.77s
+  t=142: 4941805 edges, 55.44s
+  t=161: 3475922 edges, 36.24s
+  t=180: 1872211 edges, 15.61s
+wrote results/closeness_scipy/GH51.tsv; sweep loop 251.8s, load 4.55s

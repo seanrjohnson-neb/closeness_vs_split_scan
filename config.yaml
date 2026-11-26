@@ -1,0 +1,57 @@
+# Networks from Hornung & Terrapon 2023 (PLOS Comput Biol 19(8): e1010881).
+# gml: file name of the authors' GML network, looked up in GML_DIR (make hdf-from-gml).
+#
+# base_cutoff      -log10(e-value) the GML was built at (from the file name)
+# paper_nodes      node count reported in the paper (for a sanity check only)
+# paper_optima     -log10(e) of closeness optima the paper reports for the family
+# paper_minima     -log10(e) of closeness minima the paper calls out
+# paper_runtime_s  wall time the paper reports for its networkx sweep, where given
+
+zero_evalue_score: 181      # BLAST prints e-values below ~1e-180 as 0.0
+grid_max: 180               # sweep -log10(e) from base_cutoff to here, step 1
+
+networks:
+  GH55:
+    gml: GH55_network_cutoff_10E-5.gml
+    base_cutoff: 5
+    paper_nodes: 1052
+    paper_optima: [12, 29]
+    paper_minima: [11]
+    paper_runtime_s: 43200          # "about 12 hours" on one core, 175 networks
+  GH68:
+    gml: GH68_network_cutoff_10E-5.gml.bz2
+    base_cutoff: 5
+    paper_nodes: 1510
+    paper_optima: [51, 124, 154]
+    paper_minima: []
+  GH51:
+    gml: GH51_network_cutoff_10E-10.gml.bz2
+    base_cutoff: 10
+    paper_nodes: 10086
+    paper_optima: [58, 91, 147]
+    paper_minima: [57]
+    paper_runtime_s_single_network_at_base: 432000   # "5 days" for the 1e-10 network alone
+  GH45:
+    gml: GH45_network_cutoff_10E-5.gml.bz2
+    base_cutoff: 5
+    paper_nodes: 3200
+    paper_optima: [26]
+    paper_minima: []
+  GH19:
+    gml: GH19_network_cutoff_10E-10.gml.bz2
+    base_cutoff: 10
+    paper_nodes: 11290
+    paper_optima: [26, 58, 76]
+    paper_minima: []
+  PL26:
+    gml: PL26_network_cutoff_10E-5.gml.bz2
+    base_cutoff: 5
+    paper_nodes: 1657
+    paper_optima: [46]
+    paper_minima: []
+  GH54:
+    gml: GH54_network_cutoff_10E-005.gml.bz2
+    base_cutoff: 5
+    paper_nodes: 1594
+    paper_optima: [139]
+    paper_minima: [131]

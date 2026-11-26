@@ -1,0 +1,12 @@
+GH54.hdf: 1594 nodes, 1269601 edges, loaded in 0.45s
+  t=5: 1269601 edges, ok, closeness 0.56s (all sources), avg nan
+  t=24: 1267715 edges, ok, closeness 160.87s (all sources), avg nan
+  t=44: 1265956 edges, ok, closeness 376.36s (all sources), avg nan
+  t=63: 1263094 edges, ok, closeness 389.86s (all sources), avg nan
+  t=83: 1246669 edges, ok, closeness 372.14s (all sources), avg nan
+  t=102: 1120329 edges, ok, closeness 321.65s (all sources), avg nan
+  t=122: 951844 edges, ok, closeness 267.63s (all sources), avg nan
+  t=141: 871460 edges, ok, closeness 209.30s (all sources), avg nan
+  t=161: 667091 edges, ok, closeness 126.39s (all sources), avg nan
+  t=180: 308839 edges, ok, closeness 33.00s (all sources), avg nan
+wrote results/closeness_networkx/GH54.tsv

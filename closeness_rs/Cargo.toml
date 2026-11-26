@@ -1,0 +1,21 @@
+[package]
+name = "closeness_rs"
+version = "0.1.0"
+edition = "2021"
+description = "Exact average closeness centrality (networkx wf_improved=False) over an SSN threshold sweep, with bit-parallel multi-source BFS."
+publish = false
+
+[[bin]]
+name = "closeness_sweep"
+path = "src/main.rs"
+
+[dependencies]
+rayon = "1"
+# Pure-Rust HDF5 reader (the one domainatoredux uses). Only datasets are read, so the
+# published crate is enough; no attribute decoding is needed.
+hdf5-pure = "=0.20.0"
+
+[profile.release]
+lto = true
+codegen-units = 1
+panic = "abort"

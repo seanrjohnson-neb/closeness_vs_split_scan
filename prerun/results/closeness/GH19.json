@@ -1,0 +1,14 @@
+{
+  "input": "<work>/prerun_work/GH19.hdf",
+  "nodes": 11290,
+  "edges": 23516536,
+  "thresholds": 171,
+  "threads": 20,
+  "incremental": true,
+  "words": 4,
+  "component_jobs": 9912,
+  "bfs_batches": 13352,
+  "load_seconds": 0.556348979,
+  "graph_seconds": 2.584149892,
+  "sweep_seconds": 12.638967644
+}

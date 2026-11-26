@@ -1,0 +1,1642 @@
+== 2026-11-26T09:28:28-05:00  run-benchmark all WORK=<work>/prerun_work  (out: <repo>/prerun, data: <repo>/data/hdf)
+mkdir -p ./results ./figures ./logs && python3 -I /opt/hornung_benchmark/scripts/system_info.py > /dev/null && echo "wrote system.json"
+wrote system.json
+mkdir -p <work>/prerun_work && cp "<repo>/data/hdf/GH55.hdf" <work>/prerun_work/GH55.hdf
+mkdir -p results/closeness && closeness_sweep -i <work>/prerun_work/GH55.hdf -o results/closeness/GH55.tsv --min 5 --max 180 \
+    --json-out results/closeness/GH55.json
+<work>/prerun_work/GH55.hdf: 1052 nodes, 302970 edges, 176 thresholds, 465 component jobs, 788 BFS batches; load 0.008s graph 0.012s sweep 0.081s (20 threads, incremental=true)
+mkdir -p <work>/prerun_work && cp "<repo>/data/hdf/GH68.hdf" <work>/prerun_work/GH68.hdf
+mkdir -p results/closeness && closeness_sweep -i <work>/prerun_work/GH68.hdf -o results/closeness/GH68.tsv --min 5 --max 180 \
+    --json-out results/closeness/GH68.json
+<work>/prerun_work/GH68.hdf: 1510 nodes, 1137111 edges, 176 thresholds, 567 component jobs, 1161 BFS batches; load 0.028s graph 0.050s sweep 0.164s (20 threads, incremental=true)
+mkdir -p <work>/prerun_work && cp "<repo>/data/hdf/PL26.hdf" <work>/prerun_work/PL26.hdf
+mkdir -p results/closeness && closeness_sweep -i <work>/prerun_work/PL26.hdf -o results/closeness/PL26.tsv --min 5 --max 180 \
+    --json-out results/closeness/PL26.json
+<work>/prerun_work/PL26.hdf: 1657 nodes, 1371271 edges, 176 thresholds, 183 component jobs, 1209 BFS batches; load 0.035s graph 0.061s sweep 0.862s (20 threads, incremental=true)
+mkdir -p <work>/prerun_work && cp "<repo>/data/hdf/GH54.hdf" <work>/prerun_work/GH54.hdf
+mkdir -p results/closeness && closeness_sweep -i <work>/prerun_work/GH54.hdf -o results/closeness/GH54.tsv --min 5 --max 180 \
+    --json-out results/closeness/GH54.json
+<work>/prerun_work/GH54.hdf: 1594 nodes, 1269601 edges, 176 thresholds, 410 component jobs, 1410 BFS batches; load 0.032s graph 0.060s sweep 0.405s (20 threads, incremental=true)
+mkdir -p <work>/prerun_work && cp "<repo>/data/hdf/GH45.hdf" <work>/prerun_work/GH45.hdf
+mkdir -p results/closeness && closeness_sweep -i <work>/prerun_work/GH45.hdf -o results/closeness/GH45.tsv --min 5 --max 180 \
+    --json-out results/closeness/GH45.json
+<work>/prerun_work/GH45.hdf: 3200 nodes, 2570368 edges, 176 thresholds, 3837 component jobs, 4732 BFS batches; load 0.061s graph 0.166s sweep 0.305s (20 threads, incremental=true)
+mkdir -p <work>/prerun_work && cp "<repo>/data/hdf/GH19.hdf" <work>/prerun_work/GH19.hdf
+mkdir -p results/closeness && closeness_sweep -i <work>/prerun_work/GH19.hdf -o results/closeness/GH19.tsv --min 10 --max 180 \
+    --json-out results/closeness/GH19.json
+<work>/prerun_work/GH19.hdf: 11290 nodes, 23516536 edges, 171 thresholds, 9912 component jobs, 13352 BFS batches; load 0.556s graph 2.584s sweep 12.639s (20 threads, incremental=true)
+mkdir -p <work>/prerun_work && cp "<repo>/data/hdf/GH51.hdf" <work>/prerun_work/GH51.hdf
+mkdir -p results/closeness && closeness_sweep -i <work>/prerun_work/GH51.hdf -o results/closeness/GH51.tsv --min 10 --max 180 \
+    --json-out results/closeness/GH51.json
+<work>/prerun_work/GH51.hdf: 10086 nodes, 33530398 edges, 171 thresholds, 2546 component jobs, 8403 BFS batches; load 0.847s graph 4.610s sweep 22.087s (20 threads, incremental=true)
+mkdir -p <work>/prerun_work/warmup && domainator matrix_report -i <work>/prerun_work/GH55.hdf --html_out <work>/prerun_work/warmup/mr.html \
+    --json_out <work>/prerun_work/warmup/mr.json > /dev/null && \
+domainator build_ssn -i <work>/prerun_work/GH55.hdf --threshold 0 --html_out <work>/prerun_work/warmup/ssn.html > /dev/null && touch <work>/prerun_work/.warm
+set -o pipefail && python3 -I /opt/hornung_benchmark/scripts/bench_timing.py --work <work>/prerun_work --networks GH55 GH68 PL26 GH54 GH45 GH19 GH51 \
+    --closeness-bin closeness_sweep --domainatoredux domainatoredux --repeats 3 \
+    --out results/timing_runs.tsv 2>&1 | tee ./logs/bench.log
+GH55  domainator_py  matrix_report              rep0 wall     0.88s rss      199 MB
+GH55  domainator_py  matrix_report              rep1 wall     0.90s rss      199 MB
+GH55  domainator_py  matrix_report              rep2 wall     0.89s rss      199 MB
+GH55  domainator_py  build_ssn                  rep0 wall     1.32s rss      234 MB
+GH55  domainator_py  build_ssn                  rep1 wall     1.26s rss      234 MB
+GH55  domainator_py  build_ssn                  rep2 wall     1.28s rss      234 MB
+GH55  domainator_rs  matrix_report              rep0 wall     0.02s rss       33 MB
+GH55  domainator_rs  matrix_report              rep1 wall     0.02s rss       33 MB
+GH55  domainator_rs  matrix_report              rep2 wall     0.02s rss       32 MB
+GH55  domainator_rs  build_ssn                  rep0 wall     0.03s rss       35 MB
+GH55  domainator_rs  build_ssn                  rep1 wall     0.03s rss       34 MB
+GH55  domainator_rs  build_ssn                  rep2 wall     0.03s rss       34 MB
+GH55  domainator_rs  matrix_report_threads1     rep0 wall     0.03s rss       32 MB
+GH55  domainator_rs  matrix_report_threads1     rep1 wall     0.03s rss       32 MB
+GH55  domainator_rs  matrix_report_threads1     rep2 wall     0.03s rss       32 MB
+GH55  domainator_rs  build_ssn_threads1         rep0 wall     0.04s rss       32 MB
+GH55  domainator_rs  build_ssn_threads1         rep1 wall     0.05s rss       32 MB
+GH55  domainator_rs  build_ssn_threads1         rep2 wall     0.04s rss       32 MB
+GH55  closeness_rs   threads1_incremental       rep0 wall     0.37s rss      306 MB
+GH55  closeness_rs   threads1_incremental       rep1 wall     0.36s rss      306 MB
+GH55  closeness_rs   threads1_incremental       rep2 wall     0.37s rss      306 MB
+GH55  closeness_rs   threads1_full              rep0 wall     0.52s rss      364 MB
+GH55  closeness_rs   threads1_full              rep1 wall     0.47s rss      364 MB
+GH55  closeness_rs   threads1_full              rep2 wall     0.42s rss      364 MB
+GH55  closeness_rs   threads20_incremental      rep0 wall     0.12s rss      315 MB
+GH55  closeness_rs   threads20_incremental      rep1 wall     0.14s rss      321 MB
+GH55  closeness_rs   threads20_incremental      rep2 wall     0.11s rss      311 MB
+GH55  closeness_rs   threads20_full             rep0 wall     0.09s rss      364 MB
+GH55  closeness_rs   threads20_full             rep1 wall     0.09s rss      374 MB
+GH55  closeness_rs   threads20_full             rep2 wall     0.09s rss      373 MB
+GH55: python/rust split_events identical: True (21 events)
+GH68  domainator_py  matrix_report              rep0 wall     1.61s rss      267 MB
+GH68  domainator_py  matrix_report              rep1 wall     0.97s rss      249 MB
+GH68  domainator_py  matrix_report              rep2 wall     1.01s rss      248 MB
+GH68  domainator_py  build_ssn                  rep0 wall     1.30s rss      282 MB
+GH68  domainator_py  build_ssn                  rep1 wall     1.26s rss      281 MB
+GH68  domainator_py  build_ssn                  rep2 wall     1.30s rss      281 MB
+GH68  domainator_rs  matrix_report              rep0 wall     0.08s rss       96 MB
+GH68  domainator_rs  matrix_report              rep1 wall     0.07s rss       94 MB
+GH68  domainator_rs  matrix_report              rep2 wall     0.07s rss       93 MB
+GH68  domainator_rs  build_ssn                  rep0 wall     0.08s rss       96 MB
+GH68  domainator_rs  build_ssn                  rep1 wall     0.08s rss       95 MB
+GH68  domainator_rs  build_ssn                  rep2 wall     0.07s rss       95 MB
+GH68  domainator_rs  matrix_report_threads1     rep0 wall     0.12s rss       97 MB
+GH68  domainator_rs  matrix_report_threads1     rep1 wall     0.12s rss       97 MB
+GH68  domainator_rs  matrix_report_threads1     rep2 wall     0.12s rss       97 MB
+GH68  domainator_rs  build_ssn_threads1         rep0 wall     0.12s rss       97 MB
+GH68  domainator_rs  build_ssn_threads1         rep1 wall     0.13s rss       97 MB
+GH68  domainator_rs  build_ssn_threads1         rep2 wall     0.13s rss       97 MB
+GH68  closeness_rs   threads1_incremental       rep0 wall     0.89s rss      584 MB
+GH68  closeness_rs   threads1_incremental       rep1 wall     0.88s rss      584 MB
+GH68  closeness_rs   threads1_incremental       rep2 wall     0.86s rss      584 MB
+GH68  closeness_rs   threads1_full              rep0 wall     1.02s rss      683 MB
+GH68  closeness_rs   threads1_full              rep1 wall     0.95s rss      683 MB
+GH68  closeness_rs   threads1_full              rep2 wall     1.00s rss      683 MB
+GH68  closeness_rs   threads20_incremental      rep0 wall     0.24s rss      659 MB
+GH68  closeness_rs   threads20_incremental      rep1 wall     0.29s rss      668 MB
+GH68  closeness_rs   threads20_incremental      rep2 wall     0.28s rss      638 MB
+GH68  closeness_rs   threads20_full             rep0 wall     0.27s rss      728 MB
+GH68  closeness_rs   threads20_full             rep1 wall     0.29s rss      757 MB
+GH68  closeness_rs   threads20_full             rep2 wall     0.27s rss      755 MB
+GH68: python/rust split_events identical: True (63 events)
+PL26  domainator_py  matrix_report              rep0 wall     1.02s rss      260 MB
+PL26  domainator_py  matrix_report              rep1 wall     1.00s rss      261 MB
+PL26  domainator_py  matrix_report              rep2 wall     1.00s rss      261 MB
+PL26  domainator_py  build_ssn                  rep0 wall     1.36s rss      292 MB
+PL26  domainator_py  build_ssn                  rep1 wall     1.27s rss      293 MB
+PL26  domainator_py  build_ssn                  rep2 wall     1.28s rss      293 MB
+PL26  domainator_rs  matrix_report              rep0 wall     0.08s rss      111 MB
+PL26  domainator_rs  matrix_report              rep1 wall     0.08s rss      109 MB
+PL26  domainator_rs  matrix_report              rep2 wall     0.08s rss      113 MB
+PL26  domainator_rs  build_ssn                  rep0 wall     0.09s rss      111 MB
+PL26  domainator_rs  build_ssn                  rep1 wall     0.09s rss      112 MB
+PL26  domainator_rs  build_ssn                  rep2 wall     0.09s rss      115 MB
+PL26  domainator_rs  matrix_report_threads1     rep0 wall     0.15s rss      114 MB
+PL26  domainator_rs  matrix_report_threads1     rep1 wall     0.14s rss      114 MB
+PL26  domainator_rs  matrix_report_threads1     rep2 wall     0.14s rss      114 MB
+PL26  domainator_rs  build_ssn_threads1         rep0 wall     0.15s rss      114 MB
+PL26  domainator_rs  build_ssn_threads1         rep1 wall     0.15s rss      114 MB
+PL26  domainator_rs  build_ssn_threads1         rep2 wall     0.15s rss      114 MB
+PL26  closeness_rs   threads1_incremental       rep0 wall     2.41s rss     1599 MB
+PL26  closeness_rs   threads1_incremental       rep1 wall     2.20s rss     1599 MB
+PL26  closeness_rs   threads1_incremental       rep2 wall     2.19s rss     1599 MB
+PL26  closeness_rs   threads1_full              rep0 wall     2.28s rss     1598 MB
+PL26  closeness_rs   threads1_full              rep1 wall     2.25s rss     1598 MB
+PL26  closeness_rs   threads1_full              rep2 wall     2.24s rss     1598 MB
+PL26  closeness_rs   threads20_incremental      rep0 wall     0.82s rss     1716 MB
+PL26  closeness_rs   threads20_incremental      rep1 wall     0.82s rss     1718 MB
+PL26  closeness_rs   threads20_incremental      rep2 wall     0.92s rss     1741 MB
+PL26  closeness_rs   threads20_full             rep0 wall     0.53s rss     1764 MB
+PL26  closeness_rs   threads20_full             rep1 wall     0.53s rss     1764 MB
+PL26  closeness_rs   threads20_full             rep2 wall     0.54s rss     1760 MB
+PL26: python/rust split_events identical: True (5 events)
+GH54  domainator_py  matrix_report              rep0 wall     0.97s rss      255 MB
+GH54  domainator_py  matrix_report              rep1 wall     1.02s rss      256 MB
+GH54  domainator_py  matrix_report              rep2 wall     1.00s rss      255 MB
+GH54  domainator_py  build_ssn                  rep0 wall     1.30s rss      288 MB
+GH54  domainator_py  build_ssn                  rep1 wall     1.30s rss      288 MB
+GH54  domainator_py  build_ssn                  rep2 wall     1.32s rss      288 MB
+GH54  domainator_rs  matrix_report              rep0 wall     0.08s rss      106 MB
+GH54  domainator_rs  matrix_report              rep1 wall     0.08s rss      105 MB
+GH54  domainator_rs  matrix_report              rep2 wall     0.07s rss      105 MB
+GH54  domainator_rs  build_ssn                  rep0 wall     0.08s rss      105 MB
+GH54  domainator_rs  build_ssn                  rep1 wall     0.09s rss      106 MB
+GH54  domainator_rs  build_ssn                  rep2 wall     0.09s rss      102 MB
+GH54  domainator_rs  matrix_report_threads1     rep0 wall     0.15s rss      106 MB
+GH54  domainator_rs  matrix_report_threads1     rep1 wall     0.18s rss      107 MB
+GH54  domainator_rs  matrix_report_threads1     rep2 wall     0.14s rss      106 MB
+GH54  domainator_rs  build_ssn_threads1         rep0 wall     0.14s rss      107 MB
+GH54  domainator_rs  build_ssn_threads1         rep1 wall     0.15s rss      107 MB
+GH54  domainator_rs  build_ssn_threads1         rep2 wall     0.14s rss      107 MB
+GH54  closeness_rs   threads1_incremental       rep0 wall     2.21s rss     1494 MB
+GH54  closeness_rs   threads1_incremental       rep1 wall     2.07s rss     1494 MB
+GH54  closeness_rs   threads1_incremental       rep2 wall     2.33s rss     1494 MB
+GH54  closeness_rs   threads1_full              rep0 wall     2.17s rss     1495 MB
+GH54  closeness_rs   threads1_full              rep1 wall     2.16s rss     1495 MB
+GH54  closeness_rs   threads1_full              rep2 wall     2.19s rss     1495 MB
+GH54  closeness_rs   threads20_incremental      rep0 wall     0.51s rss     1649 MB
+GH54  closeness_rs   threads20_incremental      rep1 wall     0.53s rss     1664 MB
+GH54  closeness_rs   threads20_incremental      rep2 wall     0.54s rss     1609 MB
+GH54  closeness_rs   threads20_full             rep0 wall     0.51s rss     1648 MB
+GH54  closeness_rs   threads20_full             rep1 wall     0.50s rss     1641 MB
+GH54  closeness_rs   threads20_full             rep2 wall     0.50s rss     1644 MB
+GH54: python/rust split_events identical: True (116 events)
+GH45  domainator_py  matrix_report              rep0 wall     1.29s rss      321 MB
+GH45  domainator_py  matrix_report              rep1 wall     1.33s rss      320 MB
+GH45  domainator_py  matrix_report              rep2 wall     1.27s rss      320 MB
+GH45  domainator_py  build_ssn                  rep0 wall     1.60s rss      354 MB
+GH45  domainator_py  build_ssn                  rep1 wall     1.58s rss      353 MB
+GH45  domainator_py  build_ssn                  rep2 wall     1.59s rss      353 MB
+GH45  domainator_rs  matrix_report              rep0 wall     0.18s rss      203 MB
+GH45  domainator_rs  matrix_report              rep1 wall     0.18s rss      202 MB
+GH45  domainator_rs  matrix_report              rep2 wall     0.18s rss      204 MB
+GH45  domainator_rs  build_ssn                  rep0 wall     0.18s rss      203 MB
+GH45  domainator_rs  build_ssn                  rep1 wall     0.19s rss      201 MB
+GH45  domainator_rs  build_ssn                  rep2 wall     0.19s rss      200 MB
+GH45  domainator_rs  matrix_report_threads1     rep0 wall     0.32s rss      196 MB
+GH45  domainator_rs  matrix_report_threads1     rep1 wall     0.32s rss      196 MB
+GH45  domainator_rs  matrix_report_threads1     rep2 wall     0.31s rss      196 MB
+GH45  domainator_rs  build_ssn_threads1         rep0 wall     0.31s rss      196 MB
+GH45  domainator_rs  build_ssn_threads1         rep1 wall     0.32s rss      197 MB
+GH45  domainator_rs  build_ssn_threads1         rep2 wall     0.31s rss      197 MB
+GH45  closeness_rs   threads1_incremental       rep0 wall     2.64s rss     1216 MB
+GH45  closeness_rs   threads1_incremental       rep1 wall     2.57s rss     1216 MB
+GH45  closeness_rs   threads1_incremental       rep2 wall     2.53s rss     1216 MB
+GH45  closeness_rs   threads1_full              rep0 wall     2.58s rss     1237 MB
+GH45  closeness_rs   threads1_full              rep1 wall     2.60s rss     1237 MB
+GH45  closeness_rs   threads1_full              rep2 wall     2.56s rss     1237 MB
+GH45  closeness_rs   threads20_incremental      rep0 wall     0.62s rss     1327 MB
+GH45  closeness_rs   threads20_incremental      rep1 wall     0.71s rss     1317 MB
+GH45  closeness_rs   threads20_incremental      rep2 wall     0.64s rss     1326 MB
+GH45  closeness_rs   threads20_full             rep0 wall     0.67s rss     1329 MB
+GH45  closeness_rs   threads20_full             rep1 wall     0.66s rss     1353 MB
+GH45  closeness_rs   threads20_full             rep2 wall     0.63s rss     1332 MB
+GH45: python/rust split_events identical: True (501 events)
+GH19  domainator_py  matrix_report              rep0 wall     4.32s rss     1361 MB
+GH19  domainator_py  matrix_report              rep1 wall     4.18s rss     1361 MB
+GH19  domainator_py  matrix_report              rep2 wall     4.04s rss     1361 MB
+GH19  domainator_py  build_ssn                  rep0 wall     4.66s rss     1406 MB
+GH19  domainator_py  build_ssn                  rep1 wall     4.35s rss     1405 MB
+GH19  domainator_py  build_ssn                  rep2 wall     4.42s rss     1405 MB
+GH19  domainator_rs  matrix_report              rep0 wall     1.57s rss     1223 MB
+GH19  domainator_rs  matrix_report              rep1 wall     1.51s rss     1207 MB
+GH19  domainator_rs  matrix_report              rep2 wall     1.50s rss     1222 MB
+GH19  domainator_rs  build_ssn                  rep0 wall     1.51s rss     1102 MB
+GH19  domainator_rs  build_ssn                  rep1 wall     1.48s rss     1117 MB
+GH19  domainator_rs  build_ssn                  rep2 wall     1.49s rss     1092 MB
+GH19  domainator_rs  matrix_report_threads1     rep0 wall     3.31s rss     1091 MB
+GH19  domainator_rs  matrix_report_threads1     rep1 wall     3.49s rss     1091 MB
+GH19  domainator_rs  matrix_report_threads1     rep2 wall     3.45s rss     1091 MB
+GH19  domainator_rs  build_ssn_threads1         rep0 wall     3.46s rss     1088 MB
+GH19  domainator_rs  build_ssn_threads1         rep1 wall     3.40s rss     1088 MB
+GH19  domainator_rs  build_ssn_threads1         rep2 wall     3.36s rss     1088 MB
+GH19  closeness_rs   threads1_incremental       rep0 wall    74.20s rss     3148 MB
+GH19  closeness_rs   threads1_incremental       rep1 wall    69.33s rss     3148 MB
+GH19  closeness_rs   threads1_incremental       rep2 wall    69.31s rss     3148 MB
+GH19  closeness_rs   threads1_full              rep0 wall    81.92s rss     3283 MB
+GH19  closeness_rs   threads1_full              rep1 wall    71.22s rss     3283 MB
+GH19  closeness_rs   threads1_full              rep2 wall    76.86s rss     3283 MB
+GH19  closeness_rs   threads20_incremental      rep0 wall    14.89s rss     3501 MB
+GH19  closeness_rs   threads20_incremental      rep1 wall    15.16s rss     3296 MB
+GH19  closeness_rs   threads20_incremental      rep2 wall    14.94s rss     3446 MB
+GH19  closeness_rs   threads20_full             rep0 wall    15.21s rss     3403 MB
+GH19  closeness_rs   threads20_full             rep1 wall    15.44s rss     3452 MB
+GH19  closeness_rs   threads20_full             rep2 wall    16.14s rss     3423 MB
+GH19: python/rust split_events identical: True (500 events)
+GH51  domainator_py  matrix_report              rep0 wall     5.97s rss     1857 MB
+GH51  domainator_py  matrix_report              rep1 wall     5.63s rss     1858 MB
+GH51  domainator_py  matrix_report              rep2 wall     5.45s rss     1857 MB
+GH51  domainator_py  build_ssn                  rep0 wall     6.01s rss     1910 MB
+GH51  domainator_py  build_ssn                  rep1 wall     5.97s rss     1909 MB
+GH51  domainator_py  build_ssn                  rep2 wall     6.06s rss     1910 MB
+GH51  domainator_rs  matrix_report              rep0 wall     2.29s rss     1702 MB
+GH51  domainator_rs  matrix_report              rep1 wall     2.31s rss     1815 MB
+GH51  domainator_rs  matrix_report              rep2 wall     2.14s rss     1806 MB
+GH51  domainator_rs  build_ssn                  rep0 wall     2.03s rss     1562 MB
+GH51  domainator_rs  build_ssn                  rep1 wall     2.04s rss     1620 MB
+GH51  domainator_rs  build_ssn                  rep2 wall     2.09s rss     1593 MB
+GH51  domainator_rs  matrix_report_threads1     rep0 wall     4.82s rss     1547 MB
+GH51  domainator_rs  matrix_report_threads1     rep1 wall     4.92s rss     1547 MB
+GH51  domainator_rs  matrix_report_threads1     rep2 wall     4.83s rss     1547 MB
+GH51  domainator_rs  build_ssn_threads1         rep0 wall     4.93s rss     1546 MB
+GH51  domainator_rs  build_ssn_threads1         rep1 wall     4.75s rss     1546 MB
+GH51  domainator_rs  build_ssn_threads1         rep2 wall     4.70s rss     1546 MB
+GH51  closeness_rs   threads1_incremental       rep0 wall   116.10s rss     3634 MB
+GH51  closeness_rs   threads1_incremental       rep1 wall   110.00s rss     3634 MB
+GH51  closeness_rs   threads1_incremental       rep2 wall   112.29s rss     3634 MB
+GH51  closeness_rs   threads1_full              rep0 wall   115.10s rss     3645 MB
+GH51  closeness_rs   threads1_full              rep1 wall   114.56s rss     3645 MB
+GH51  closeness_rs   threads1_full              rep2 wall   115.39s rss     3645 MB
+GH51  closeness_rs   threads20_incremental      rep0 wall    24.42s rss     3179 MB
+GH51  closeness_rs   threads20_incremental      rep1 wall    24.59s rss     3296 MB
+GH51  closeness_rs   threads20_incremental      rep2 wall    24.87s rss     3230 MB
+GH51  closeness_rs   threads20_full             rep0 wall    24.75s rss     3198 MB
+GH51  closeness_rs   threads20_full             rep1 wall    25.78s rss     3151 MB
+GH51  closeness_rs   threads20_full             rep2 wall    25.93s rss     3208 MB
+GH51: python/rust split_events identical: True (447 events)
+wrote results/timing_runs.tsv
+mkdir -p results/closeness_scipy && set -o pipefail && python3 -I /opt/hornung_benchmark/scripts/closeness_scipy.py <work>/prerun_work/GH55.hdf -o results/closeness_scipy/GH55.tsv \
+    --min 5 --max 180  2>&1 | tee results/closeness_scipy/GH55.log
+GH55.hdf: 1052 nodes, 302970 edges, loaded in 0.08s
+  t=5: 302970 edges, 1.89s
+  t=6: 296565 edges, 1.77s
+  t=7: 292727 edges, 1.72s
+  t=8: 290224 edges, 1.73s
+  t=9: 288246 edges, 1.69s
+  t=10: 286597 edges, 1.67s
+  t=11: 284974 edges, 1.73s
+  t=12: 283531 edges, 0.99s
+  t=13: 282082 edges, 1.03s
+  t=14: 280857 edges, 1.04s
+  t=15: 279825 edges, 0.97s
+  t=16: 278992 edges, 0.96s
+  t=17: 278378 edges, 0.96s
+  t=18: 277964 edges, 0.96s
+  t=19: 277684 edges, 0.93s
+  t=20: 277517 edges, 0.98s
+  t=21: 277394 edges, 1.01s
+  t=22: 277311 edges, 0.99s
+  t=23: 277273 edges, 0.93s
+  t=24: 277240 edges, 0.94s
+  t=25: 277210 edges, 0.93s
+  t=26: 277189 edges, 1.03s
+  t=27: 277169 edges, 0.92s
+  t=28: 277127 edges, 0.91s
+  t=29: 277066 edges, 0.92s
+  t=30: 276970 edges, 0.93s
+  t=31: 276935 edges, 0.89s
+  t=32: 276881 edges, 0.94s
+  t=33: 276826 edges, 0.99s
+  t=34: 276780 edges, 0.94s
+  t=35: 276729 edges, 0.89s
+  t=36: 276683 edges, 0.94s
+  t=37: 276619 edges, 0.93s
+  t=38: 276580 edges, 0.98s
+  t=39: 276540 edges, 0.91s
+  t=40: 276509 edges, 0.92s
+  t=41: 276476 edges, 0.95s
+  t=42: 276434 edges, 0.91s
+  t=43: 276411 edges, 0.96s
+  t=44: 276360 edges, 0.92s
+  t=45: 276317 edges, 0.93s
+  t=46: 276287 edges, 0.94s
+  t=47: 276245 edges, 0.96s
+  t=48: 276195 edges, 0.90s
+  t=49: 276150 edges, 1.00s
+  t=50: 276112 edges, 0.96s
+  t=51: 276073 edges, 0.92s
+  t=52: 276031 edges, 0.93s
+  t=53: 275925 edges, 0.94s
+  t=54: 275856 edges, 0.96s
+  t=55: 275743 edges, 0.91s
+  t=56: 275626 edges, 0.92s
+  t=57: 275508 edges, 0.97s
+  t=58: 275357 edges, 0.93s
+  t=59: 275212 edges, 0.92s
+  t=60: 275028 edges, 0.93s
+  t=61: 274805 edges, 0.91s
+  t=62: 274560 edges, 0.91s
+  t=63: 274354 edges, 0.94s
+  t=64: 274128 edges, 0.95s
+  t=65: 273896 edges, 0.95s
+  t=66: 273685 edges, 0.92s
+  t=67: 273446 edges, 0.94s
+  t=68: 273195 edges, 0.96s
+  t=69: 272955 edges, 0.99s
+  t=70: 272718 edges, 0.98s
+  t=71: 272505 edges, 0.93s
+  t=72: 272239 edges, 0.95s
+  t=73: 271983 edges, 0.98s
+  t=74: 271773 edges, 0.96s
+  t=75: 271596 edges, 0.92s
+  t=76: 271379 edges, 0.89s
+  t=77: 271150 edges, 0.93s
+  t=78: 270910 edges, 0.91s
+  t=79: 270650 edges, 0.90s
+  t=80: 270432 edges, 0.92s
+  t=81: 270205 edges, 0.91s
+  t=82: 269956 edges, 0.89s
+  t=83: 269697 edges, 0.88s
+  t=84: 269457 edges, 0.92s
+  t=85: 269196 edges, 0.92s
+  t=86: 268921 edges, 0.89s
+  t=87: 268626 edges, 0.91s
+  t=88: 268248 edges, 0.91s
+  t=89: 267827 edges, 0.92s
+  t=90: 267460 edges, 0.91s
+  t=91: 267074 edges, 0.90s
+  t=92: 266599 edges, 0.93s
+  t=93: 266108 edges, 0.91s
+  t=94: 265595 edges, 0.92s
+  t=95: 264972 edges, 0.90s
+  t=96: 264310 edges, 0.88s
+  t=97: 263549 edges, 0.95s
+  t=98: 262792 edges, 0.89s
+  t=99: 261930 edges, 0.90s
+  t=100: 261061 edges, 0.96s
+  t=101: 260153 edges, 0.92s
+  t=102: 259291 edges, 0.89s
+  t=103: 258589 edges, 0.86s
+  t=104: 257903 edges, 0.93s
+  t=105: 257218 edges, 0.92s
+  t=106: 256556 edges, 0.90s
+  t=107: 255947 edges, 0.91s
+  t=108: 255260 edges, 0.88s
+  t=109: 254615 edges, 0.90s
+  t=110: 253925 edges, 0.86s
+  t=111: 253130 edges, 0.92s
+  t=112: 252297 edges, 0.88s
+  t=113: 251573 edges, 0.85s
+  t=114: 250917 edges, 0.90s
+  t=115: 250235 edges, 0.85s
+  t=116: 249640 edges, 0.90s
+  t=117: 249176 edges, 0.83s
+  t=118: 248725 edges, 0.86s
+  t=119: 248311 edges, 0.87s
+  t=120: 247856 edges, 0.83s
+  t=121: 247432 edges, 0.85s
+  t=122: 247002 edges, 0.90s
+  t=123: 246536 edges, 0.84s
+  t=124: 246095 edges, 0.86s
+  t=125: 245602 edges, 0.85s
+  t=126: 245041 edges, 0.90s
+  t=127: 244419 edges, 0.81s
+  t=128: 243705 edges, 0.87s
+  t=129: 242960 edges, 0.85s
+  t=130: 242182 edges, 0.83s
+  t=131: 241290 edges, 0.81s
+  t=132: 240334 edges, 0.84s
+  t=133: 239325 edges, 0.85s
+  t=134: 238353 edges, 0.85s
+  t=135: 237363 edges, 0.77s
+  t=136: 236427 edges, 0.80s
+  t=137: 235451 edges, 0.82s
+  t=138: 234505 edges, 0.82s
+  t=139: 233578 edges, 0.79s
+  t=140: 232757 edges, 0.80s
+  t=141: 231874 edges, 0.78s
+  t=142: 230830 edges, 0.81s
+  t=143: 229845 edges, 0.78s
+  t=144: 228846 edges, 0.79s
+  t=145: 227922 edges, 0.77s
+  t=146: 226911 edges, 0.82s
+  t=147: 225895 edges, 0.79s
+  t=148: 224818 edges, 0.74s
+  t=149: 223658 edges, 0.71s
+  t=150: 222365 edges, 0.70s
+  t=151: 220975 edges, 0.69s
+  t=152: 219584 edges, 0.69s
+  t=153: 218059 edges, 0.70s
+  t=154: 216404 edges, 0.71s
+  t=155: 214660 edges, 0.69s
+  t=156: 212746 edges, 0.66s
+  t=157: 210800 edges, 0.67s
+  t=158: 208998 edges, 0.65s
+  t=159: 207206 edges, 0.65s
+  t=160: 205502 edges, 0.65s
+  t=161: 203747 edges, 0.64s
+  t=162: 201962 edges, 0.64s
+  t=163: 200223 edges, 0.63s
+  t=164: 198478 edges, 0.62s
+  t=165: 196751 edges, 0.62s
+  t=166: 194981 edges, 0.60s
+  t=167: 193200 edges, 0.60s
+  t=168: 191372 edges, 0.59s
+  t=169: 189606 edges, 0.58s
+  t=170: 187887 edges, 0.59s
+  t=171: 186098 edges, 0.60s
+  t=172: 184385 edges, 0.57s
+  t=173: 182684 edges, 0.59s
+  t=174: 181018 edges, 0.55s
+  t=175: 179226 edges, 0.55s
+  t=176: 177483 edges, 0.55s
+  t=177: 175728 edges, 0.55s
+  t=178: 173901 edges, 0.54s
+  t=179: 172136 edges, 0.53s
+  t=180: 170336 edges, 0.52s
+wrote results/closeness_scipy/GH55.tsv; sweep loop 157.8s, load 0.08s
+mkdir -p results/closeness_scipy && set -o pipefail && python3 -I /opt/hornung_benchmark/scripts/closeness_scipy.py <work>/prerun_work/GH68.hdf -o results/closeness_scipy/GH68.tsv \
+    --min 5 --max 180  2>&1 | tee results/closeness_scipy/GH68.log
+GH68.hdf: 1510 nodes, 1137111 edges, loaded in 0.38s
+  t=5: 1137111 edges, 9.52s
+  t=6: 1135518 edges, 9.22s
+  t=7: 1134671 edges, 9.29s
+  t=8: 1133630 edges, 9.22s
+  t=9: 1132194 edges, 9.42s
+  t=10: 1130713 edges, 9.24s
+  t=11: 1128062 edges, 9.34s
+  t=12: 1124960 edges, 9.26s
+  t=13: 1119422 edges, 9.24s
+  t=14: 1110209 edges, 9.09s
+  t=15: 1097160 edges, 8.88s
+  t=16: 1077186 edges, 8.91s
+  t=17: 1055648 edges, 8.69s
+  t=18: 1036871 edges, 8.52s
+  t=19: 1020024 edges, 8.51s
+  t=20: 1001757 edges, 8.22s
+  t=21: 977357 edges, 7.94s
+  t=22: 953814 edges, 7.73s
+  t=23: 926533 edges, 7.61s
+  t=24: 893077 edges, 7.37s
+  t=25: 857337 edges, 7.10s
+  t=26: 823597 edges, 6.83s
+  t=27: 786324 edges, 6.43s
+  t=28: 754340 edges, 6.22s
+  t=29: 729879 edges, 6.03s
+  t=30: 707245 edges, 5.90s
+  t=31: 682652 edges, 5.88s
+  t=32: 655701 edges, 5.46s
+  t=33: 624152 edges, 5.15s
+  t=34: 600234 edges, 4.92s
+  t=35: 581591 edges, 4.77s
+  t=36: 567328 edges, 4.66s
+  t=37: 560601 edges, 4.64s
+  t=38: 554506 edges, 4.53s
+  t=39: 549143 edges, 4.54s
+  t=40: 545834 edges, 4.47s
+  t=41: 543364 edges, 4.50s
+  t=42: 540460 edges, 4.34s
+  t=43: 536960 edges, 4.44s
+  t=44: 534033 edges, 5.48s
+  t=45: 531364 edges, 4.81s
+  t=46: 528998 edges, 4.43s
+  t=47: 526558 edges, 4.38s
+  t=48: 524078 edges, 4.36s
+  t=49: 521775 edges, 4.41s
+  t=50: 519374 edges, 4.37s
+  t=51: 517023 edges, 1.98s
+  t=52: 515497 edges, 1.97s
+  t=53: 514082 edges, 1.95s
+  t=54: 512957 edges, 2.01s
+  t=55: 511832 edges, 1.99s
+  t=56: 510438 edges, 1.96s
+  t=57: 508971 edges, 2.04s
+  t=58: 507829 edges, 1.96s
+  t=59: 506381 edges, 1.92s
+  t=60: 504799 edges, 1.97s
+  t=61: 502843 edges, 1.95s
+  t=62: 500291 edges, 1.90s
+  t=63: 497642 edges, 1.91s
+  t=64: 494860 edges, 1.94s
+  t=65: 492352 edges, 1.88s
+  t=66: 490243 edges, 1.83s
+  t=67: 488202 edges, 1.87s
+  t=68: 486056 edges, 1.85s
+  t=69: 484348 edges, 1.89s
+  t=70: 482308 edges, 1.80s
+  t=71: 480722 edges, 1.85s
+  t=72: 479317 edges, 1.86s
+  t=73: 477837 edges, 1.93s
+  t=74: 476343 edges, 1.83s
+  t=75: 474725 edges, 1.86s
+  t=76: 472571 edges, 2.29s
+  t=77: 469569 edges, 1.77s
+  t=78: 466666 edges, 1.78s
+  t=79: 463762 edges, 1.77s
+  t=80: 460269 edges, 1.89s
+  t=81: 456456 edges, 1.72s
+  t=82: 451664 edges, 1.71s
+  t=83: 444281 edges, 1.73s
+  t=84: 434106 edges, 1.64s
+  t=85: 418133 edges, 1.59s
+  t=86: 401458 edges, 1.48s
+  t=87: 384906 edges, 1.47s
+  t=88: 366688 edges, 1.33s
+  t=89: 351754 edges, 1.28s
+  t=90: 339624 edges, 1.25s
+  t=91: 330326 edges, 1.19s
+  t=92: 321993 edges, 1.20s
+  t=93: 315633 edges, 1.11s
+  t=94: 312338 edges, 1.09s
+  t=95: 310908 edges, 1.09s
+  t=96: 308887 edges, 1.10s
+  t=97: 306854 edges, 1.07s
+  t=98: 304968 edges, 1.07s
+  t=99: 303816 edges, 1.08s
+  t=100: 302558 edges, 1.07s
+  t=101: 301808 edges, 1.05s
+  t=102: 300795 edges, 1.08s
+  t=103: 298599 edges, 1.04s
+  t=104: 294902 edges, 1.05s
+  t=105: 292512 edges, 1.01s
+  t=106: 290166 edges, 1.04s
+  t=107: 287324 edges, 1.00s
+  t=108: 284985 edges, 1.01s
+  t=109: 283925 edges, 1.00s
+  t=110: 283353 edges, 0.98s
+  t=111: 282881 edges, 0.97s
+  t=112: 282251 edges, 0.82s
+  t=113: 281516 edges, 0.66s
+  t=114: 280732 edges, 0.64s
+  t=115: 280297 edges, 0.65s
+  t=116: 279916 edges, 0.67s
+  t=117: 279375 edges, 0.65s
+  t=118: 278644 edges, 0.65s
+  t=119: 277994 edges, 0.64s
+  t=120: 277015 edges, 0.64s
+  t=121: 276102 edges, 0.65s
+  t=122: 275200 edges, 0.66s
+  t=123: 274400 edges, 0.64s
+  t=124: 273489 edges, 0.60s
+  t=125: 272979 edges, 0.64s
+  t=126: 272125 edges, 0.63s
+  t=127: 271804 edges, 0.63s
+  t=128: 271551 edges, 0.63s
+  t=129: 271431 edges, 0.61s
+  t=130: 271305 edges, 0.62s
+  t=131: 271164 edges, 0.60s
+  t=132: 270975 edges, 0.63s
+  t=133: 270843 edges, 0.64s
+  t=134: 270684 edges, 0.64s
+  t=135: 270512 edges, 0.62s
+  t=136: 270313 edges, 0.65s
+  t=137: 269920 edges, 0.61s
+  t=138: 269775 edges, 0.63s
+  t=139: 269579 edges, 0.63s
+  t=140: 269179 edges, 0.61s
+  t=141: 268455 edges, 0.65s
+  t=142: 267403 edges, 0.66s
+  t=143: 266662 edges, 0.61s
+  t=144: 265931 edges, 0.62s
+  t=145: 265206 edges, 0.61s
+  t=146: 264277 edges, 0.61s
+  t=147: 263789 edges, 0.63s
+  t=148: 263460 edges, 0.66s
+  t=149: 263192 edges, 0.62s
+  t=150: 262998 edges, 0.60s
+  t=151: 262841 edges, 0.60s
+  t=152: 262676 edges, 0.61s
+  t=153: 262590 edges, 0.60s
+  t=154: 262514 edges, 0.59s
+  t=155: 262455 edges, 0.60s
+  t=156: 262338 edges, 0.60s
+  t=157: 262261 edges, 0.59s
+  t=158: 262172 edges, 0.60s
+  t=159: 262032 edges, 0.59s
+  t=160: 261882 edges, 0.60s
+  t=161: 261746 edges, 0.55s
+  t=162: 261648 edges, 0.58s
+  t=163: 261525 edges, 0.59s
+  t=164: 261405 edges, 0.57s
+  t=165: 261315 edges, 0.58s
+  t=166: 261185 edges, 0.58s
+  t=167: 260864 edges, 0.59s
+  t=168: 260366 edges, 0.56s
+  t=169: 260052 edges, 0.57s
+  t=170: 259786 edges, 0.58s
+  t=171: 259481 edges, 0.60s
+  t=172: 258943 edges, 0.56s
+  t=173: 258228 edges, 0.60s
+  t=174: 257754 edges, 0.58s
+  t=175: 257391 edges, 0.58s
+  t=176: 257234 edges, 0.58s
+  t=177: 257025 edges, 0.61s
+  t=178: 256462 edges, 0.58s
+  t=179: 255260 edges, 0.56s
+  t=180: 254211 edges, 0.56s
+wrote results/closeness_scipy/GH68.tsv; sweep loop 449.0s, load 0.38s
+mkdir -p results/closeness_scipy && set -o pipefail && python3 -I /opt/hornung_benchmark/scripts/closeness_scipy.py <work>/prerun_work/PL26.hdf -o results/closeness_scipy/PL26.tsv \
+    --min 5 --max 180  2>&1 | tee results/closeness_scipy/PL26.log
+PL26.hdf: 1657 nodes, 1371271 edges, loaded in 0.40s
+  t=5: 1371271 edges, 12.16s
+  t=6: 1370386 edges, 11.95s
+  t=7: 1369442 edges, 11.90s
+  t=8: 1368666 edges, 11.94s
+  t=9: 1367784 edges, 12.14s
+  t=10: 1366702 edges, 12.18s
+  t=11: 1365404 edges, 12.10s
+  t=12: 1363971 edges, 12.48s
+  t=13: 1362406 edges, 12.29s
+  t=14: 1360776 edges, 12.13s
+  t=15: 1358796 edges, 12.39s
+  t=16: 1356710 edges, 12.29s
+  t=17: 1354380 edges, 12.27s
+  t=18: 1351853 edges, 11.92s
+  t=19: 1349276 edges, 12.17s
+  t=20: 1346887 edges, 12.18s
+  t=21: 1344792 edges, 12.11s
+  t=22: 1342903 edges, 11.95s
+  t=23: 1341003 edges, 11.87s
+  t=24: 1339290 edges, 11.86s
+  t=25: 1337501 edges, 12.05s
+  t=26: 1336039 edges, 12.06s
+  t=27: 1334851 edges, 11.99s
+  t=28: 1333716 edges, 11.82s
+  t=29: 1332800 edges, 11.97s
+  t=30: 1332143 edges, 11.89s
+  t=31: 1331722 edges, 11.88s
+  t=32: 1331436 edges, 11.99s
+  t=33: 1331142 edges, 11.82s
+  t=34: 1330872 edges, 11.73s
+  t=35: 1330756 edges, 11.96s
+  t=36: 1330682 edges, 11.86s
+  t=37: 1330652 edges, 12.00s
+  t=38: 1330634 edges, 12.00s
+  t=39: 1330625 edges, 11.78s
+  t=40: 1330605 edges, 11.86s
+  t=41: 1330601 edges, 12.15s
+  t=42: 1330596 edges, 12.25s
+  t=43: 1330588 edges, 12.11s
+  t=44: 1330583 edges, 11.66s
+  t=45: 1330580 edges, 11.58s
+  t=46: 1330579 edges, 11.56s
+  t=47: 1330579 edges, 12.15s
+  t=48: 1330578 edges, 11.67s
+  t=49: 1330577 edges, 11.55s
+  t=50: 1330577 edges, 11.53s
+  t=51: 1330576 edges, 11.37s
+  t=52: 1330576 edges, 11.42s
+  t=53: 1330576 edges, 11.39s
+  t=54: 1330568 edges, 11.47s
+  t=55: 1330568 edges, 11.68s
+  t=56: 1330566 edges, 11.63s
+  t=57: 1330565 edges, 11.75s
+  t=58: 1330563 edges, 11.52s
+  t=59: 1330561 edges, 11.51s
+  t=60: 1330556 edges, 11.40s
+  t=61: 1330554 edges, 11.40s
+  t=62: 1330548 edges, 11.70s
+  t=63: 1330547 edges, 11.58s
+  t=64: 1330539 edges, 11.61s
+  t=65: 1330536 edges, 11.54s
+  t=66: 1330533 edges, 11.55s
+  t=67: 1330527 edges, 11.49s
+  t=68: 1330518 edges, 11.50s
+  t=69: 1330507 edges, 11.45s
+  t=70: 1330497 edges, 11.61s
+  t=71: 1330486 edges, 11.64s
+  t=72: 1330479 edges, 12.68s
+  t=73: 1330469 edges, 12.05s
+  t=74: 1330461 edges, 12.37s
+  t=75: 1330438 edges, 12.28s
+  t=76: 1330420 edges, 11.96s
+  t=77: 1330406 edges, 11.92s
+  t=78: 1330396 edges, 12.32s
+  t=79: 1330384 edges, 11.56s
+  t=80: 1330360 edges, 11.55s
+  t=81: 1330320 edges, 11.55s
+  t=82: 1330268 edges, 11.75s
+  t=83: 1330204 edges, 11.78s
+  t=84: 1330145 edges, 11.77s
+  t=85: 1330072 edges, 11.74s
+  t=86: 1329994 edges, 11.81s
+  t=87: 1329885 edges, 11.78s
+  t=88: 1329776 edges, 11.96s
+  t=89: 1329632 edges, 11.90s
+  t=90: 1329492 edges, 11.83s
+  t=91: 1329332 edges, 11.63s
+  t=92: 1329144 edges, 11.51s
+  t=93: 1328894 edges, 11.80s
+  t=94: 1328613 edges, 11.77s
+  t=95: 1328318 edges, 11.73s
+  t=96: 1327997 edges, 11.76s
+  t=97: 1327638 edges, 11.80s
+  t=98: 1327050 edges, 12.09s
+  t=99: 1326380 edges, 11.59s
+  t=100: 1325666 edges, 11.60s
+  t=101: 1325002 edges, 11.82s
+  t=102: 1324103 edges, 11.87s
+  t=103: 1323448 edges, 11.84s
+  t=104: 1322783 edges, 11.89s
+  t=105: 1322109 edges, 11.70s
+  t=106: 1321323 edges, 11.47s
+  t=107: 1320288 edges, 11.48s
+  t=108: 1319256 edges, 11.43s
+  t=109: 1318070 edges, 11.59s
+  t=110: 1316482 edges, 11.69s
+  t=111: 1314758 edges, 11.61s
+  t=112: 1312484 edges, 11.84s
+  t=113: 1310106 edges, 12.09s
+  t=114: 1307609 edges, 12.22s
+  t=115: 1305015 edges, 11.45s
+  t=116: 1302067 edges, 11.32s
+  t=117: 1299156 edges, 11.47s
+  t=118: 1296008 edges, 11.59s
+  t=119: 1292714 edges, 11.49s
+  t=120: 1289180 edges, 11.50s
+  t=121: 1285668 edges, 11.42s
+  t=122: 1281720 edges, 11.14s
+  t=123: 1278128 edges, 11.13s
+  t=124: 1274642 edges, 11.07s
+  t=125: 1271438 edges, 11.21s
+  t=126: 1268094 edges, 11.20s
+  t=127: 1264620 edges, 11.17s
+  t=128: 1261338 edges, 11.24s
+  t=129: 1258249 edges, 11.11s
+  t=130: 1255513 edges, 10.95s
+  t=131: 1252418 edges, 10.90s
+  t=132: 1249226 edges, 11.06s
+  t=133: 1245929 edges, 10.93s
+  t=134: 1242300 edges, 11.07s
+  t=135: 1238449 edges, 11.01s
+  t=136: 1234352 edges, 10.91s
+  t=137: 1229729 edges, 10.93s
+  t=138: 1224187 edges, 10.98s
+  t=139: 1218204 edges, 10.88s
+  t=140: 1212247 edges, 10.88s
+  t=141: 1205406 edges, 10.81s
+  t=142: 1197883 edges, 10.69s
+  t=143: 1188736 edges, 10.46s
+  t=144: 1179178 edges, 10.43s
+  t=145: 1168635 edges, 10.27s
+  t=146: 1156167 edges, 10.30s
+  t=147: 1143359 edges, 10.18s
+  t=148: 1128589 edges, 10.09s
+  t=149: 1113999 edges, 9.99s
+  t=150: 1099577 edges, 9.89s
+  t=151: 1084764 edges, 10.33s
+  t=152: 1071885 edges, 9.73s
+  t=153: 1059420 edges, 9.59s
+  t=154: 1048525 edges, 9.42s
+  t=155: 1038231 edges, 9.30s
+  t=156: 1028340 edges, 9.13s
+  t=157: 1019838 edges, 8.97s
+  t=158: 1011475 edges, 9.08s
+  t=159: 1003497 edges, 9.45s
+  t=160: 995686 edges, 8.98s
+  t=161: 988125 edges, 8.93s
+  t=162: 979546 edges, 8.86s
+  t=163: 971364 edges, 8.75s
+  t=164: 961753 edges, 8.45s
+  t=165: 952734 edges, 8.63s
+  t=166: 942824 edges, 8.50s
+  t=167: 932639 edges, 8.39s
+  t=168: 922976 edges, 8.38s
+  t=169: 913054 edges, 8.18s
+  t=170: 903796 edges, 8.15s
+  t=171: 893958 edges, 7.96s
+  t=172: 884696 edges, 7.77s
+  t=173: 875269 edges, 7.88s
+  t=174: 865564 edges, 7.74s
+  t=175: 855514 edges, 7.74s
+  t=176: 845149 edges, 7.66s
+  t=177: 834985 edges, 7.41s
+  t=178: 824012 edges, 7.41s
+  t=179: 813192 edges, 7.35s
+  t=180: 802631 edges, 7.10s
+wrote results/closeness_scipy/PL26.tsv; sweep loop 1962.0s, load 0.40s
+mkdir -p results/closeness_scipy && set -o pipefail && python3 -I /opt/hornung_benchmark/scripts/closeness_scipy.py <work>/prerun_work/GH54.hdf -o results/closeness_scipy/GH54.tsv \
+    --min 5 --max 180  2>&1 | tee results/closeness_scipy/GH54.log
+GH54.hdf: 1594 nodes, 1269601 edges, loaded in 0.39s
+  t=5: 1269601 edges, 11.03s
+  t=6: 1269499 edges, 11.00s
+  t=7: 1269310 edges, 11.02s
+  t=8: 1268999 edges, 10.95s
+  t=9: 1268535 edges, 10.88s
+  t=10: 1268308 edges, 10.77s
+  t=11: 1268232 edges, 10.71s
+  t=12: 1268208 edges, 10.75s
+  t=13: 1268177 edges, 10.80s
+  t=14: 1268147 edges, 10.87s
+  t=15: 1268116 edges, 10.89s
+  t=16: 1268100 edges, 10.98s
+  t=17: 1268081 edges, 10.79s
+  t=18: 1268063 edges, 10.94s
+  t=19: 1268034 edges, 10.89s
+  t=20: 1268018 edges, 10.98s
+  t=21: 1267999 edges, 10.97s
+  t=22: 1267949 edges, 10.94s
+  t=23: 1267876 edges, 10.76s
+  t=24: 1267715 edges, 10.75s
+  t=25: 1267499 edges, 10.65s
+  t=26: 1267250 edges, 10.95s
+  t=27: 1266898 edges, 10.89s
+  t=28: 1266707 edges, 10.89s
+  t=29: 1266587 edges, 10.90s
+  t=30: 1266515 edges, 10.94s
+  t=31: 1266472 edges, 11.09s
+  t=32: 1266422 edges, 10.99s
+  t=33: 1266391 edges, 10.91s
+  t=34: 1266353 edges, 10.91s
+  t=35: 1266333 edges, 10.92s
+  t=36: 1266309 edges, 11.27s
+  t=37: 1266288 edges, 10.94s
+  t=38: 1266252 edges, 10.76s
+  t=39: 1266234 edges, 10.85s
+  t=40: 1266209 edges, 10.96s
+  t=41: 1266175 edges, 10.92s
+  t=42: 1266120 edges, 10.92s
+  t=43: 1266070 edges, 10.85s
+  t=44: 1265956 edges, 10.89s
+  t=45: 1265785 edges, 10.94s
+  t=46: 1265464 edges, 10.95s
+  t=47: 1265170 edges, 10.85s
+  t=48: 1264934 edges, 10.86s
+  t=49: 1264760 edges, 10.77s
+  t=50: 1264606 edges, 10.81s
+  t=51: 1264480 edges, 10.67s
+  t=52: 1264376 edges, 10.82s
+  t=53: 1264303 edges, 10.83s
+  t=54: 1264224 edges, 10.91s
+  t=55: 1264169 edges, 10.92s
+  t=56: 1264103 edges, 10.82s
+  t=57: 1264014 edges, 10.91s
+  t=58: 1263922 edges, 10.88s
+  t=59: 1263803 edges, 10.83s
+  t=60: 1263669 edges, 10.93s
+  t=61: 1263496 edges, 10.82s
+  t=62: 1263290 edges, 10.73s
+  t=63: 1263094 edges, 10.66s
+  t=64: 1262818 edges, 10.71s
+  t=65: 1262492 edges, 10.81s
+  t=66: 1262152 edges, 11.00s
+  t=67: 1261778 edges, 10.88s
+  t=68: 1261252 edges, 10.89s
+  t=69: 1260752 edges, 10.81s
+  t=70: 1260077 edges, 10.77s
+  t=71: 1259576 edges, 10.62s
+  t=72: 1259103 edges, 10.60s
+  t=73: 1258606 edges, 10.67s
+  t=74: 1258076 edges, 10.76s
+  t=75: 1257500 edges, 10.73s
+  t=76: 1256783 edges, 10.80s
+  t=77: 1255977 edges, 10.84s
+  t=78: 1255057 edges, 10.78s
+  t=79: 1253781 edges, 10.74s
+  t=80: 1252391 edges, 10.77s
+  t=81: 1250793 edges, 10.75s
+  t=82: 1248919 edges, 10.68s
+  t=83: 1246669 edges, 10.51s
+  t=84: 1244152 edges, 10.45s
+  t=85: 1241325 edges, 10.43s
+  t=86: 1238415 edges, 10.63s
+  t=87: 1235277 edges, 10.64s
+  t=88: 1231921 edges, 10.44s
+  t=89: 1228108 edges, 10.70s
+  t=90: 1223931 edges, 10.42s
+  t=91: 1219399 edges, 10.76s
+  t=92: 1214200 edges, 10.67s
+  t=93: 1207844 edges, 10.53s
+  t=94: 1200928 edges, 10.37s
+  t=95: 1193281 edges, 10.31s
+  t=96: 1184854 edges, 10.23s
+  t=97: 1175509 edges, 10.00s
+  t=98: 1165380 edges, 9.88s
+  t=99: 1154925 edges, 10.06s
+  t=100: 1143779 edges, 9.91s
+  t=101: 1132068 edges, 9.71s
+  t=102: 1120329 edges, 9.65s
+  t=103: 1107704 edges, 9.66s
+  t=104: 1095346 edges, 9.33s
+  t=105: 1083005 edges, 9.39s
+  t=106: 1070636 edges, 9.30s
+  t=107: 1058320 edges, 9.21s
+  t=108: 1047148 edges, 9.07s
+  t=109: 1036072 edges, 9.04s
+  t=110: 1025938 edges, 8.94s
+  t=111: 1016677 edges, 8.92s
+  t=112: 1007882 edges, 8.54s
+  t=113: 999902 edges, 8.63s
+  t=114: 992977 edges, 8.56s
+  t=115: 986380 edges, 8.53s
+  t=116: 980025 edges, 8.44s
+  t=117: 974252 edges, 8.30s
+  t=118: 969027 edges, 8.36s
+  t=119: 964157 edges, 8.16s
+  t=120: 960006 edges, 8.17s
+  t=121: 955827 edges, 8.25s
+  t=122: 951844 edges, 8.16s
+  t=123: 948402 edges, 8.13s
+  t=124: 945251 edges, 8.15s
+  t=125: 942354 edges, 8.12s
+  t=126: 939541 edges, 7.96s
+  t=127: 936809 edges, 7.88s
+  t=128: 934078 edges, 8.01s
+  t=129: 931223 edges, 7.97s
+  t=130: 928180 edges, 7.95s
+  t=131: 924883 edges, 7.96s
+  t=132: 921158 edges, 7.80s
+  t=133: 917061 edges, 7.82s
+  t=134: 912539 edges, 7.31s
+  t=135: 907836 edges, 7.34s
+  t=136: 902428 edges, 7.24s
+  t=137: 896542 edges, 6.83s
+  t=138: 890306 edges, 6.74s
+  t=139: 884031 edges, 6.66s
+  t=140: 877913 edges, 6.58s
+  t=141: 871460 edges, 6.49s
+  t=142: 864886 edges, 6.48s
+  t=143: 858041 edges, 6.28s
+  t=144: 851170 edges, 6.30s
+  t=145: 844037 edges, 6.26s
+  t=146: 836782 edges, 6.31s
+  t=147: 829099 edges, 6.18s
+  t=148: 820831 edges, 6.15s
+  t=149: 812476 edges, 5.99s
+  t=150: 803929 edges, 6.02s
+  t=151: 794571 edges, 5.91s
+  t=152: 784577 edges, 5.72s
+  t=153: 773847 edges, 5.65s
+  t=154: 763121 edges, 5.66s
+  t=155: 751749 edges, 5.47s
+  t=156: 739851 edges, 5.42s
+  t=157: 727141 edges, 5.36s
+  t=158: 713085 edges, 5.16s
+  t=159: 698401 edges, 5.03s
+  t=160: 683031 edges, 4.94s
+  t=161: 667091 edges, 4.77s
+  t=162: 650837 edges, 4.60s
+  t=163: 633687 edges, 4.44s
+  t=164: 615702 edges, 4.24s
+  t=165: 597912 edges, 4.21s
+  t=166: 579548 edges, 4.11s
+  t=167: 561305 edges, 3.98s
+  t=168: 542623 edges, 3.81s
+  t=169: 523502 edges, 3.71s
+  t=170: 504836 edges, 3.53s
+  t=171: 484907 edges, 3.43s
+  t=172: 464696 edges, 3.19s
+  t=173: 444722 edges, 3.05s
+  t=174: 423994 edges, 2.91s
+  t=175: 403459 edges, 3.10s
+  t=176: 383418 edges, 2.60s
+  t=177: 363863 edges, 2.58s
+  t=178: 344602 edges, 2.23s
+  t=179: 326065 edges, 2.06s
+  t=180: 308839 edges, 1.99s
+wrote results/closeness_scipy/GH54.tsv; sweep loop 1560.4s, load 0.39s
+mkdir -p results/closeness_scipy && set -o pipefail && python3 -I /opt/hornung_benchmark/scripts/closeness_scipy.py <work>/prerun_work/GH45.hdf -o results/closeness_scipy/GH45.tsv \
+    --min 5 --max 180 --sample 10 2>&1 | tee results/closeness_scipy/GH45.log
+GH45.hdf: 3200 nodes, 2570368 edges, loaded in 0.56s
+  t=5: 2570368 edges, 45.38s
+  t=24: 2058964 edges, 20.01s
+  t=44: 1743451 edges, 16.34s
+  t=63: 1321537 edges, 12.29s
+  t=83: 614143 edges, 5.18s
+  t=102: 122396 edges, 0.70s
+  t=122: 21038 edges, 0.05s
+  t=141: 4976 edges, 0.03s
+  t=161: 33 edges, 0.03s
+  t=180: 10 edges, 0.03s
+wrote results/closeness_scipy/GH45.tsv; sweep loop 100.6s, load 0.56s
+mkdir -p results/closeness_scipy && set -o pipefail && python3 -I /opt/hornung_benchmark/scripts/closeness_scipy.py <work>/prerun_work/GH19.hdf -o results/closeness_scipy/GH19.tsv \
+    --min 10 --max 180 --sample 10 --sources 500 2>&1 | tee results/closeness_scipy/GH19.log
+GH19.hdf: 11290 nodes, 23516536 edges, loaded in 3.31s
+  t=10: 23516536 edges, 1382.06s
+  t=29: 10073645 edges, 331.36s
+  t=48: 4520736 edges, 119.66s
+  t=67: 3190559 edges, 47.48s
+  t=86: 2338541 edges, 19.38s
+  t=104: 1342126 edges, 6.78s
+  t=123: 933420 edges, 4.61s
+  t=142: 668075 edges, 3.53s
+  t=161: 339679 edges, 1.62s
+  t=180: 143897 edges, 0.46s
+wrote results/closeness_scipy/GH19.tsv; sweep loop 92.1s, load 3.31s
+mkdir -p results/closeness_scipy && set -o pipefail && python3 -I /opt/hornung_benchmark/scripts/closeness_scipy.py <work>/prerun_work/GH51.hdf -o results/closeness_scipy/GH51.tsv \
+    --min 10 --max 180 --sample 10 --sources 500 2>&1 | tee results/closeness_scipy/GH51.log
+GH51.hdf: 10086 nodes, 33530398 edges, loaded in 4.55s
+  t=10: 33530398 edges, 1792.25s
+  t=29: 23594806 edges, 1193.03s
+  t=48: 17314275 edges, 829.14s
+  t=67: 12115770 edges, 319.35s
+  t=86: 8939312 edges, 240.52s
+  t=104: 6512794 edges, 111.77s
+  t=123: 5719626 edges, 93.77s
+  t=142: 4941805 edges, 55.44s
+  t=161: 3475922 edges, 36.24s
+  t=180: 1872211 edges, 15.61s
+wrote results/closeness_scipy/GH51.tsv; sweep loop 251.8s, load 4.55s
+mkdir -p results/closeness_networkx && set -o pipefail && python3 -I /opt/hornung_benchmark/scripts/closeness_networkx.py <work>/prerun_work/GH55.hdf -o results/closeness_networkx/GH55.tsv \
+    --min 5 --max 180  2>&1 | tee results/closeness_networkx/GH55.log
+GH55.hdf: 1052 nodes, 302970 edges, loaded in 0.08s
+  t=5: 302970 edges, ok, closeness 16.46s (all sources), avg 0.662076
+  t=6: 296565 edges, ok, closeness 16.70s (all sources), avg 0.619548
+  t=7: 292727 edges, ok, closeness 15.48s (all sources), avg 0.584828
+  t=8: 290224 edges, ok, closeness 16.94s (all sources), avg 0.561596
+  t=9: 288246 edges, ok, closeness 17.42s (all sources), avg 0.545625
+  t=10: 286597 edges, ok, closeness 17.79s (all sources), avg 0.539232
+  t=11: 284974 edges, ok, closeness 19.04s (all sources), avg 0.519490
+  t=12: 283531 edges, ok, closeness 17.08s (all sources), avg 0.914464
+  t=13: 282082 edges, ok, closeness 16.54s (all sources), avg 0.910081
+  t=14: 280857 edges, ok, closeness 15.65s (all sources), avg 0.905881
+  t=15: 279825 edges, ok, closeness 15.70s (all sources), avg 0.901854
+  t=16: 278992 edges, ok, closeness 15.51s (all sources), avg 0.897107
+  t=17: 278378 edges, ok, closeness 15.60s (all sources), avg 0.893687
+  t=18: 277964 edges, ok, closeness 16.55s (all sources), avg 0.887612
+  t=19: 277684 edges, ok, closeness 16.72s (all sources), avg 0.881221
+  t=20: 277517 edges, ok, closeness 16.35s (all sources), avg 0.875680
+  t=21: 277394 edges, ok, closeness 15.96s (all sources), avg 0.870811
+  t=22: 277311 edges, ok, closeness 15.08s (all sources), avg 0.866841
+  t=23: 277273 edges, ok, closeness 15.58s (all sources), avg 0.860786
+  t=24: 277240 edges, ok, closeness 15.56s (all sources), avg 0.856399
+  t=25: 277210 edges, ok, closeness 15.53s (all sources), avg 0.853703
+  t=26: 277189 edges, ok, closeness 15.29s (all sources), avg 0.851904
+  t=27: 277169 edges, ok, closeness 15.77s (all sources), avg 0.845487
+  t=28: 277127 edges, ok, closeness 15.28s (all sources), avg 0.842061
+  t=29: 277066 edges, ok, closeness 15.06s (all sources), avg 0.971440
+  t=30: 276970 edges, ok, closeness 15.57s (all sources), avg 0.970888
+  t=31: 276935 edges, ok, closeness 15.68s (all sources), avg 0.970687
+  t=32: 276881 edges, ok, closeness 16.92s (all sources), avg 0.970377
+  t=33: 276826 edges, ok, closeness 17.25s (all sources), avg 0.970071
+  t=34: 276780 edges, ok, closeness 16.79s (all sources), avg 0.969815
+  t=35: 276729 edges, ok, closeness 16.02s (all sources), avg 0.969526
+  t=36: 276683 edges, ok, closeness 15.72s (all sources), avg 0.969266
+  t=37: 276619 edges, ok, closeness 15.61s (all sources), avg 0.968930
+  t=38: 276580 edges, ok, closeness 16.07s (all sources), avg 0.968725
+  t=39: 276540 edges, ok, closeness 16.86s (all sources), avg 0.968507
+  t=40: 276509 edges, ok, closeness 17.01s (all sources), avg 0.968341
+  t=41: 276476 edges, ok, closeness 17.11s (all sources), avg 0.968157
+  t=42: 276434 edges, ok, closeness 17.33s (all sources), avg 0.967921
+  t=43: 276411 edges, ok, closeness 15.85s (all sources), avg 0.967804
+  t=44: 276360 edges, ok, closeness 15.58s (all sources), avg 0.967524
+  t=45: 276317 edges, ok, closeness 15.70s (all sources), avg 0.967300
+  t=46: 276287 edges, ok, closeness 15.43s (all sources), avg 0.967145
+  t=47: 276245 edges, ok, closeness 15.59s (all sources), avg 0.966911
+  t=48: 276195 edges, ok, closeness 15.56s (all sources), avg 0.966627
+  t=49: 276150 edges, ok, closeness 16.37s (all sources), avg 0.966346
+  t=50: 276112 edges, ok, closeness 16.94s (all sources), avg 0.966116
+  t=51: 276073 edges, ok, closeness 17.11s (all sources), avg 0.965873
+  t=52: 276031 edges, ok, closeness 16.54s (all sources), avg 0.965625
+  t=53: 275925 edges, ok, closeness 16.06s (all sources), avg 0.964986
+  t=54: 275856 edges, ok, closeness 15.50s (all sources), avg 0.964564
+  t=55: 275743 edges, ok, closeness 15.56s (all sources), avg 0.963849
+  t=56: 275626 edges, ok, closeness 16.77s (all sources), avg 0.963182
+  t=57: 275508 edges, ok, closeness 16.69s (all sources), avg 0.962519
+  t=58: 275357 edges, ok, closeness 16.85s (all sources), avg 0.961665
+  t=59: 275212 edges, ok, closeness 15.59s (all sources), avg 0.960945
+  t=60: 275028 edges, ok, closeness 15.46s (all sources), avg 0.959952
+  t=61: 274805 edges, ok, closeness 15.37s (all sources), avg 0.958748
+  t=62: 274560 edges, ok, closeness 15.57s (all sources), avg 0.957491
+  t=63: 274354 edges, ok, closeness 15.54s (all sources), avg 0.956504
+  t=64: 274128 edges, ok, closeness 15.82s (all sources), avg 0.955373
+  t=65: 273896 edges, ok, closeness 16.40s (all sources), avg 0.954206
+  t=66: 273685 edges, ok, closeness 16.55s (all sources), avg 0.953170
+  t=67: 273446 edges, ok, closeness 16.55s (all sources), avg 0.951883
+  t=68: 273195 edges, ok, closeness 15.25s (all sources), avg 0.950643
+  t=69: 272955 edges, ok, closeness 15.27s (all sources), avg 0.949318
+  t=70: 272718 edges, ok, closeness 16.61s (all sources), avg 0.948667
+  t=71: 272505 edges, ok, closeness 16.38s (all sources), avg 0.947621
+  t=72: 272239 edges, ok, closeness 16.44s (all sources), avg 0.946257
+  t=73: 271983 edges, ok, closeness 15.20s (all sources), avg 0.945049
+  t=74: 271773 edges, ok, closeness 14.94s (all sources), avg 0.943966
+  t=75: 271596 edges, ok, closeness 15.33s (all sources), avg 0.943104
+  t=76: 271379 edges, ok, closeness 15.45s (all sources), avg 0.941999
+  t=77: 271150 edges, ok, closeness 15.17s (all sources), avg 0.940947
+  t=78: 270910 edges, ok, closeness 16.34s (all sources), avg 0.939732
+  t=79: 270650 edges, ok, closeness 16.38s (all sources), avg 0.938353
+  t=80: 270432 edges, ok, closeness 16.41s (all sources), avg 0.937307
+  t=81: 270205 edges, ok, closeness 15.29s (all sources), avg 0.936256
+  t=82: 269956 edges, ok, closeness 15.09s (all sources), avg 0.934854
+  t=83: 269697 edges, ok, closeness 15.03s (all sources), avg 0.933624
+  t=84: 269457 edges, ok, closeness 14.93s (all sources), avg 0.932460
+  t=85: 269196 edges, ok, closeness 14.80s (all sources), avg 0.931150
+  t=86: 268921 edges, ok, closeness 15.59s (all sources), avg 0.929966
+  t=87: 268626 edges, ok, closeness 16.16s (all sources), avg 0.928633
+  t=88: 268248 edges, ok, closeness 16.31s (all sources), avg 0.926979
+  t=89: 267827 edges, ok, closeness 16.11s (all sources), avg 0.925297
+  t=90: 267460 edges, ok, closeness 16.09s (all sources), avg 0.923722
+  t=91: 267074 edges, ok, closeness 16.18s (all sources), avg 0.922050
+  t=92: 266599 edges, ok, closeness 15.93s (all sources), avg 0.920670
+  t=93: 266108 edges, ok, closeness 14.64s (all sources), avg 0.918981
+  t=94: 265595 edges, ok, closeness 14.79s (all sources), avg 0.917292
+  t=95: 264972 edges, ok, closeness 14.77s (all sources), avg 0.915044
+  t=96: 264310 edges, ok, closeness 14.61s (all sources), avg 0.912639
+  t=97: 263549 edges, ok, closeness 14.42s (all sources), avg 0.910222
+  t=98: 262792 edges, ok, closeness 15.54s (all sources), avg 0.907332
+  t=99: 261930 edges, ok, closeness 15.50s (all sources), avg 0.904616
+  t=100: 261061 edges, ok, closeness 15.75s (all sources), avg 0.901896
+  t=101: 260153 edges, ok, closeness 14.53s (all sources), avg 0.899317
+  t=102: 259291 edges, ok, closeness 14.76s (all sources), avg 0.896997
+  t=103: 258589 edges, ok, closeness 14.35s (all sources), avg 0.894820
+  t=104: 257903 edges, ok, closeness 14.24s (all sources), avg 0.891676
+  t=105: 257218 edges, ok, closeness 15.43s (all sources), avg 0.888782
+  t=106: 256556 edges, ok, closeness 15.13s (all sources), avg 0.886345
+  t=107: 255947 edges, ok, closeness 15.17s (all sources), avg 0.883764
+  t=108: 255260 edges, ok, closeness 14.45s (all sources), avg 0.881193
+  t=109: 254615 edges, ok, closeness 13.76s (all sources), avg 0.878781
+  t=110: 253925 edges, ok, closeness 14.02s (all sources), avg 0.876448
+  t=111: 253130 edges, ok, closeness 13.78s (all sources), avg 0.874406
+  t=112: 252297 edges, ok, closeness 13.50s (all sources), avg 0.871606
+  t=113: 251573 edges, ok, closeness 14.43s (all sources), avg 0.869301
+  t=114: 250917 edges, ok, closeness 14.39s (all sources), avg 0.867468
+  t=115: 250235 edges, ok, closeness 14.40s (all sources), avg 0.865678
+  t=116: 249640 edges, ok, closeness 13.70s (all sources), avg 0.863857
+  t=117: 249176 edges, ok, closeness 13.30s (all sources), avg 0.861313
+  t=118: 248725 edges, ok, closeness 13.34s (all sources), avg 0.859663
+  t=119: 248311 edges, ok, closeness 13.35s (all sources), avg 0.858146
+  t=120: 247856 edges, ok, closeness 13.27s (all sources), avg 0.865271
+  t=121: 247432 edges, ok, closeness 13.33s (all sources), avg 0.863322
+  t=122: 247002 edges, ok, closeness 13.05s (all sources), avg 0.861191
+  t=123: 246536 edges, ok, closeness 12.99s (all sources), avg 0.858480
+  t=124: 246095 edges, ok, closeness 13.89s (all sources), avg 0.855860
+  t=125: 245602 edges, ok, closeness 13.97s (all sources), avg 0.852894
+  t=126: 245041 edges, ok, closeness 14.58s (all sources), avg 0.852832
+  t=127: 244419 edges, ok, closeness 14.02s (all sources), avg 0.850048
+  t=128: 243705 edges, ok, closeness 13.11s (all sources), avg 0.846824
+  t=129: 242960 edges, ok, closeness 13.11s (all sources), avg 0.840161
+  t=130: 242182 edges, ok, closeness 13.27s (all sources), avg 0.835371
+  t=131: 241290 edges, ok, closeness 13.13s (all sources), avg 0.832501
+  t=132: 240334 edges, ok, closeness 13.72s (all sources), avg 0.825128
+  t=133: 239325 edges, ok, closeness 13.33s (all sources), avg 0.821529
+  t=134: 238353 edges, ok, closeness 13.47s (all sources), avg 0.816556
+  t=135: 237363 edges, ok, closeness 13.22s (all sources), avg 0.808786
+  t=136: 236427 edges, ok, closeness 12.44s (all sources), avg 0.846836
+  t=137: 235451 edges, ok, closeness 12.16s (all sources), avg 0.843836
+  t=138: 234505 edges, ok, closeness 11.92s (all sources), avg 0.841001
+  t=139: 233578 edges, ok, closeness 11.94s (all sources), avg 0.837463
+  t=140: 232757 edges, ok, closeness 11.90s (all sources), avg 0.831306
+  t=141: 231874 edges, ok, closeness 11.75s (all sources), avg 0.827834
+  t=142: 230830 edges, ok, closeness 11.50s (all sources), avg 0.824363
+  t=143: 229845 edges, ok, closeness 12.40s (all sources), avg 0.819815
+  t=144: 228846 edges, ok, closeness 12.30s (all sources), avg 0.815996
+  t=145: 227922 edges, ok, closeness 13.17s (all sources), avg 0.811806
+  t=146: 226911 edges, ok, closeness 12.41s (all sources), avg 0.807954
+  t=147: 225895 edges, ok, closeness 11.49s (all sources), avg 0.804951
+  t=148: 224818 edges, ok, closeness 11.28s (all sources), avg 0.801808
+  t=149: 223658 edges, ok, closeness 11.23s (all sources), avg 0.796867
+  t=150: 222365 edges, ok, closeness 11.09s (all sources), avg 0.789611
+  t=151: 220975 edges, ok, closeness 10.88s (all sources), avg 0.786738
+  t=152: 219584 edges, ok, closeness 11.42s (all sources), avg 0.781797
+  t=153: 218059 edges, ok, closeness 11.38s (all sources), avg 0.777444
+  t=154: 216404 edges, ok, closeness 11.22s (all sources), avg 0.764714
+  t=155: 214660 edges, ok, closeness 10.88s (all sources), avg 0.758225
+  t=156: 212746 edges, ok, closeness 10.55s (all sources), avg 0.753301
+  t=157: 210800 edges, ok, closeness 10.04s (all sources), avg 0.745131
+  t=158: 208998 edges, ok, closeness 9.91s (all sources), avg 0.739098
+  t=159: 207206 edges, ok, closeness 10.21s (all sources), avg 0.725489
+  t=160: 205502 edges, ok, closeness 10.07s (all sources), avg 0.721837
+  t=161: 203747 edges, ok, closeness 9.94s (all sources), avg 0.717568
+  t=162: 201962 edges, ok, closeness 10.11s (all sources), avg 0.713073
+  t=163: 200223 edges, ok, closeness 9.77s (all sources), avg 0.707974
+  t=164: 198478 edges, ok, closeness 9.57s (all sources), avg 0.703604
+  t=165: 196751 edges, ok, closeness 9.27s (all sources), avg 0.725516
+  t=166: 194981 edges, ok, closeness 9.42s (all sources), avg 0.790122
+  t=167: 193200 edges, ok, closeness 9.08s (all sources), avg 0.786789
+  t=168: 191372 edges, ok, closeness 9.10s (all sources), avg 0.789647
+  t=169: 189606 edges, ok, closeness 8.87s (all sources), avg 0.785034
+  t=170: 187887 edges, ok, closeness 8.59s (all sources), avg 0.780503
+  t=171: 186098 edges, ok, closeness 8.07s (all sources), avg 0.775476
+  t=172: 184385 edges, ok, closeness 7.92s (all sources), avg 0.769396
+  t=173: 182684 edges, ok, closeness 8.22s (all sources), avg 0.763736
+  t=174: 181018 edges, ok, closeness 8.14s (all sources), avg 0.758248
+  t=175: 179226 edges, ok, closeness 8.24s (all sources), avg 0.758542
+  t=176: 177483 edges, ok, closeness 7.89s (all sources), avg 0.753190
+  t=177: 175728 edges, ok, closeness 7.90s (all sources), avg 0.747842
+  t=178: 173901 edges, ok, closeness 7.71s (all sources), avg 0.743175
+  t=179: 172136 edges, ok, closeness 7.53s (all sources), avg 0.735756
+  t=180: 170336 edges, ok, closeness 7.13s (all sources), avg 0.727869
+wrote results/closeness_networkx/GH55.tsv
+mkdir -p results/closeness_networkx && set -o pipefail && python3 -I /opt/hornung_benchmark/scripts/closeness_networkx.py <work>/prerun_work/GH68.hdf -o results/closeness_networkx/GH68.tsv \
+    --min 5 --max 180 --sample 10 --sources 200 2>&1 | tee results/closeness_networkx/GH68.log
+GH68.hdf: 1510 nodes, 1137111 edges, loaded in 0.42s
+  t=5: 1137111 edges, ok, closeness 1.03s (all sources), avg nan
+  t=24: 893077 edges, ok, closeness 64.77s (all sources), avg nan
+  t=44: 534033 edges, ok, closeness 34.89s (all sources), avg nan
+  t=63: 497642 edges, ok, closeness 30.50s (all sources), avg nan
+  t=83: 444281 edges, ok, closeness 27.24s (all sources), avg nan
+  t=102: 300795 edges, ok, closeness 16.99s (all sources), avg nan
+  t=122: 275200 edges, ok, closeness 10.70s (all sources), avg nan
+  t=141: 268455 edges, ok, closeness 9.55s (all sources), avg nan
+  t=161: 261746 edges, ok, closeness 9.03s (all sources), avg nan
+  t=180: 254211 edges, ok, closeness 8.50s (all sources), avg nan
+wrote results/closeness_networkx/GH68.tsv
+mkdir -p results/closeness_networkx && set -o pipefail && python3 -I /opt/hornung_benchmark/scripts/closeness_networkx.py <work>/prerun_work/PL26.hdf -o results/closeness_networkx/PL26.tsv \
+    --min 5 --max 180 --sample 10 2>&1 | tee results/closeness_networkx/PL26.log
+PL26.hdf: 1657 nodes, 1371271 edges, loaded in 0.45s
+  t=5: 1371271 edges, ok, closeness 0.54s (all sources), avg 0.999502
+  t=24: 1339290 edges, ok, closeness 85.45s (all sources), avg 0.981566
+  t=44: 1330583 edges, ok, closeness 307.72s (all sources), avg 0.953206
+  t=63: 1330547 edges, ok, closeness 306.99s (all sources), avg 0.998403
+  t=83: 1330204 edges, ok, closeness 308.74s (all sources), avg 0.998154
+  t=102: 1324103 edges, ok, closeness 312.36s (all sources), avg 0.994038
+  t=122: 1281720 edges, ok, closeness 294.61s (all sources), avg 0.967308
+  t=141: 1205406 edges, ok, closeness 267.48s (all sources), avg 0.922559
+  t=161: 988125 edges, ok, closeness 192.99s (all sources), avg 0.811549
+  t=180: 802631 edges, ok, closeness 123.56s (all sources), avg 0.724857
+wrote results/closeness_networkx/PL26.tsv
+mkdir -p results/closeness_networkx && set -o pipefail && python3 -I /opt/hornung_benchmark/scripts/closeness_networkx.py <work>/prerun_work/GH54.hdf -o results/closeness_networkx/GH54.tsv \
+    --min 5 --max 180 --sample 10 --sources 200 2>&1 | tee results/closeness_networkx/GH54.log
+GH54.hdf: 1594 nodes, 1269601 edges, loaded in 0.45s
+  t=5: 1269601 edges, ok, closeness 0.56s (all sources), avg nan
+  t=24: 1267715 edges, ok, closeness 160.87s (all sources), avg nan
+  t=44: 1265956 edges, ok, closeness 376.36s (all sources), avg nan
+  t=63: 1263094 edges, ok, closeness 389.86s (all sources), avg nan
+  t=83: 1246669 edges, ok, closeness 372.14s (all sources), avg nan
+  t=102: 1120329 edges, ok, closeness 321.65s (all sources), avg nan
+  t=122: 951844 edges, ok, closeness 267.63s (all sources), avg nan
+  t=141: 871460 edges, ok, closeness 209.30s (all sources), avg nan
+  t=161: 667091 edges, ok, closeness 126.39s (all sources), avg nan
+  t=180: 308839 edges, ok, closeness 33.00s (all sources), avg nan
+wrote results/closeness_networkx/GH54.tsv
+mkdir -p results/closeness_networkx && set -o pipefail && python3 -I /opt/hornung_benchmark/scripts/closeness_networkx.py <work>/prerun_work/GH45.hdf -o results/closeness_networkx/GH45.tsv \
+    --min 5 --max 180 --sample 10 --sources 200 2>&1 | tee results/closeness_networkx/GH45.log
+GH45.hdf: 3200 nodes, 2570368 edges, loaded in 0.64s
+  t=5: 2570368 edges, ok, closeness 1009.43s (all sources), avg nan
+  t=24: 2058964 edges, ok, closeness 815.93s (all sources), avg nan
+  t=44: 1743451 edges, ok, closeness 656.04s (all sources), avg nan
+  t=63: 1321537 edges, ok, closeness 473.72s (all sources), avg nan
+  t=83: 614143 edges, ok, closeness 169.16s (all sources), avg nan
+  t=102: 122396 edges, ok, closeness 12.23s (all sources), avg nan
+  t=122: 21038 edges, ok, closeness 0.29s (all sources), avg nan
+  t=141: 4976 edges, ok, closeness 0.03s (all sources), avg nan
+  t=161: 33 edges, ok, closeness 0.01s (all sources), avg nan
+  t=180: 10 edges, ok, closeness 0.01s (all sources), avg nan
+wrote results/closeness_networkx/GH45.tsv
+mkdir -p results/closeness_networkx && set -o pipefail && python3 -I /opt/hornung_benchmark/scripts/closeness_networkx.py <work>/prerun_work/GH19.hdf -o results/closeness_networkx/GH19.tsv \
+    --min 10 --max 180 --sample 10 --sources 50 --max-edges 8e6 2>&1 | tee results/closeness_networkx/GH19.log
+GH19.hdf: 11290 nodes, 23516536 edges, loaded in 3.17s
+  t=10: 23516536 edges > --max-edges, skipped
+  t=29: 10073645 edges > --max-edges, skipped
+  t=48: 4520736 edges, ok, closeness 3179.78s (all sources), avg nan
+  t=67: 3190559 edges, ok, closeness 1353.21s (all sources), avg nan
+  t=86: 2338541 edges, ok, closeness 376.52s (all sources), avg nan
+  t=104: 1342126 edges, ok, closeness 116.72s (all sources), avg nan
+  t=123: 933420 edges, ok, closeness 60.61s (all sources), avg nan
+  t=142: 668075 edges, ok, closeness 43.22s (all sources), avg nan
+  t=161: 339679 edges, ok, closeness 9.36s (all sources), avg nan
+  t=180: 143897 edges, ok, closeness 2.30s (all sources), avg nan
+wrote results/closeness_networkx/GH19.tsv
+mkdir -p results/closeness_networkx && set -o pipefail && python3 -I /opt/hornung_benchmark/scripts/closeness_networkx.py <work>/prerun_work/GH51.hdf -o results/closeness_networkx/GH51.tsv \
+    --min 10 --max 180 --sample 10 --sources 50 --max-edges 8e6 2>&1 | tee results/closeness_networkx/GH51.log
+GH51.hdf: 10086 nodes, 33530398 edges, loaded in 4.71s
+  t=10: 33530398 edges > --max-edges, skipped
+  t=29: 23594806 edges > --max-edges, skipped
+  t=48: 17314275 edges > --max-edges, skipped
+  t=67: 12115770 edges > --max-edges, skipped
+  t=86: 8939312 edges > --max-edges, skipped
+  t=104: 6512794 edges, ok, closeness 4317.80s (all sources), avg nan
+  t=123: 5719626 edges, ok, closeness 2902.87s (all sources), avg nan
+  t=142: 4941805 edges, ok, closeness 1720.93s (all sources), avg nan
+  t=161: 3475922 edges, ok, closeness 968.08s (all sources), avg nan
+  t=180: 1872211 edges, ok, closeness 199.68s (all sources), avg nan
+wrote results/closeness_networkx/GH51.tsv
+python3 -I /opt/hornung_benchmark/scripts/validate.py
+network   method  thresholds_with_counts  thresholds_with_closeness  max_abs_diff  edges_match  components_match
+   GH55    scipy                     176                        176  2.664535e-15         True              True
+   GH55 networkx                     176                        176  2.442491e-15         True              True
+   GH68    scipy                     176                        176  1.887379e-15         True              True
+   GH68 networkx                      10                          0           NaN         True              True
+   PL26    scipy                     176                        176  5.440093e-15         True              True
+   PL26 networkx                      10                         10  4.218847e-15         True              True
+   GH54    scipy                     176                        176  5.551115e-15         True              True
+   GH54 networkx                      10                          0           NaN         True              True
+   GH45    scipy                      10                         10  4.440892e-16         True              True
+   GH45 networkx                      10                          0           NaN         True              True
+   GH19    scipy                      10                          0           NaN         True              True
+   GH19 networkx                      10                          0           NaN         True              True
+   GH51    scipy                      10                          0           NaN         True              True
+   GH51 networkx                      10                          0           NaN         True              True
+all comparisons within 1e-12
+python3 -I /opt/hornung_benchmark/scripts/analyze_information.py --work <work>/prerun_work
+analysing GH55
+analysing GH68
+analysing PL26
+analysing GH54
+analysing GH45
+analysing GH19
+analysing GH51
+                                                   0         1         2         3         4         5          6
+network                                         GH55      GH68      PL26      GH54      GH45      GH19       GH51
+nodes                                           1052      1510      1657      1594      3200     11290      10086
+edges                                         302970   1137111   1371271   1269601   2570368  23516536   33530398
+grid_steps                                       175       175       175       175       175       170        170
+mst_merges                                      1051      1509      1656      1593      3199     11286      10085
+split_steps_any                                   17        47         4        52       141       167        149
+split_steps_ge10                                   5        12         1         8        58       133         47
+q1_any_total_variation                      1.252605  2.303341  0.370009  0.969047  2.532283  2.323027   2.155293
+q1_any_share_on_split_steps                 0.553426  0.521999  0.133357  0.688327  0.911407  0.980639   0.916382
+q1_any_share_on_nonsplit_steps              0.446574  0.478001  0.866643  0.311673  0.088593  0.019361   0.083618
+q1_any_rise_share_on_split_steps                 1.0       1.0       1.0       1.0       1.0       1.0        1.0
+q1_any_fall_share_on_nonsplit_steps          0.94266  0.927881  0.994846  0.442192  0.147433    0.0325   0.158697
+q1_ge10_total_variation                     1.252605  2.303341  0.370009  0.969047  2.532283  2.323027   2.155293
+q1_ge10_share_on_split_steps                0.518058  0.474142  0.121466  0.284965  0.526915  0.824084   0.531465
+q1_ge10_share_on_nonsplit_steps             0.481942  0.525858  0.878534  0.715035  0.473085  0.175916   0.468535
+q1_ge10_rise_share_on_split_steps            0.98441  0.976894  0.942567  0.965451       1.0       1.0        1.0
+q1_ge10_fall_share_on_nonsplit_steps             1.0  0.999033       1.0       1.0  0.787291  0.295303   0.889225
+q2_prominent_peaks                                 4         5         1         1         7         9          6
+q2_peaks_on_split_steps                            4         5         1         1         7         9          6
+q2_peak_merge_rank_median                        2.5       5.0       9.0      17.0      11.0      13.0        4.5
+q2_peak_merge_rank_max                           9.0      19.0       9.0      17.0      22.0      78.0       19.0
+q2_paper_optima                                    2         3         1         1         1         3          3
+q2_paper_optima_on_split                           2         3         1         1         1         3          3
+q2_paper_optima_merge_ranks                      1,2    1,4,19         3        17         2     1,2,5     1,2,16
+q2_top_splits_checked                              8        10         2         2        14        18         12
+q2_top_splits_making_peaks                         4         3         0         0         5         6          5
+q3_r2_degree_bound                          0.853864  0.872584  0.995193  0.933863  0.980852  0.797686  -0.263345
+q3_corr_step_dC_dD                          0.987646  0.969988  0.899756  0.941063  0.978824  0.901634   0.963071
+q3_path_tier_mean                           0.021536  0.026684  0.001594  0.011362  0.029413   0.06187    0.09218
+q3_path_tier_max                            0.166751  0.250407  0.026326  0.124757   0.16053  0.209918   0.213054
+q3_path_tier_max_at                             11.0      50.0      45.0     131.0       5.0      54.0       55.0
+q3_degree_bound_peaks                              2         3         0         1         4         4          3
+q3_closeness_peaks_matched_by_degree_bound         2         2         0         1         4         4          3
+q3_partition_tier_r2                       -1.876761 -1.379895 -0.479398 -0.503332  0.576137 -1.835818 -15.469114
+q4_largest_silent_decline                  -0.162654 -0.599438 -0.273269 -0.303068 -0.195413 -0.071869  -0.184435
+q4_largest_silent_interval                    29-135      5-50    46-180     5-131   149-180     18-22      10-24
+mkdir -p results/scaling && set -o pipefail && python3 -I /opt/hornung_benchmark/scripts/bench_scaling.py --work <work>/prerun_work/synth \
+    --closeness-bin closeness_sweep --domainatoredux domainatoredux \
+     2>&1 | tee ./logs/scaling.log
+{"nodes": 2500, "edges": 937639, "pair_fraction": 0.3, "mean_degree": 750.1112, "groups": 160, "groups_used": 146, "hierarchy_seed": 0, "seed": 1, "reference": "<work>/prerun_work/GH51.hdf", "seconds": 4.543368460959755}
+{"nodes": 10000, "edges": 1248097, "pair_fraction": 0.025002500250025, "mean_degree": 249.6194, "groups": 160, "groups_used": 152, "hierarchy_seed": 0, "seed": 1, "reference": "<work>/prerun_work/GH51.hdf", "seconds": 1.2504254200030118}
+{"nodes": 5000, "edges": 2499071, "pair_fraction": 0.20004000800160032, "mean_degree": 999.6284, "groups": 160, "groups_used": 150, "hierarchy_seed": 0, "seed": 1, "reference": "<work>/prerun_work/GH51.hdf", "seconds": 1.2539147220086306}
+{"nodes": 10000, "edges": 2493686, "pair_fraction": 0.05000500050005, "mean_degree": 498.7372, "groups": 160, "groups_used": 152, "hierarchy_seed": 0, "seed": 1, "reference": "<work>/prerun_work/GH51.hdf", "seconds": 1.6095721590099856}
+{"nodes": 5000, "edges": 3746093, "pair_fraction": 0.3, "mean_degree": 1498.4372, "groups": 160, "groups_used": 150, "hierarchy_seed": 0, "seed": 1, "reference": "<work>/prerun_work/GH51.hdf", "seconds": 1.7410017070360482}
+{"nodes": 10000, "edges": 5002064, "pair_fraction": 0.1000100010001, "mean_degree": 1000.4128, "groups": 160, "groups_used": 152, "hierarchy_seed": 0, "seed": 1, "reference": "<work>/prerun_work/GH51.hdf", "seconds": 2.5402115219039842}
+{"nodes": 20000, "edges": 10030457, "pair_fraction": 0.050002500125006254, "mean_degree": 1003.0457, "groups": 160, "groups_used": 156, "hierarchy_seed": 0, "seed": 1, "reference": "<work>/prerun_work/GH51.hdf", "seconds": 5.457096711033955}
+{"nodes": 10000, "edges": 9999343, "pair_fraction": 0.2000200020002, "mean_degree": 1999.8686, "groups": 160, "groups_used": 152, "hierarchy_seed": 0, "seed": 1, "reference": "<work>/prerun_work/GH51.hdf", "seconds": 4.277975721983239}
+{"nodes": 10000, "edges": 14996392, "pair_fraction": 0.3, "mean_degree": 2999.2784, "groups": 160, "groups_used": 152, "hierarchy_seed": 0, "seed": 1, "reference": "<work>/prerun_work/GH51.hdf", "seconds": 6.305727950995788}
+{"nodes": 40000, "edges": 19975307, "pair_fraction": 0.025000625015625392, "mean_degree": 998.76535, "groups": 160, "groups_used": 158, "hierarchy_seed": 0, "seed": 1, "reference": "<work>/prerun_work/GH51.hdf", "seconds": 14.537269397987984}
+{"nodes": 10000, "edges": 20000353, "pair_fraction": 0.4000400040004, "mean_degree": 4000.0706, "groups": 160, "groups_used": 152, "hierarchy_seed": 0, "seed": 1, "reference": "<work>/prerun_work/GH51.hdf", "seconds": 8.228503774967976}
+{"nodes": 14000, "edges": 29393399, "pair_fraction": 0.3, "mean_degree": 4199.057, "groups": 160, "groups_used": 153, "hierarchy_seed": 0, "seed": 1, "reference": "<work>/prerun_work/GH51.hdf", "seconds": 13.97217568999622}
+{"nodes": 80000, "edges": 40141009, "pair_fraction": 0.01250015625195315, "mean_degree": 1003.525225, "groups": 160, "groups_used": 159, "hierarchy_seed": 0, "seed": 1, "reference": "<work>/prerun_work/GH51.hdf", "seconds": 55.80525503202807}
+{"nodes": 10000, "edges": 39998461, "pair_fraction": 0.8000800080008, "mean_degree": 7999.6922, "groups": 160, "groups_used": 152, "hierarchy_seed": 0, "seed": 1, "reference": "<work>/prerun_work/GH51.hdf", "seconds": 20.17170259600971}
+{"nodes": 20000, "edges": 59971507, "pair_fraction": 0.3, "mean_degree": 5997.1507, "groups": 160, "groups_used": 156, "hierarchy_seed": 0, "seed": 1, "reference": "<work>/prerun_work/GH51.hdf", "seconds": 32.38673065393232}
+A_n2500   closeness_rs   threads20      rep0 wall      0.63s ok
+A_n2500   closeness_rs   threads1       rep0 wall      3.05s ok
+A_n2500   domainator_rs  build_ssn      rep0 wall      0.09s ok
+A_n2500   domainator_rs  matrix_report  rep0 wall      0.06s ok
+A_n2500   domainator_rs  build_ssn_threads1 rep0 wall      0.13s ok
+A_n2500   domainator_rs  matrix_report_threads1 rep0 wall      0.11s ok
+A_n2500   domainator_py  matrix_report  rep0 wall      1.08s ok
+A_n2500: split events identical py/rs: True (56)
+C_k250    closeness_rs   threads20      rep0 wall      0.38s ok
+C_k250    closeness_rs   threads1       rep0 wall      2.10s ok
+C_k250    domainator_rs  build_ssn      rep0 wall      0.19s ok
+C_k250    domainator_rs  matrix_report  rep0 wall      0.12s ok
+C_k250    domainator_rs  build_ssn_threads1 rep0 wall      0.24s ok
+C_k250    domainator_rs  matrix_report_threads1 rep0 wall      0.18s ok
+C_k250    domainator_py  matrix_report  rep0 wall      1.62s ok
+C_k250: split events identical py/rs: True (500)
+B_n5000   closeness_rs   threads20      rep0 wall      3.17s ok
+B_n5000   closeness_rs   threads1       rep0 wall     16.68s ok
+B_n5000   domainator_rs  build_ssn      rep0 wall      0.21s ok
+B_n5000   domainator_rs  matrix_report  rep0 wall      0.17s ok
+B_n5000   domainator_rs  build_ssn_threads1 rep0 wall      0.35s ok
+B_n5000   domainator_rs  matrix_report_threads1 rep0 wall      0.30s ok
+B_n5000   domainator_py  matrix_report  rep0 wall      1.46s ok
+B_n5000: split events identical py/rs: True (121)
+C_k500    closeness_rs   threads20      rep0 wall      1.05s ok
+C_k500    closeness_rs   threads1       rep0 wall      5.24s ok
+C_k500    domainator_rs  build_ssn      rep0 wall      0.25s ok
+C_k500    domainator_rs  matrix_report  rep0 wall      0.19s ok
+C_k500    domainator_rs  build_ssn_threads1 rep0 wall      0.43s ok
+C_k500    domainator_rs  matrix_report_threads1 rep0 wall      0.34s ok
+C_k500    domainator_py  matrix_report  rep0 wall      1.84s ok
+C_k500: split events identical py/rs: True (500)
+A_n5000   closeness_rs   threads20      rep0 wall      4.97s ok
+A_n5000   closeness_rs   threads1       rep0 wall     22.75s ok
+A_n5000   domainator_rs  build_ssn      rep0 wall      0.26s ok
+A_n5000   domainator_rs  matrix_report  rep0 wall      0.24s ok
+A_n5000   domainator_rs  build_ssn_threads1 rep0 wall      0.47s ok
+A_n5000   domainator_rs  matrix_report_threads1 rep0 wall      0.50s ok
+A_n5000   domainator_py  matrix_report  rep0 wall      1.56s ok
+A_n5000: split events identical py/rs: True (47)
+B_n10000  closeness_rs   threads20      rep0 wall     14.41s ok
+B_n10000  closeness_rs   threads1       rep0 wall     71.94s ok
+B_n10000  domainator_rs  build_ssn      rep0 wall      0.42s ok
+B_n10000  domainator_rs  matrix_report  rep0 wall      0.35s ok
+B_n10000  domainator_rs  build_ssn_threads1 rep0 wall      0.76s ok
+B_n10000  domainator_rs  matrix_report_threads1 rep0 wall      0.70s ok
+B_n10000  domainator_py  matrix_report  rep0 wall      2.27s ok
+B_n10000: split events identical py/rs: True (213)
+B_n20000  closeness_rs   threads20      rep0 wall     12.88s ok
+B_n20000  closeness_rs   threads1       rep0 wall     68.17s ok
+B_n20000  domainator_rs  build_ssn      rep0 wall      0.82s ok
+B_n20000  domainator_rs  matrix_report  rep0 wall      0.76s ok
+B_n20000  domainator_rs  build_ssn_threads1 rep0 wall      1.59s ok
+B_n20000  domainator_rs  matrix_report_threads1 rep0 wall      1.46s ok
+B_n20000  domainator_py  matrix_report  rep0 wall      4.13s ok
+B_n20000: split events identical py/rs: True (428)
+C_k2000   closeness_rs   threads20      rep0 wall     31.18s ok
+C_k2000   closeness_rs   threads1       rep0 wall    190.15s ok
+C_k2000   domainator_rs  build_ssn      rep0 wall      0.71s ok
+C_k2000   domainator_rs  matrix_report  rep0 wall      0.66s ok
+C_k2000   domainator_rs  build_ssn_threads1 rep0 wall      1.50s ok
+C_k2000   domainator_rs  matrix_report_threads1 rep0 wall      1.45s ok
+C_k2000   domainator_py  matrix_report  rep0 wall      3.46s ok
+C_k2000: split events identical py/rs: True (114)
+A_n10000  closeness_rs   threads20      rep0 wall     47.59s ok
+A_n10000  closeness_rs   threads1       rep0 wall    238.33s ok
+A_n10000  domainator_rs  build_ssn      rep0 wall      0.99s ok
+A_n10000  domainator_rs  matrix_report  rep0 wall      0.97s ok
+A_n10000  domainator_rs  build_ssn_threads1 rep0 wall      2.17s ok
+A_n10000  domainator_rs  matrix_report_threads1 rep0 wall      2.14s ok
+A_n10000  domainator_py  matrix_report  rep0 wall      4.84s ok
+A_n10000: split events identical py/rs: True (45)
+B_n40000  closeness_rs   threads20      rep0 wall     11.67s ok
+B_n40000  closeness_rs   threads1       rep0 wall     50.07s ok
+B_n40000  domainator_rs  build_ssn      rep0 wall      1.76s ok
+B_n40000  domainator_rs  matrix_report  rep0 wall      1.48s ok
+B_n40000  domainator_rs  build_ssn_threads1 rep0 wall      3.43s ok
+B_n40000  domainator_rs  matrix_report_threads1 rep0 wall      3.19s ok
+B_n40000  domainator_py  matrix_report  rep0 wall      8.42s ok
+B_n40000: split events identical py/rs: True (500)
+C_k4000   closeness_rs   threads20      rep0 wall     59.09s ok
+C_k4000   closeness_rs   threads1       rep0 wall    304.45s ok
+C_k4000   domainator_rs  build_ssn      rep0 wall      1.24s ok
+C_k4000   domainator_rs  matrix_report  rep0 wall      1.26s ok
+C_k4000   domainator_rs  build_ssn_threads1 rep0 wall      2.80s ok
+C_k4000   domainator_rs  matrix_report_threads1 rep0 wall      2.85s ok
+C_k4000   domainator_py  matrix_report  rep0 wall      6.02s ok
+C_k4000: split events identical py/rs: True (33)
+A_n14000  closeness_rs   threads20      rep0 wall    146.66s ok
+A_n14000  closeness_rs   threads1       rep0 wall    873.73s ok
+A_n14000  domainator_rs  build_ssn      rep0 wall      1.99s ok
+A_n14000  domainator_rs  matrix_report  rep0 wall      1.94s ok
+A_n14000  domainator_rs  build_ssn_threads1 rep0 wall      4.27s ok
+A_n14000  domainator_rs  matrix_report_threads1 rep0 wall      4.46s ok
+A_n14000  domainator_py  matrix_report  rep0 wall     10.56s ok
+A_n14000: split events identical py/rs: True (41)
+B_n80000  closeness_rs   threads20      rep0 wall     35.74s ok
+B_n80000  closeness_rs   threads1       rep0 wall    184.73s ok
+B_n80000  domainator_rs  build_ssn      rep0 wall      3.72s ok
+B_n80000  domainator_rs  matrix_report  rep0 wall      3.12s ok
+B_n80000  domainator_rs  build_ssn_threads1 rep0 wall      7.04s ok
+B_n80000  domainator_rs  matrix_report_threads1 rep0 wall      6.63s ok
+B_n80000  domainator_py  matrix_report  rep0 wall     19.33s ok
+B_n80000: split events identical py/rs: True (500)
+C_k8000   closeness_rs   threads20      rep0 wall     80.48s ok
+C_k8000   closeness_rs   threads1       rep0 wall    387.08s ok
+C_k8000   domainator_rs  build_ssn      rep0 wall      2.40s ok
+C_k8000   domainator_rs  matrix_report  rep0 wall      2.62s ok
+C_k8000   domainator_rs  build_ssn_threads1 rep0 wall      5.44s ok
+C_k8000   domainator_rs  matrix_report_threads1 rep0 wall      5.66s ok
+C_k8000   domainator_py  matrix_report  rep0 wall     11.25s ok
+C_k8000: split events identical py/rs: True (7)
+A_n20000  closeness_rs   threads20      rep0 wall    471.05s ok
+A_n20000  closeness_rs   threads1       rep0 wall   2919.33s ok
+A_n20000  domainator_rs  build_ssn      rep0 wall      3.80s ok
+A_n20000  domainator_rs  matrix_report  rep0 wall      3.76s ok
+A_n20000  domainator_rs  build_ssn_threads1 rep0 wall      8.74s ok
+A_n20000  domainator_rs  matrix_report_threads1 rep0 wall      8.86s ok
+A_n20000  domainator_py  matrix_report  rep0 wall     17.28s ok
+A_n20000: split events identical py/rs: True (42)
+wrote <repo>/prerun/results/scaling/timing_runs.tsv and <repo>/prerun/results/scaling/networks.tsv
+set -o pipefail && python3 -I /opt/hornung_benchmark/scripts/check_split_event_parity.py --work <work>/prerun_work \
+    --domainatoredux domainatoredux 2>&1 | tee ./logs/parity.log
+network=GH55	split_event_total=21	listed_py=21	listed_rs=21	totals_equal=True	lists_identical=True
+network=GH68	split_event_total=63	listed_py=63	listed_rs=63	totals_equal=True	lists_identical=True
+network=PL26	split_event_total=5	listed_py=5	listed_rs=5	totals_equal=True	lists_identical=True
+network=GH54	split_event_total=116	listed_py=116	listed_rs=116	totals_equal=True	lists_identical=True
+network=GH45	split_event_total=2797	listed_py=2797	listed_rs=2797	totals_equal=True	lists_identical=True
+network=GH19	split_event_total=6481	listed_py=6481	listed_rs=6481	totals_equal=True	lists_identical=True
+network=GH51	split_event_total=447	listed_py=447	listed_rs=447	totals_equal=True	lists_identical=True
+network=A_n10000	split_event_total=45	listed_py=45	listed_rs=45	totals_equal=True	lists_identical=True
+network=A_n14000	split_event_total=41	listed_py=41	listed_rs=41	totals_equal=True	lists_identical=True
+network=A_n20000	split_event_total=42	listed_py=42	listed_rs=42	totals_equal=True	lists_identical=True
+network=A_n2500	split_event_total=56	listed_py=56	listed_rs=56	totals_equal=True	lists_identical=True
+network=A_n5000	split_event_total=47	listed_py=47	listed_rs=47	totals_equal=True	lists_identical=True
+network=B_n10000	split_event_total=213	listed_py=213	listed_rs=213	totals_equal=True	lists_identical=True
+network=B_n20000	split_event_total=428	listed_py=428	listed_rs=428	totals_equal=True	lists_identical=True
+network=B_n40000	split_event_total=1098	listed_py=1098	listed_rs=1098	totals_equal=True	lists_identical=True
+network=B_n5000	split_event_total=121	listed_py=121	listed_rs=121	totals_equal=True	lists_identical=True
+network=B_n80000	split_event_total=2908	listed_py=2908	listed_rs=2908	totals_equal=True	lists_identical=True
+network=C_k2000	split_event_total=114	listed_py=114	listed_rs=114	totals_equal=True	lists_identical=True
+network=C_k250	split_event_total=1122	listed_py=1122	listed_rs=1122	totals_equal=True	lists_identical=True
+network=C_k4000	split_event_total=33	listed_py=33	listed_rs=33	totals_equal=True	lists_identical=True
+network=C_k500	split_event_total=501	listed_py=501	listed_rs=501	totals_equal=True	lists_identical=True
+network=C_k8000	split_event_total=7	listed_py=7	listed_rs=7	totals_equal=True	lists_identical=True
+wrote <repo>/prerun/results/split_event_parity.tsv
+python3 -I /opt/hornung_benchmark/scripts/summarize_timing.py
+network                                                         label  threads  seconds_total  seconds_compute  max_rss_mb                                                    basis
+   GH55                              Closeness: Rust MS-BFS, 1 thread      1.0   4.700000e-01     4.610236e-01  363.601562                                    measured, median of 3
+   GH55                      Closeness: Rust MS-BFS + reuse, 1 thread      1.0   3.700000e-01     3.627348e-01  306.371094                                    measured, median of 3
+   GH55                            Closeness: Rust MS-BFS, 20 threads     20.0   9.000000e-02     8.241400e-02  373.277344                                    measured, median of 3
+   GH55                    Closeness: Rust MS-BFS + reuse, 20 threads     20.0   1.200000e-01     1.133014e-01  314.527344                                    measured, median of 3
+   GH55         Split events: domainator build_ssn (Python), 1 thread      1.0   1.280000e+00              NaN  233.886719                                    measured, median of 3
+   GH55     Split events: domainator matrix_report (Python), 1 thread      1.0   8.900000e-01     8.270000e-01  199.253906                                    measured, median of 3
+   GH55     Split events: domainatoredux build_ssn (Rust), 10 threads     10.0   3.000000e-02              NaN   34.304688                                    measured, median of 3
+   GH55       Split events: domainatoredux build_ssn (Rust), 1 thread      1.0   4.000000e-02              NaN   31.933594                                    measured, median of 3
+   GH55 Split events: domainatoredux matrix_report (Rust), 10 threads     10.0   2.000000e-02     1.100000e-02   32.894531                                    measured, median of 3
+   GH55   Split events: domainatoredux matrix_report (Rust), 1 thread      1.0   3.000000e-02     1.900000e-02   31.773438                                    measured, median of 3
+   GH55                                          Closeness: scipy BFS      1.0   1.577183e+02     1.576383e+02         NaN                                                 measured
+   GH55                      Closeness: networkx (Hornung & Terrapon)      1.0   2.509400e+03     2.509320e+03         NaN                                                 measured
+   GH68                              Closeness: Rust MS-BFS, 1 thread      1.0   1.000000e+00     9.731049e-01  683.226562                                    measured, median of 3
+   GH68                      Closeness: Rust MS-BFS + reuse, 1 thread      1.0   8.800000e-01     8.527766e-01  583.859375                                    measured, median of 3
+   GH68                            Closeness: Rust MS-BFS, 20 threads     20.0   2.700000e-01     2.386210e-01  755.097656                                    measured, median of 3
+   GH68                    Closeness: Rust MS-BFS + reuse, 20 threads     20.0   2.800000e-01     2.497886e-01  659.339844                                    measured, median of 3
+   GH68         Split events: domainator build_ssn (Python), 1 thread      1.0   1.300000e+00              NaN  281.089844                                    measured, median of 3
+   GH68     Split events: domainator matrix_report (Python), 1 thread      1.0   1.010000e+00     9.180000e-01  248.742188                                    measured, median of 3
+   GH68     Split events: domainatoredux build_ssn (Rust), 10 threads     10.0   8.000000e-02              NaN   95.410156                                    measured, median of 3
+   GH68       Split events: domainatoredux build_ssn (Rust), 1 thread      1.0   1.300000e-01              NaN   97.105469                                    measured, median of 3
+   GH68 Split events: domainatoredux matrix_report (Rust), 10 threads     10.0   7.000000e-02     3.800000e-02   94.089844                                    measured, median of 3
+   GH68   Split events: domainatoredux matrix_report (Rust), 1 thread      1.0   1.200000e-01     8.100000e-02   96.910156                                    measured, median of 3
+   GH68                                          Closeness: scipy BFS      1.0   4.489829e+02     4.486029e+02         NaN                                                 measured
+   GH68                      Closeness: networkx (Hornung & Terrapon)      1.0   3.424626e+03     3.424206e+03         NaN            extrapolated from 10 thresholds x 200 sources
+   PL26                              Closeness: Rust MS-BFS, 1 thread      1.0   2.250000e+00     2.216330e+00 1598.109375                                    measured, median of 3
+   PL26                      Closeness: Rust MS-BFS + reuse, 1 thread      1.0   2.200000e+00     2.165540e+00 1598.667969                                    measured, median of 3
+   PL26                            Closeness: Rust MS-BFS, 20 threads     20.0   5.300000e-01     4.936280e-01 1764.281250                                    measured, median of 3
+   PL26                    Closeness: Rust MS-BFS + reuse, 20 threads     20.0   8.200000e-01     7.858678e-01 1718.250000                                    measured, median of 3
+   PL26         Split events: domainator build_ssn (Python), 1 thread      1.0   1.280000e+00              NaN  292.742188                                    measured, median of 3
+   PL26     Split events: domainator matrix_report (Python), 1 thread      1.0   1.000000e+00     9.000000e-01  260.582031                                    measured, median of 3
+   PL26     Split events: domainatoredux build_ssn (Rust), 10 threads     10.0   9.000000e-02              NaN  112.292969                                    measured, median of 3
+   PL26       Split events: domainatoredux build_ssn (Rust), 1 thread      1.0   1.500000e-01              NaN  113.726562                                    measured, median of 3
+   PL26 Split events: domainatoredux matrix_report (Rust), 10 threads     10.0   8.000000e-02     4.500000e-02  111.492188                                    measured, median of 3
+   PL26   Split events: domainatoredux matrix_report (Rust), 1 thread      1.0   1.400000e-01     9.300000e-02  113.582031                                    measured, median of 3
+   PL26                                          Closeness: scipy BFS      1.0   1.961834e+03     1.961434e+03         NaN                                                 measured
+   PL26                      Closeness: networkx (Hornung & Terrapon)      1.0   3.937488e+04     3.937443e+04         NaN           extrapolated from 10 thresholds x 1657 sources
+   GH54                              Closeness: Rust MS-BFS, 1 thread      1.0   2.170000e+00     2.138306e+00 1494.894531                                    measured, median of 3
+   GH54                      Closeness: Rust MS-BFS + reuse, 1 thread      1.0   2.210000e+00     2.179700e+00 1494.351562                                    measured, median of 3
+   GH54                            Closeness: Rust MS-BFS, 20 threads     20.0   5.000000e-01     4.658477e-01 1644.234375                                    measured, median of 3
+   GH54                    Closeness: Rust MS-BFS + reuse, 20 threads     20.0   5.300000e-01     4.964856e-01 1649.105469                                    measured, median of 3
+   GH54         Split events: domainator build_ssn (Python), 1 thread      1.0   1.300000e+00              NaN  287.769531                                    measured, median of 3
+   GH54     Split events: domainator matrix_report (Python), 1 thread      1.0   1.000000e+00     9.020000e-01  255.308594                                    measured, median of 3
+   GH54     Split events: domainatoredux build_ssn (Rust), 10 threads     10.0   9.000000e-02              NaN  105.277344                                    measured, median of 3
+   GH54       Split events: domainatoredux build_ssn (Rust), 1 thread      1.0   1.400000e-01              NaN  106.824219                                    measured, median of 3
+   GH54 Split events: domainatoredux matrix_report (Rust), 10 threads     10.0   8.000000e-02     4.700000e-02  104.886719                                    measured, median of 3
+   GH54   Split events: domainatoredux matrix_report (Rust), 1 thread      1.0   1.500000e-01     1.040000e-01  106.449219                                    measured, median of 3
+   GH54                                          Closeness: scipy BFS      1.0   1.560259e+03     1.559869e+03         NaN                                                 measured
+   GH54                      Closeness: networkx (Hornung & Terrapon)      1.0   4.112162e+04     4.112117e+04         NaN            extrapolated from 10 thresholds x 200 sources
+   GH45                              Closeness: Rust MS-BFS, 1 thread      1.0   2.580000e+00     2.513905e+00 1236.675781                                    measured, median of 3
+   GH45                      Closeness: Rust MS-BFS + reuse, 1 thread      1.0   2.570000e+00     2.507055e+00 1216.082031                                    measured, median of 3
+   GH45                            Closeness: Rust MS-BFS, 20 threads     20.0   6.600000e-01     5.911424e-01 1331.812500                                    measured, median of 3
+   GH45                    Closeness: Rust MS-BFS + reuse, 20 threads     20.0   6.400000e-01     5.720497e-01 1325.816406                                    measured, median of 3
+   GH45         Split events: domainator build_ssn (Python), 1 thread      1.0   1.590000e+00              NaN  353.250000                                    measured, median of 3
+   GH45     Split events: domainator matrix_report (Python), 1 thread      1.0   1.290000e+00     1.092000e+00  320.382812                                    measured, median of 3
+   GH45     Split events: domainatoredux build_ssn (Rust), 10 threads     10.0   1.900000e-01              NaN  200.503906                                    measured, median of 3
+   GH45       Split events: domainatoredux build_ssn (Rust), 1 thread      1.0   3.100000e-01              NaN  196.566406                                    measured, median of 3
+   GH45 Split events: domainatoredux matrix_report (Rust), 10 threads     10.0   1.800000e-01     1.090000e-01  202.902344                                    measured, median of 3
+   GH45   Split events: domainatoredux matrix_report (Rust), 1 thread      1.0   3.200000e-01     2.200000e-01  196.343750                                    measured, median of 3
+   GH45                                          Closeness: scipy BFS      1.0   1.333417e+03     1.332857e+03         NaN           extrapolated from 10 thresholds x 3200 sources
+   GH45                      Closeness: networkx (Hornung & Terrapon)      1.0   4.165414e+04     4.165350e+04         NaN            extrapolated from 10 thresholds x 200 sources
+   GH19                              Closeness: Rust MS-BFS, 1 thread      1.0   7.686000e+01     7.630259e+01 3283.429688                                    measured, median of 3
+   GH19                      Closeness: Rust MS-BFS + reuse, 1 thread      1.0   6.933000e+01     6.877890e+01 3147.992188                                    measured, median of 3
+   GH19                            Closeness: Rust MS-BFS, 20 threads     20.0   1.544000e+01     1.488008e+01 3423.289062                                    measured, median of 3
+   GH19                    Closeness: Rust MS-BFS + reuse, 20 threads     20.0   1.494000e+01     1.438328e+01 3445.941406                                    measured, median of 3
+   GH19         Split events: domainator build_ssn (Python), 1 thread      1.0   4.420000e+00              NaN 1405.218750                                    measured, median of 3
+   GH19     Split events: domainator matrix_report (Python), 1 thread      1.0   4.180000e+00     3.448000e+00 1360.699219                                    measured, median of 3
+   GH19     Split events: domainatoredux build_ssn (Rust), 10 threads     10.0   1.490000e+00              NaN 1102.343750                                    measured, median of 3
+   GH19       Split events: domainatoredux build_ssn (Rust), 1 thread      1.0   3.400000e+00              NaN 1088.097656                                    measured, median of 3
+   GH19 Split events: domainatoredux matrix_report (Rust), 10 threads     10.0   1.510000e+00     9.090000e-01 1221.671875                                    measured, median of 3
+   GH19   Split events: domainatoredux matrix_report (Rust), 1 thread      1.0   3.450000e+00     2.227000e+00 1091.238281                                    measured, median of 3
+   GH19                                          Closeness: scipy BFS      1.0   2.337033e+04     2.336702e+04         NaN            extrapolated from 10 thresholds x 500 sources
+   GH19                      Closeness: networkx (Hornung & Terrapon)      1.0   6.542372e+05     6.542340e+05         NaN              extrapolated from 8 thresholds x 50 sources
+   GH51                              Closeness: Rust MS-BFS, 1 thread      1.0   1.151000e+02     1.143358e+02 3645.320312                                    measured, median of 3
+   GH51                      Closeness: Rust MS-BFS + reuse, 1 thread      1.0   1.122900e+02     1.115208e+02 3633.820312                                    measured, median of 3
+   GH51                            Closeness: Rust MS-BFS, 20 threads     20.0   2.578000e+01     2.500477e+01 3198.367188                                    measured, median of 3
+   GH51                    Closeness: Rust MS-BFS + reuse, 20 threads     20.0   2.459000e+01     2.382981e+01 3229.664062                                    measured, median of 3
+   GH51         Split events: domainator build_ssn (Python), 1 thread      1.0   6.010000e+00              NaN 1909.597656                                    measured, median of 3
+   GH51     Split events: domainator matrix_report (Python), 1 thread      1.0   5.630000e+00     4.935000e+00 1857.394531                                    measured, median of 3
+   GH51     Split events: domainatoredux build_ssn (Rust), 10 threads     10.0   2.040000e+00              NaN 1592.578125                                    measured, median of 3
+   GH51       Split events: domainatoredux build_ssn (Rust), 1 thread      1.0   4.750000e+00              NaN 1546.062500                                    measured, median of 3
+   GH51 Split events: domainatoredux matrix_report (Rust), 10 threads     10.0   2.290000e+00     1.332000e+00 1806.187500                                    measured, median of 3
+   GH51   Split events: domainatoredux matrix_report (Rust), 1 thread      1.0   4.830000e+00     3.084000e+00 1547.050781                                    measured, median of 3
+   GH51                                          Closeness: scipy BFS      1.0   6.937577e+04     6.937122e+04         NaN            extrapolated from 10 thresholds x 500 sources
+   GH51                      Closeness: networkx (Hornung & Terrapon)      1.0   2.459733e+06     2.459728e+06         NaN              extrapolated from 5 thresholds x 50 sources
+   GH55                                                           NaN      NaN   4.320000e+04              NaN         NaN      reported in the paper: full sweep, one desktop core
+   GH51                                                           NaN      NaN   4.320000e+05              NaN         NaN reported in the paper: base-cutoff network alone, server
+network             method  measured_s  predicted_from_10_thresholds_s  relative_error
+   GH55    closeness_scipy  157.638345                      159.250487        0.010227
+   GH55 closeness_networkx 2509.320249                     2316.021082       -0.077032
+   GH68    closeness_scipy  448.602909                      469.195535        0.045904
+   PL26    closeness_scipy 1961.433628                     1951.895928       -0.004863
+   GH54    closeness_scipy 1559.869427                     1551.250502       -0.005525
+python3 -I /opt/hornung_benchmark/scripts/plot_timing.py
+wrote figures/timing.png/.svg
+| method | GH55 | GH68 | GH54 | PL26 | GH45 | GH19 | GH51 |
+|---|---|---|---|---|---|---|---|
+| Closeness: Rust MS-BFS + reuse, 1 thread | 0.37 s | 0.88 s | 2.21 s | 2.2 s | 2.57 s | 1.16 min | 1.87 min |
+| Closeness: Rust MS-BFS + reuse, 20 threads | 0.12 s | 0.28 s | 0.53 s | 0.82 s | 0.64 s | 14.9 s | 24.6 s |
+| Closeness: Rust MS-BFS, 1 thread | 0.47 s | 1 s | 2.17 s | 2.25 s | 2.58 s | 1.28 min | 1.92 min |
+| Closeness: Rust MS-BFS, 20 threads | 0.09 s | 0.27 s | 0.5 s | 0.53 s | 0.66 s | 15.4 s | 25.8 s |
+| Closeness: networkx (Hornung & Terrapon) | 41.8 min | 57.1 min | 11.4 h | 10.9 h | 11.6 h | 7.57 d | 28.5 d |
+| Closeness: scipy BFS | 2.63 min | 7.48 min | 26 min | 32.7 min | 22.2 min | 6.49 h | 19.3 h |
+| Split events: domainator build_ssn (Python), 1 thread | 1.28 s | 1.3 s | 1.3 s | 1.28 s | 1.59 s | 4.42 s | 6.01 s |
+| Split events: domainator matrix_report (Python), 1 thread | 0.89 s | 1.01 s | 1 s | 1 s | 1.29 s | 4.18 s | 5.63 s |
+| Split events: domainatoredux build_ssn (Rust), 1 thread | 0.04 s | 0.13 s | 0.14 s | 0.15 s | 0.31 s | 3.4 s | 4.75 s |
+| Split events: domainatoredux build_ssn (Rust), 10 threads | 0.03 s | 0.08 s | 0.09 s | 0.09 s | 0.19 s | 1.49 s | 2.04 s |
+| Split events: domainatoredux matrix_report (Rust), 1 thread | 0.03 s | 0.12 s | 0.15 s | 0.14 s | 0.32 s | 3.45 s | 4.83 s |
+| Split events: domainatoredux matrix_report (Rust), 10 threads | 0.02 s | 0.07 s | 0.08 s | 0.08 s | 0.18 s | 1.51 s | 2.29 s |
+python3 -I /opt/hornung_benchmark/scripts/plot_comparison.py
+wrote <repo>/prerun/figures/GH55.comparison.png/.svg
+wrote <repo>/prerun/figures/GH68.comparison.png/.svg
+wrote <repo>/prerun/figures/PL26.comparison.png/.svg
+wrote <repo>/prerun/figures/GH54.comparison.png/.svg
+wrote <repo>/prerun/figures/GH45.comparison.png/.svg
+wrote <repo>/prerun/figures/GH19.comparison.png/.svg
+wrote <repo>/prerun/figures/GH51.comparison.png/.svg
+wrote <repo>/prerun/figures/information_summary.png/.svg
+python3 -I /opt/hornung_benchmark/scripts/plot_scaling.py
+series                                                 A     B     C
+quantity                                                            
+bfs_work_total                                      3.04  0.76  1.94
+closeness_rs/threads1                               3.33  0.64  1.62
+closeness_rs/threads1 / domainator_rs/build_ssn...  1.28 -0.44  0.71
+closeness_rs/threads20                              3.19  0.67  1.63
+closeness_rs/threads20 / domainator_py/matrix_r...  1.79 -0.27  1.07
+closeness_rs/threads20 / domainator_rs/build_ssn    1.37 -0.37  0.89
+domainator_py/matrix_report                         1.40  0.93  0.56
+domainator_rs/build_ssn                             1.82  1.04  0.74
+domainator_rs/build_ssn_threads1                    2.05  1.08  0.90
+domainator_rs/matrix_report                         2.00  1.05  0.90
+edges                                               2.00  1.00  1.00
+wrote figures/scaling.png/.svg
+== 2026-11-26T14:36:24-05:00  exit 0

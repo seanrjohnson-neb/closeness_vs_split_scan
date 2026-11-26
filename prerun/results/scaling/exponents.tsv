@@ -1,0 +1,34 @@
+series	x	quantity	exponent	r2
+A	nodes	closeness_rs/threads1	3.32720534563508	0.9977699049812774
+A	nodes	closeness_rs/threads20	3.193681866359895	0.9994907251201626
+A	nodes	domainator_py/matrix_report	1.400520164125009	0.9562830578269106
+A	nodes	domainator_rs/matrix_report	1.9999511242809054	0.9998733776279015
+A	nodes	domainator_rs/build_ssn_threads1	2.0459444229846295	0.9991009869933212
+A	nodes	domainator_rs/build_ssn	1.8241673265271847	0.997185904907811
+A	nodes	closeness_rs/threads1 / domainator_rs/build_ssn_threads1	1.2812609226504499	
+A	nodes	closeness_rs/threads20 / domainator_rs/build_ssn	1.3695145398327109	
+A	nodes	closeness_rs/threads20 / domainator_py/matrix_report	1.7931617022348862	
+A	nodes	edges	1.9999016723543916	
+A	nodes	bfs_work_total	3.0437255026734347	
+B	nodes	closeness_rs/threads1	0.6415606263826795	0.662454996125114
+B	nodes	closeness_rs/threads20	0.6685704003336773	0.7152942884794384
+B	nodes	domainator_py/matrix_report	0.9344730662437928	0.9865560458751388
+B	nodes	domainator_rs/matrix_report	1.0476049103907812	0.9996032832332842
+B	nodes	domainator_rs/build_ssn_threads1	1.0834434456113902	0.9998563103609909
+B	nodes	domainator_rs/build_ssn	1.0360796972517092	0.9992705503769197
+B	nodes	closeness_rs/threads1 / domainator_rs/build_ssn_threads1	-0.44188281922870964	
+B	nodes	closeness_rs/threads20 / domainator_rs/build_ssn	-0.36750929691803175	
+B	nodes	closeness_rs/threads20 / domainator_py/matrix_report	-0.26590266591011524	
+B	nodes	edges	1.0008848427261223	
+B	nodes	bfs_work_total	0.7628823060200186	
+C	edges	closeness_rs/threads1	1.6168685226678483	0.8981113870652897
+C	edges	closeness_rs/threads20	1.633277860020767	0.9091147993646751
+C	edges	domainator_py/matrix_report	0.5629778218605593	0.9367348545626211
+C	edges	domainator_rs/matrix_report	0.8950400897492254	0.9956797165730035
+C	edges	domainator_rs/build_ssn_threads1	0.9023745641649228	0.9990804270728035
+C	edges	domainator_rs/build_ssn	0.7419268092479651	0.9877212310735908
+C	edges	closeness_rs/threads1 / domainator_rs/build_ssn_threads1	0.7144939585029256	
+C	edges	closeness_rs/threads20 / domainator_rs/build_ssn	0.8913510507728019	
+C	edges	closeness_rs/threads20 / domainator_py/matrix_report	1.0703000381602075	
+C	edges	edges	1.0	
+C	edges	bfs_work_total	1.9362661910358197	

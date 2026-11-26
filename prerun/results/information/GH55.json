@@ -1,0 +1,151 @@
+{
+  "summary": {
+    "network": "GH55",
+    "nodes": 1052,
+    "edges": 302970,
+    "grid_steps": 175,
+    "mst_merges": 1051,
+    "domainator_py_inprocess": {
+      "load_and_edge_table_s": 0.07918561401311308,
+      "max_tree_s": 0.1502401049947366,
+      "component_summary_s": 0.0049868139903992414
+    },
+    "split_steps_any": 17,
+    "split_steps_ge10": 5,
+    "q1_any_total_variation": 1.2526051895687353,
+    "q1_any_share_on_split_steps": 0.5534263273605405,
+    "q1_any_share_on_nonsplit_steps": 0.44657367263945946,
+    "q1_any_rise_share_on_split_steps": 1.0,
+    "q1_any_fall_share_on_nonsplit_steps": 0.9426604163989816,
+    "q1_ge10_total_variation": 1.2526051895687353,
+    "q1_ge10_share_on_split_steps": 0.5180579512715165,
+    "q1_ge10_share_on_nonsplit_steps": 0.48194204872848345,
+    "q1_ge10_rise_share_on_split_steps": 0.9844099448485565,
+    "q1_ge10_fall_share_on_nonsplit_steps": 1.0,
+    "q2_prominent_peaks": 4,
+    "q2_peaks_on_split_steps": 4,
+    "q2_peak_merge_rank_median": 2.5,
+    "q2_peak_merge_rank_max": 9.0,
+    "q2_paper_optima": 2,
+    "q2_paper_optima_on_split": 2,
+    "q2_paper_optima_merge_ranks": "1,2",
+    "q2_top_splits_checked": 8,
+    "q2_top_splits_making_peaks": 4,
+    "q3_r2_degree_bound": 0.8538644852288492,
+    "q3_corr_step_dC_dD": 0.9876455604875354,
+    "q3_path_tier_mean": 0.021535898482822908,
+    "q3_path_tier_max": 0.16675058700068623,
+    "q3_path_tier_max_at": 11.0,
+    "q3_degree_bound_peaks": 2,
+    "q3_closeness_peaks_matched_by_degree_bound": 2,
+    "q3_partition_tier_r2": -1.8767614775707977,
+    "q4_largest_silent_decline": -0.16265395850571107,
+    "q4_largest_silent_interval": "29-135"
+  },
+  "peaks": [
+    {
+      "network": "GH55",
+      "kind": "closeness_peak",
+      "threshold": 12.0,
+      "closeness": 0.9144638461014293,
+      "prominence": 0.07240306860284951,
+      "split_at_step": true,
+      "largest_merge": 353.0,
+      "merge_rank": 1,
+      "closeness_local_max": NaN
+    },
+    {
+      "network": "GH55",
+      "kind": "closeness_peak",
+      "threshold": 29.0,
+      "closeness": 0.9714396659791839,
+      "prominence": 0.2678355001150119,
+      "split_at_step": true,
+      "largest_merge": 104.0,
+      "merge_rank": 2,
+      "closeness_local_max": NaN
+    },
+    {
+      "network": "GH55",
+      "kind": "closeness_peak",
+      "threshold": 136.0,
+      "closeness": 0.8468364451523674,
+      "prominence": 0.038050737678894664,
+      "split_at_step": true,
+      "largest_merge": 14.0,
+      "merge_rank": 9,
+      "closeness_local_max": NaN
+    },
+    {
+      "network": "GH55",
+      "kind": "closeness_peak",
+      "threshold": 166.0,
+      "closeness": 0.7901223677326947,
+      "prominence": 0.06225346222960215,
+      "split_at_step": true,
+      "largest_merge": 49.0,
+      "merge_rank": 3,
+      "closeness_local_max": NaN
+    },
+    {
+      "network": "GH55",
+      "kind": "paper_optimum",
+      "threshold": 12.0,
+      "closeness": 0.9144638461014293,
+      "prominence": NaN,
+      "split_at_step": true,
+      "largest_merge": 353.0,
+      "merge_rank": 1,
+      "closeness_local_max": true
+    },
+    {
+      "network": "GH55",
+      "kind": "paper_optimum",
+      "threshold": 29.0,
+      "closeness": 0.9714396659791839,
+      "prominence": NaN,
+      "split_at_step": true,
+      "largest_merge": 104.0,
+      "merge_rank": 2,
+      "closeness_local_max": true
+    }
+  ],
+  "silent": [
+    {
+      "t_from": 29.0,
+      "t_to": 135.0,
+      "steps": 106,
+      "dC": -0.16265395850571107,
+      "dD": -0.1165061001778106,
+      "C_from": 0.9714396659791839,
+      "C_to": 0.8087857074734728,
+      "merges_below_k": 5,
+      "largest_merge_below_k": 5.0,
+      "network": "GH55"
+    },
+    {
+      "t_from": 136.0,
+      "t_to": 164.0,
+      "steps": 28,
+      "dC": -0.14323227928819549,
+      "dD": -0.08452687014146021,
+      "C_from": 0.8468364451523674,
+      "C_to": 0.703604165864172,
+      "merges_below_k": 3,
+      "largest_merge_below_k": 1.0,
+      "network": "GH55"
+    },
+    {
+      "t_from": 5.0,
+      "t_to": 11.0,
+      "steps": 6,
+      "dC": -0.14258644429476208,
+      "dD": -0.01134693608953552,
+      "C_from": 0.6620760401641642,
+      "C_to": 0.5194895958694021,
+      "merges_below_k": 0,
+      "largest_merge_below_k": 0.0,
+      "network": "GH55"
+    }
+  ]
+}

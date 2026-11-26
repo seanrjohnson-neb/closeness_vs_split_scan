@@ -1,0 +1,14 @@
+{
+  "input": "<work>/prerun_work/GH45.hdf",
+  "nodes": 3200,
+  "edges": 2570368,
+  "thresholds": 176,
+  "threads": 20,
+  "incremental": true,
+  "words": 4,
+  "component_jobs": 3837,
+  "bfs_batches": 4732,
+  "load_seconds": 0.06078463,
+  "graph_seconds": 0.165573483,
+  "sweep_seconds": 0.304668652
+}

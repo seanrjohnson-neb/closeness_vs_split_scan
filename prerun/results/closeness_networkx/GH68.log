@@ -1,0 +1,12 @@
+GH68.hdf: 1510 nodes, 1137111 edges, loaded in 0.42s
+  t=5: 1137111 edges, ok, closeness 1.03s (all sources), avg nan
+  t=24: 893077 edges, ok, closeness 64.77s (all sources), avg nan
+  t=44: 534033 edges, ok, closeness 34.89s (all sources), avg nan
+  t=63: 497642 edges, ok, closeness 30.50s (all sources), avg nan
+  t=83: 444281 edges, ok, closeness 27.24s (all sources), avg nan
+  t=102: 300795 edges, ok, closeness 16.99s (all sources), avg nan
+  t=122: 275200 edges, ok, closeness 10.70s (all sources), avg nan
+  t=141: 268455 edges, ok, closeness 9.55s (all sources), avg nan
+  t=161: 261746 edges, ok, closeness 9.03s (all sources), avg nan
+  t=180: 254211 edges, ok, closeness 8.50s (all sources), avg nan
+wrote results/closeness_networkx/GH68.tsv

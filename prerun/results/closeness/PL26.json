@@ -1,0 +1,14 @@
+{
+  "input": "<work>/prerun_work/PL26.hdf",
+  "nodes": 1657,
+  "edges": 1371271,
+  "thresholds": 176,
+  "threads": 20,
+  "incremental": true,
+  "words": 4,
+  "component_jobs": 183,
+  "bfs_batches": 1209,
+  "load_seconds": 0.035472918,
+  "graph_seconds": 0.060822631,
+  "sweep_seconds": 0.86239393
+}

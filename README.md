@@ -2,7 +2,7 @@
 
 A benchmark comparing two ways to choose thresholds for a sequence similarity network (SSN):
 
-- **Average closeness centrality.** Used by Hornung & Terrapon (PLOS Comput Biol 19(8): e1010881, 2023).
+- **Average closeness centrality.** Used by [Hornung & Terrapon (PLOS Comput Biol 19(8): e1010881, 2023)](https://journals.plos.org/ploscompbiol/article?id=10.1371/journal.pcbi.1010881).
 - **Split-event plots.** Produced by [domainator](https://github.com/nebiolabs/domainator)
   (`build_ssn`, `matrix_report`) and its Rust port
   [domainatoredux](https://github.com/nebiolabs/domainatoredux).
@@ -75,7 +75,7 @@ output folder you name:
 
 | pin | value |
 |---|---|
-| `DOMAINATOR_COMMIT` | `e9ad2339eebf08ff2e0ad69eec57d4b7164ff217` (reports version 1.0.0-rc.3) |
+| `DOMAINATOR_COMMIT` | `e9ad2339eebf08ff2e0ad69eec57d4b7164ff217` |
 | `DOMAINATOREDUX_COMMIT` | `1076d6976efb0540270147666e7ddfe663075ddf` |
 | `RUST_TOOLCHAIN` | 1.99.0 |
 | `TARGET_CPU` | `x86-64-v3` (AVX2), for `closeness_rs` |

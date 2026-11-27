@@ -156,7 +156,7 @@ def network_figure(fam: str, net: dict, k: int, outdir: Path, grid_max: float):
 
     ax = axes[3]
     stem = blend(T["aqua"], T["surface"], 0.38)
-    ax.vlines(ev.threshold_value, 1, ev.largest_merge, color=stem, linewidth=1.4, zorder=3)
+    ax.vlines(ev.threshold_value, 0, ev.largest_merge, color=stem, linewidth=1.4, zorder=3)
     bx, by = [], []
     for _, e in ev.iterrows():
         for size in json.loads(e.merge_size_counts):
@@ -164,9 +164,8 @@ def network_figure(fam: str, net: dict, k: int, outdir: Path, grid_max: float):
             by.append(int(size))
     ax.plot(bx, by, linestyle="none", marker="o", markersize=3.2, color=T["aqua"],
             markeredgewidth=0, zorder=4)
-    ax.set_yscale("log")
-    ax.set_ylim(0.7, max(ev.largest_merge.max(), 10) * 2.5)
-    ylabel(ax, "Split size, nodes\n(min_child, log)")
+    ax.set_ylim(0, max(ev.largest_merge.max(), 10) * 1.15)
+    ylabel(ax, "Split size, nodes\n(min_child)")
     top = ev.nlargest(4, "largest_merge")
     for _, e in top.iterrows():
         ax.annotate(f"{int(e.largest_merge)}", xy=(e.threshold_value, e.largest_merge),

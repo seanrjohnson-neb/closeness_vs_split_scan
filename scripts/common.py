@@ -113,7 +113,7 @@ def average_closeness(adjacency, n_nodes: int, chunk: int = 512) -> float:
 
     For each node: (reachable - 1) / (sum of distances to reachable nodes), per
     component; an isolated node scores 0. Distances are computed with scipy BFS in
-    row chunks so the full n x n matrix is never materialised.
+    row chunks so the full n x n matrix is never materialized.
     """
     from scipy.sparse.csgraph import shortest_path
     if n_nodes == 0:

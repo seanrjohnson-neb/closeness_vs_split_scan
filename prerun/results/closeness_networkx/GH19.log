@@ -1,12 +1,12 @@
-GH19.hdf: 11290 nodes, 23516536 edges, loaded in 3.17s
+GH19.hdf: 11290 nodes, 23516536 edges, loaded in 3.18s
   t=10: 23516536 edges > --max-edges, skipped
   t=29: 10073645 edges > --max-edges, skipped
-  t=48: 4520736 edges, ok, closeness 3179.78s (all sources), avg nan
-  t=67: 3190559 edges, ok, closeness 1353.21s (all sources), avg nan
-  t=86: 2338541 edges, ok, closeness 376.52s (all sources), avg nan
-  t=104: 1342126 edges, ok, closeness 116.72s (all sources), avg nan
-  t=123: 933420 edges, ok, closeness 60.61s (all sources), avg nan
-  t=142: 668075 edges, ok, closeness 43.22s (all sources), avg nan
-  t=161: 339679 edges, ok, closeness 9.36s (all sources), avg nan
-  t=180: 143897 edges, ok, closeness 2.30s (all sources), avg nan
+  t=48: 4520736 edges, ok, closeness 3308.82s (all sources), avg nan
+  t=67: 3190559 edges, ok, closeness 1366.56s (all sources), avg nan
+  t=86: 2338541 edges, ok, closeness 346.39s (all sources), avg nan
+  t=104: 1342126 edges, ok, closeness 107.38s (all sources), avg nan
+  t=123: 933420 edges, ok, closeness 60.75s (all sources), avg nan
+  t=142: 668075 edges, ok, closeness 42.95s (all sources), avg nan
+  t=161: 339679 edges, ok, closeness 9.70s (all sources), avg nan
+  t=180: 143897 edges, ok, closeness 2.08s (all sources), avg nan
 wrote results/closeness_networkx/GH19.tsv

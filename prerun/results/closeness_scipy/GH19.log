@@ -1,12 +1,12 @@
-GH19.hdf: 11290 nodes, 23516536 edges, loaded in 3.31s
-  t=10: 23516536 edges, 1382.06s
-  t=29: 10073645 edges, 331.36s
-  t=48: 4520736 edges, 119.66s
-  t=67: 3190559 edges, 47.48s
-  t=86: 2338541 edges, 19.38s
-  t=104: 1342126 edges, 6.78s
-  t=123: 933420 edges, 4.61s
-  t=142: 668075 edges, 3.53s
-  t=161: 339679 edges, 1.62s
-  t=180: 143897 edges, 0.46s
-wrote results/closeness_scipy/GH19.tsv; sweep loop 92.1s, load 3.31s
+GH19.hdf: 11290 nodes, 23516536 edges, loaded in 3.01s
+  t=10: 23516536 edges, 1330.16s
+  t=29: 10073645 edges, 327.35s
+  t=48: 4520736 edges, 119.88s
+  t=67: 3190559 edges, 46.28s
+  t=86: 2338541 edges, 19.32s
+  t=104: 1342126 edges, 6.16s
+  t=123: 933420 edges, 4.29s
+  t=142: 668075 edges, 3.17s
+  t=161: 339679 edges, 1.52s
+  t=180: 143897 edges, 0.47s
+wrote results/closeness_scipy/GH19.tsv; sweep loop 89.3s, load 3.01s

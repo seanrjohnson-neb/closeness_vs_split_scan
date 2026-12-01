@@ -23,7 +23,7 @@ use crate::msbfs::{closeness_batch, Local};
 
 pub struct Graph {
     pub n: usize,
-    /// adjacency, each node's neighbours ordered by descending score, so the edges kept
+    /// adjacency, each node's neighbors ordered by descending score, so the edges kept
     /// at any threshold are a prefix of the list
     pub off: Vec<usize>,
     pub nbr: Vec<u32>,
@@ -238,7 +238,7 @@ fn build_local(g: &Graph, t: f64, members: &[u32]) -> Local {
         let d = g.deg_above(v, t);
         for &w in &g.nbr[g.off[v]..g.off[v] + d] {
             let lw = map[w as usize];
-            debug_assert!(lw != u32::MAX, "neighbour outside its component");
+            debug_assert!(lw != u32::MAX, "neighbor outside its component");
             nbr.push(lw);
         }
         off.push(nbr.len() as u32);

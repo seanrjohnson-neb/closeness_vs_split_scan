@@ -1,218 +1,218 @@
 network	method	variant	repeat	wall_s	user_s	sys_s	max_rss_mb	stage_load_matrix	stage_build_edge_table	stage_build_max_tree	stage_render_outputs	stage_matrix_report_total	stage_build_graph	stage_sweep	thresholds
-GH55	domainator_py	matrix_report	0	0.88	0.81	0.07	199.34765625	0.063	0.02	0.146	0.012	0.184			
-GH55	domainator_py	matrix_report	1	0.9	0.82	0.06	198.79296875	0.059	0.018	0.146	0.012	0.181			
-GH55	domainator_py	matrix_report	2	0.89	0.82	0.07	199.25390625	0.063	0.017	0.146	0.012	0.18			
-GH55	domainator_py	build_ssn	0	1.32	1.21	0.1	233.88671875								
-GH55	domainator_py	build_ssn	1	1.26	1.17	0.09	234.1484375								
-GH55	domainator_py	build_ssn	2	1.28	1.19	0.08	233.66796875								
-GH55	domainator_rs	matrix_report	0	0.02	0.02	0.02	32.89453125	0.009	0.007	0.002	0.002	0.012			
-GH55	domainator_rs	matrix_report	1	0.02	0.02	0.02	33.0	0.009	0.007	0.002	0.003	0.012			
-GH55	domainator_rs	matrix_report	2	0.02	0.03	0.01	31.75390625	0.008	0.007	0.002	0.002	0.012			
-GH55	domainator_rs	build_ssn	0	0.03	0.04	0.0	34.59765625								
-GH55	domainator_rs	build_ssn	1	0.03	0.02	0.03	33.85546875								
-GH55	domainator_rs	build_ssn	2	0.03	0.02	0.03	34.3046875								
-GH55	domainator_rs	matrix_report_threads1	0	0.03	0.01	0.01	31.8671875	0.01	0.016	0.002	0.002	0.021			
-GH55	domainator_rs	matrix_report_threads1	1	0.03	0.01	0.01	31.7734375	0.011	0.016	0.002	0.003	0.021			
-GH55	domainator_rs	matrix_report_threads1	2	0.03	0.02	0.01	31.51171875	0.011	0.015	0.002	0.002	0.02			
-GH55	domainator_rs	build_ssn_threads1	0	0.04	0.02	0.01	31.93359375								
-GH55	domainator_rs	build_ssn_threads1	1	0.05	0.03	0.01	31.859375								
-GH55	domainator_rs	build_ssn_threads1	2	0.04	0.02	0.02	32.05078125								
-GH55	closeness_rs	threads1_incremental	0	0.37	0.27	0.09	306.37109375	0.008729107					0.022240017	0.326901344	176.0
-GH55	closeness_rs	threads1_incremental	1	0.36	0.25	0.1	306.3203125	0.007265205					0.022309117	0.32062394	176.0
-GH55	closeness_rs	threads1_incremental	2	0.37	0.24	0.12	306.46484375	0.006548305					0.022946017	0.328814046	176.0
-GH55	closeness_rs	threads1_full	0	0.52	0.37	0.14	363.59765625	0.009692808					0.022067516	0.475435956	176.0
-GH55	closeness_rs	threads1_full	1	0.47	0.34	0.11	363.6015625	0.007516706					0.023142313	0.425735211	176.0
-GH55	closeness_rs	threads1_full	2	0.42	0.32	0.1	363.81640625	0.008976405					0.023622412	0.380346088	176.0
-GH55	closeness_rs	threads20_incremental	0	0.12	0.51	0.16	314.52734375	0.007795904					0.012624106	0.082705341	176.0
-GH55	closeness_rs	threads20_incremental	1	0.14	0.63	0.15	321.36328125	0.006698604					0.012599706	0.104987452	176.0
-GH55	closeness_rs	threads20_incremental	2	0.11	0.57	0.14	310.90625	0.006561404					0.009993405	0.085408242	176.0
-GH55	closeness_rs	threads20_full	0	0.09	0.68	0.3	364.15234375	0.007586004					0.009378305	0.06079193	176.0
-GH55	closeness_rs	threads20_full	1	0.09	0.58	0.23	373.76953125	0.006980304					0.010272605	0.057017028	176.0
-GH55	closeness_rs	threads20_full	2	0.09	0.6	0.31	373.27734375	0.008683304					0.010973806	0.055491127	176.0
+GH55	domainator_py	matrix_report	0	0.82	0.75	0.06	198.921875	0.061	0.017	0.135	0.012	0.169			
+GH55	domainator_py	matrix_report	1	1.07	1.01	0.04	199.45703125	0.08	0.03	0.168	0.013	0.216			
+GH55	domainator_py	matrix_report	2	1.04	0.95	0.08	199.140625	0.063	0.017	0.165	0.012	0.2			
+GH55	domainator_py	build_ssn	0	1.21	1.12	0.08	234.56640625								
+GH55	domainator_py	build_ssn	1	1.2	1.09	0.1	233.68359375								
+GH55	domainator_py	build_ssn	2	1.14	1.04	0.09	233.875								
+GH55	domainator_rs	matrix_report	0	0.02	0.03	0.0	33.8046875	0.008	0.008	0.002	0.002	0.012			
+GH55	domainator_rs	matrix_report	1	0.02	0.04	0.0	32.6328125	0.008	0.009	0.002	0.007	0.018			
+GH55	domainator_rs	matrix_report	2	0.02	0.0	0.03	32.921875	0.008	0.008	0.002	0.002	0.013			
+GH55	domainator_rs	build_ssn	0	0.03	0.03	0.02	34.3515625								
+GH55	domainator_rs	build_ssn	1	0.03	0.03	0.02	35.01171875								
+GH55	domainator_rs	build_ssn	2	0.03	0.02	0.02	34.69921875								
+GH55	domainator_rs	matrix_report_threads1	0	0.03	0.01	0.01	30.47265625	0.01	0.015	0.002	0.002	0.019			
+GH55	domainator_rs	matrix_report_threads1	1	0.03	0.02	0.01	30.57421875	0.009	0.015	0.002	0.003	0.02			
+GH55	domainator_rs	matrix_report_threads1	2	0.03	0.02	0.01	30.28515625	0.009	0.015	0.002	0.003	0.021			
+GH55	domainator_rs	build_ssn_threads1	0	0.04	0.02	0.01	30.44140625								
+GH55	domainator_rs	build_ssn_threads1	1	0.04	0.02	0.01	30.3671875								
+GH55	domainator_rs	build_ssn_threads1	2	0.04	0.02	0.01	30.5625								
+GH55	closeness_rs	threads1_incremental	0	0.32	0.21	0.11	306.47265625	0.007438006					0.021442314	0.287422799	176.0
+GH55	closeness_rs	threads1_incremental	1	0.32	0.23	0.09	306.35546875	0.006897405					0.023793116	0.2886087	176.0
+GH55	closeness_rs	threads1_incremental	2	0.38	0.21	0.16	306.51171875	0.008295106					0.023001029	0.341657466	176.0
+GH55	closeness_rs	threads1_full	0	0.39	0.26	0.12	363.82421875	0.006503909					0.021607929	0.352570782	176.0
+GH55	closeness_rs	threads1_full	1	0.45	0.28	0.16	363.7890625	0.00785991					0.022836531	0.411317462	176.0
+GH55	closeness_rs	threads1_full	2	0.38	0.29	0.09	363.53125	0.007087309					0.022617431	0.345186672	176.0
+GH55	closeness_rs	threads20_incremental	0	0.1	0.54	0.1	316.1171875	0.00782851					0.009789414	0.067535292	176.0
+GH55	closeness_rs	threads20_incremental	1	0.09	0.52	0.11	309.49609375	0.00701511					0.010568014	0.068242493	176.0
+GH55	closeness_rs	threads20_incremental	2	0.11	0.48	0.16	315.02734375	0.005728707					0.008980613	0.089853323	176.0
+GH55	closeness_rs	threads20_full	0	0.07	0.63	0.23	371.7265625	0.00732941					0.010124514	0.057340778	176.0
+GH55	closeness_rs	threads20_full	1	0.07	0.6	0.26	373.1328125	0.00794711					0.011049216	0.052206571	176.0
+GH55	closeness_rs	threads20_full	2	0.08	0.6	0.28	364.7109375	0.006443009					0.010510114	0.051976871	176.0
 GH55	parity	split_events_identical	0	1.0											
-GH68	domainator_py	matrix_report	0	1.61	1.44	0.15	266.6640625	0.092	0.834	0.007	0.018	0.867			
-GH68	domainator_py	matrix_report	1	0.97	0.87	0.09	248.7421875	0.091	0.211	0.007	0.018	0.243			
-GH68	domainator_py	matrix_report	2	1.01	0.92	0.08	247.89453125	0.094	0.206	0.007	0.018	0.238			
-GH68	domainator_py	build_ssn	0	1.3	1.16	0.13	281.5								
-GH68	domainator_py	build_ssn	1	1.26	1.13	0.13	281.08984375								
-GH68	domainator_py	build_ssn	2	1.3	1.17	0.12	281.06640625								
-GH68	domainator_rs	matrix_report	0	0.08	0.14	0.07	96.140625	0.039	0.029	0.006	0.003	0.039			
-GH68	domainator_rs	matrix_report	1	0.07	0.15	0.01	94.08984375	0.032	0.025	0.007	0.003	0.036			
-GH68	domainator_rs	matrix_report	2	0.07	0.13	0.03	93.3359375	0.029	0.026	0.007	0.004	0.038			
-GH68	domainator_rs	build_ssn	0	0.08	0.13	0.05	96.2421875								
-GH68	domainator_rs	build_ssn	1	0.08	0.11	0.07	95.41015625								
-GH68	domainator_rs	build_ssn	2	0.07	0.15	0.02	94.94921875								
-GH68	domainator_rs	matrix_report_threads1	0	0.12	0.09	0.02	97.02734375	0.039	0.069	0.006	0.003	0.079			
-GH68	domainator_rs	matrix_report_threads1	1	0.12	0.09	0.03	96.734375	0.039	0.071	0.006	0.003	0.081			
-GH68	domainator_rs	matrix_report_threads1	2	0.12	0.09	0.03	96.91015625	0.04	0.072	0.006	0.003	0.082			
-GH68	domainator_rs	build_ssn_threads1	0	0.12	0.08	0.04	97.10546875								
-GH68	domainator_rs	build_ssn_threads1	1	0.13	0.1	0.02	97.05078125								
-GH68	domainator_rs	build_ssn_threads1	2	0.13	0.09	0.03	97.16796875								
-GH68	closeness_rs	threads1_incremental	0	0.89	0.69	0.19	583.82421875	0.027223413					0.123743461	0.729136457	176.0
-GH68	closeness_rs	threads1_incremental	1	0.88	0.7	0.17	583.859375	0.026877913					0.124502061	0.718950251	176.0
-GH68	closeness_rs	threads1_incremental	2	0.86	0.67	0.18	583.87890625	0.027235813					0.120474259	0.707927046	176.0
-GH68	closeness_rs	threads1_full	0	1.02	0.78	0.23	683.2265625	0.026895113					0.127584563	0.856648618	176.0
-GH68	closeness_rs	threads1_full	1	0.95	0.75	0.19	683.40625	0.027497014					0.125706561	0.788184885	176.0
-GH68	closeness_rs	threads1_full	2	1.0	0.81	0.18	683.20703125	0.025736613					0.117981458	0.846626013	176.0
-GH68	closeness_rs	threads20_incremental	0	0.24	1.9	0.34	659.33984375	0.028639214					0.049378124	0.148636872	176.0
-GH68	closeness_rs	threads20_incremental	1	0.29	1.88	0.4	668.23828125	0.030211415					0.051531925	0.179215987	176.0
-GH68	closeness_rs	threads20_incremental	2	0.28	1.9	0.43	638.24609375	0.034931217					0.06095623	0.174201185	176.0
-GH68	closeness_rs	threads20_full	0	0.27	1.98	0.55	728.375	0.031118215					0.054187227	0.159318178	176.0
-GH68	closeness_rs	threads20_full	1	0.29	2.2	0.56	756.9765625	0.033377816					0.054031227	0.158928478	176.0
-GH68	closeness_rs	threads20_full	2	0.27	1.94	0.49	755.09765625	0.031379015					0.051261425	0.157332477	176.0
+GH68	domainator_py	matrix_report	0	1.65	1.57	0.07	266.01953125	0.09	0.828	0.008	0.02	0.863			
+GH68	domainator_py	matrix_report	1	1.03	0.94	0.09	248.55859375	0.093	0.223	0.007	0.019	0.257			
+GH68	domainator_py	matrix_report	2	1.12	0.99	0.12	248.93359375	0.1	0.255	0.008	0.019	0.289			
+GH68	domainator_py	build_ssn	0	1.22	1.13	0.08	281.6015625								
+GH68	domainator_py	build_ssn	1	1.2	1.05	0.14	280.62890625								
+GH68	domainator_py	build_ssn	2	1.19	1.06	0.12	280.94921875								
+GH68	domainator_rs	matrix_report	0	0.07	0.14	0.03	97.140625	0.024	0.032	0.007	0.003	0.043			
+GH68	domainator_rs	matrix_report	1	0.07	0.13	0.04	97.1796875	0.026	0.029	0.007	0.004	0.041			
+GH68	domainator_rs	matrix_report	2	0.06	0.12	0.02	95.4765625	0.022	0.024	0.006	0.004	0.035			
+GH68	domainator_rs	build_ssn	0	0.07	0.12	0.03	86.7109375								
+GH68	domainator_rs	build_ssn	1	0.07	0.11	0.04	85.40234375								
+GH68	domainator_rs	build_ssn	2	0.07	0.1	0.05	87.3671875								
+GH68	domainator_rs	matrix_report_threads1	0	0.11	0.08	0.03	88.64453125	0.033	0.07	0.007	0.003	0.08			
+GH68	domainator_rs	matrix_report_threads1	1	0.11	0.08	0.03	89.0625	0.033	0.071	0.006	0.003	0.082			
+GH68	domainator_rs	matrix_report_threads1	2	0.12	0.07	0.04	89.13671875	0.036	0.07	0.007	0.003	0.081			
+GH68	domainator_rs	build_ssn_threads1	0	0.12	0.09	0.03	89.05078125								
+GH68	domainator_rs	build_ssn_threads1	1	0.12	0.08	0.03	89.171875								
+GH68	domainator_rs	build_ssn_threads1	2	0.13	0.08	0.04	89.0234375								
+GH68	closeness_rs	threads1_incremental	0	0.98	0.71	0.26	583.8515625	0.027379823					0.116721795	0.828631678	176.0
+GH68	closeness_rs	threads1_incremental	1	0.89	0.68	0.2	583.69140625	0.027640723					0.117555596	0.736526503	176.0
+GH68	closeness_rs	threads1_incremental	2	0.91	0.7	0.19	583.98828125	0.033278627					0.130624107	0.737071503	176.0
+GH68	closeness_rs	threads1_full	0	1.0	0.74	0.25	683.17578125	0.026441822					0.118882797	0.846556693	176.0
+GH68	closeness_rs	threads1_full	1	0.98	0.8	0.17	683.390625	0.027756723					0.121435399	0.817119669	176.0
+GH68	closeness_rs	threads1_full	2	0.98	0.82	0.15	683.203125	0.038940532					0.140880715	0.788855563	176.0
+GH68	closeness_rs	threads20_incremental	0	0.23	1.63	0.47	665.86328125	0.028055319					0.050351234	0.13210049	176.0
+GH68	closeness_rs	threads20_incremental	1	0.23	1.57	0.33	655.79296875	0.027170418					0.044987131	0.136549493	176.0
+GH68	closeness_rs	threads20_incremental	2	0.25	1.54	0.32	667.1328125	0.028132119					0.047084532	0.151820204	176.0
+GH68	closeness_rs	threads20_full	0	0.26	2.08	0.43	766.953125	0.02861882					0.051489935	0.141969697	176.0
+GH68	closeness_rs	threads20_full	1	0.29	2.26	0.65	769.08984375	0.033464123					0.057264639	0.169123715	176.0
+GH68	closeness_rs	threads20_full	2	0.26	2.05	0.47	762.37109375	0.033636023					0.054980737	0.152479704	176.0
 GH68	parity	split_events_identical	0	1.0											
-PL26	domainator_py	matrix_report	0	1.02	0.93	0.08	260.359375	0.106	0.222	0.011	0.016	0.257			
-PL26	domainator_py	matrix_report	1	1.0	0.9	0.1	260.58203125	0.097	0.236	0.011	0.016	0.271			
-PL26	domainator_py	matrix_report	2	1.0	0.89	0.1	260.98828125	0.1	0.228	0.011	0.017	0.264			
-PL26	domainator_py	build_ssn	0	1.36	1.23	0.12	292.44140625								
-PL26	domainator_py	build_ssn	1	1.27	1.12	0.14	293.140625								
-PL26	domainator_py	build_ssn	2	1.28	1.15	0.12	292.7421875								
-PL26	domainator_rs	matrix_report	0	0.08	0.14	0.06	111.4921875	0.038	0.029	0.007	0.002	0.04			
-PL26	domainator_rs	matrix_report	1	0.08	0.13	0.06	108.8671875	0.035	0.029	0.007	0.002	0.04			
-PL26	domainator_rs	matrix_report	2	0.08	0.14	0.05	113.37109375	0.035	0.029	0.007	0.003	0.04			
-PL26	domainator_rs	build_ssn	0	0.09	0.13	0.06	111.3046875								
-PL26	domainator_rs	build_ssn	1	0.09	0.13	0.07	112.29296875								
-PL26	domainator_rs	build_ssn	2	0.09	0.13	0.09	115.06640625								
-PL26	domainator_rs	matrix_report_threads1	0	0.15	0.11	0.03	113.58203125	0.049	0.084	0.007	0.002	0.095			
-PL26	domainator_rs	matrix_report_threads1	1	0.14	0.08	0.06	113.58984375	0.047	0.084	0.007	0.003	0.096			
-PL26	domainator_rs	matrix_report_threads1	2	0.14	0.08	0.05	113.53515625	0.047	0.085	0.007	0.003	0.096			
-PL26	domainator_rs	build_ssn_threads1	0	0.15	0.08	0.06	113.73046875								
-PL26	domainator_rs	build_ssn_threads1	1	0.15	0.08	0.06	113.7265625								
-PL26	domainator_rs	build_ssn_threads1	2	0.15	0.08	0.06	113.6953125								
-PL26	closeness_rs	threads1_incremental	0	2.41	1.65	0.75	1598.89453125	0.034459833					0.131534625	2.238060049	176.0
-PL26	closeness_rs	threads1_incremental	1	2.2	1.63	0.56	1598.66796875	0.033572627					0.136140812	2.021410751	176.0
-PL26	closeness_rs	threads1_incremental	2	2.19	1.62	0.57	1598.53515625	0.03611053					0.131841807	2.022267753	176.0
-PL26	closeness_rs	threads1_full	0	2.28	1.73	0.54	1597.90625	0.035234129					0.131281107	2.111345697	176.0
-PL26	closeness_rs	threads1_full	1	2.25	1.67	0.57	1598.109375	0.033669648					0.127193081	2.085767677	176.0
-PL26	closeness_rs	threads1_full	2	2.24	1.68	0.55	1598.2734375	0.033318248					0.138699198	2.064145146	176.0
-PL26	closeness_rs	threads20_incremental	0	0.82	3.22	0.62	1716.16015625	0.034132249					0.06352009	0.717674265	176.0
-PL26	closeness_rs	threads20_incremental	1	0.82	3.24	0.64	1718.25	0.033108517					0.062032531	0.722105468	176.0
-PL26	closeness_rs	threads20_incremental	2	0.92	3.14	0.7	1740.70703125	0.036633519					0.064364232	0.811269114	176.0
-PL26	closeness_rs	threads20_full	0	0.53	4.99	1.22	1764.28125	0.036372019					0.05864833	0.412290935	176.0
-PL26	closeness_rs	threads20_full	1	0.53	4.7	1.17	1764.42578125	0.03645903					0.062121753	0.418031053	176.0
-PL26	closeness_rs	threads20_full	2	0.54	4.76	1.3	1760.26171875	0.03610443					0.061601052	0.42647396	176.0
+PL26	domainator_py	matrix_report	0	1.03	0.94	0.08	260.0859375	0.1	0.218	0.011	0.018	0.255			
+PL26	domainator_py	matrix_report	1	0.97	0.86	0.09	260.1796875	0.108	0.222	0.012	0.017	0.259			
+PL26	domainator_py	matrix_report	2	0.96	0.87	0.08	260.6640625	0.104	0.224	0.011	0.016	0.259			
+PL26	domainator_py	build_ssn	0	1.24	1.12	0.11	292.765625								
+PL26	domainator_py	build_ssn	1	1.22	1.12	0.09	292.37890625								
+PL26	domainator_py	build_ssn	2	1.24	1.11	0.12	293.0078125								
+PL26	domainator_rs	matrix_report	0	0.08	0.13	0.06	114.7578125	0.032	0.031	0.008	0.002	0.042			
+PL26	domainator_rs	matrix_report	1	0.08	0.16	0.06	114.17578125	0.031	0.035	0.008	0.003	0.047			
+PL26	domainator_rs	matrix_report	2	0.08	0.13	0.06	114.01171875	0.034	0.03	0.008	0.003	0.042			
+PL26	domainator_rs	build_ssn	0	0.09	0.14	0.07	102.0625								
+PL26	domainator_rs	build_ssn	1	0.08	0.15	0.04	104.87109375								
+PL26	domainator_rs	build_ssn	2	0.08	0.13	0.05	103.9453125								
+PL26	domainator_rs	matrix_report_threads1	0	0.15	0.06	0.06	103.890625	0.042	0.093	0.008	0.002	0.104			
+PL26	domainator_rs	matrix_report_threads1	1	0.16	0.1	0.06	104.0078125	0.05	0.101	0.009	0.003	0.115			
+PL26	domainator_rs	matrix_report_threads1	2	0.15	0.08	0.05	103.7109375	0.045	0.088	0.008	0.002	0.1			
+PL26	domainator_rs	build_ssn_threads1	0	0.14	0.1	0.04	104.29296875								
+PL26	domainator_rs	build_ssn_threads1	1	0.15	0.1	0.04	104.265625								
+PL26	domainator_rs	build_ssn_threads1	2	0.15	0.09	0.05	104.03515625								
+PL26	closeness_rs	threads1_incremental	0	2.44	1.54	0.89	1598.96484375	0.032976522					0.121184183	2.286642849	176.0
+PL26	closeness_rs	threads1_incremental	1	1.96	1.52	0.43	1598.7890625	0.036533425					0.122431183	1.795212316	176.0
+PL26	closeness_rs	threads1_incremental	2	1.96	1.51	0.44	1598.84765625	0.041265728					0.126658885	1.7921041130000002	176.0
+PL26	closeness_rs	threads1_full	0	2.09	1.58	0.5	1598.0625	0.037880926					0.122555782	1.924197698	176.0
+PL26	closeness_rs	threads1_full	1	2.41	1.87	0.53	1598.24609375	0.033368023					0.124535084	2.244971914	176.0
+PL26	closeness_rs	threads1_full	2	2.26	1.8	0.45	1598.0859375	0.040059127					0.135894692	2.081811404	176.0
+PL26	closeness_rs	threads20_incremental	0	0.8	3.22	0.65	1706.05859375	0.034796023					0.05940204	0.706416368	176.0
+PL26	closeness_rs	threads20_incremental	1	0.83	3.24	0.67	1735.2890625	0.036741224					0.06118644	0.731333173	176.0
+PL26	closeness_rs	threads20_incremental	2	0.88	3.06	0.61	1736.953125	0.037042724					0.057934938	0.771842599	176.0
+PL26	closeness_rs	threads20_full	0	0.53	5.08	1.22	1770.38671875	0.036096723					0.065071342	0.409402765	176.0
+PL26	closeness_rs	threads20_full	1	0.5	4.77	1.24	1761.0625	0.039115925					0.057046237	0.392094254	176.0
+PL26	closeness_rs	threads20_full	2	0.51	4.82	1.27	1759.921875	0.036290023					0.065898843	0.395385856	176.0
 PL26	parity	split_events_identical	0	1.0											
-GH54	domainator_py	matrix_report	0	0.97	0.85	0.1	254.8359375	0.101	0.226	0.011	0.023	0.268			
-GH54	domainator_py	matrix_report	1	1.02	0.9	0.11	255.86328125	0.098	0.235	0.011	0.023	0.277			
-GH54	domainator_py	matrix_report	2	1.0	0.92	0.08	255.30859375	0.095	0.229	0.012	0.023	0.27			
-GH54	domainator_py	build_ssn	0	1.3	1.18	0.11	287.66796875								
-GH54	domainator_py	build_ssn	1	1.3	1.2	0.1	287.76953125								
-GH54	domainator_py	build_ssn	2	1.32	1.22	0.09	287.87109375								
-GH54	domainator_rs	matrix_report	0	0.08	0.13	0.06	105.94140625	0.033	0.029	0.007	0.004	0.042			
-GH54	domainator_rs	matrix_report	1	0.08	0.12	0.06	104.79296875	0.033	0.027	0.007	0.005	0.04			
-GH54	domainator_rs	matrix_report	2	0.07	0.11	0.06	104.88671875	0.03	0.026	0.007	0.005	0.038			
-GH54	domainator_rs	build_ssn	0	0.08	0.15	0.05	105.27734375								
-GH54	domainator_rs	build_ssn	1	0.09	0.17	0.05	106.23828125								
-GH54	domainator_rs	build_ssn	2	0.09	0.15	0.05	102.19921875								
-GH54	domainator_rs	matrix_report_threads1	0	0.15	0.11	0.03	106.44921875	0.046	0.089	0.007	0.004	0.101			
-GH54	domainator_rs	matrix_report_threads1	1	0.18	0.09	0.05	106.69921875	0.046	0.114	0.007	0.005	0.128			
-GH54	domainator_rs	matrix_report_threads1	2	0.14	0.09	0.04	106.33984375	0.045	0.083	0.007	0.005	0.097			
-GH54	domainator_rs	build_ssn_threads1	0	0.14	0.1	0.04	106.71875								
-GH54	domainator_rs	build_ssn_threads1	1	0.15	0.1	0.04	106.82421875								
-GH54	domainator_rs	build_ssn_threads1	2	0.14	0.09	0.04	106.99609375								
-GH54	closeness_rs	threads1_incremental	0	2.21	1.59	0.61	1494.3515625	0.030300173					0.157908761	2.016488584	176.0
-GH54	closeness_rs	threads1_incremental	1	2.07	1.61	0.44	1494.296875	0.029334216					0.156671787	1.878087042	176.0
-GH54	closeness_rs	threads1_incremental	2	2.33	1.75	0.58	1494.4609375	0.03659682					0.19793021	2.09640904	176.0
-GH54	closeness_rs	threads1_full	0	2.17	1.65	0.51	1494.89453125	0.036470018					0.154657379	1.977421809	176.0
-GH54	closeness_rs	threads1_full	1	2.16	1.65	0.51	1494.98828125	0.026426713					0.159100481	1.976996408	176.0
-GH54	closeness_rs	threads1_full	2	2.19	1.71	0.46	1494.85546875	0.031694316					0.158919681	1.992768915	176.0
-GH54	closeness_rs	threads20_incremental	0	0.51	4.86	1.06	1649.10546875	0.033514417					0.061537731	0.376905393	176.0
-GH54	closeness_rs	threads20_incremental	1	0.53	4.53	0.98	1663.79296875	0.033844617					0.062576532	0.40580719	176.0
-GH54	closeness_rs	threads20_incremental	2	0.54	4.66	0.85	1608.8828125	0.032447011					0.062671421	0.423841041	176.0
-GH54	closeness_rs	threads20_full	0	0.51	5.17	1.18	1647.8203125	0.034719811					0.065251622	0.381738727	176.0
-GH54	closeness_rs	threads20_full	1	0.5	4.88	1.18	1641.1484375	0.034152311					0.06100722	0.377241726	176.0
-GH54	closeness_rs	threads20_full	2	0.5	4.9	1.32	1644.234375	0.034063612					0.063993721	0.376549125	176.0
+GH54	domainator_py	matrix_report	0	0.97	0.88	0.09	254.81640625	0.092	0.227	0.011	0.023	0.268			
+GH54	domainator_py	matrix_report	1	0.98	0.9	0.08	255.25	0.099	0.222	0.011	0.023	0.263			
+GH54	domainator_py	matrix_report	2	0.98	0.9	0.08	255.55078125	0.095	0.222	0.011	0.022	0.263			
+GH54	domainator_py	build_ssn	0	1.24	1.11	0.12	287.70703125								
+GH54	domainator_py	build_ssn	1	1.23	1.1	0.12	288.609375								
+GH54	domainator_py	build_ssn	2	1.24	1.13	0.1	287.58203125								
+GH54	domainator_rs	matrix_report	0	0.08	0.13	0.06	105.4453125	0.03	0.03	0.008	0.005	0.044			
+GH54	domainator_rs	matrix_report	1	0.07	0.15	0.04	106.12890625	0.028	0.029	0.007	0.005	0.042			
+GH54	domainator_rs	matrix_report	2	0.08	0.15	0.05	104.37109375	0.029	0.034	0.008	0.005	0.048			
+GH54	domainator_rs	build_ssn	0	0.07	0.14	0.04	93.3046875								
+GH54	domainator_rs	build_ssn	1	0.08	0.15	0.04	96.8046875								
+GH54	domainator_rs	build_ssn	2	0.08	0.16	0.02	95.62890625								
+GH54	domainator_rs	matrix_report_threads1	0	0.15	0.08	0.06	97.5078125	0.047	0.087	0.008	0.004	0.1			
+GH54	domainator_rs	matrix_report_threads1	1	0.12	0.07	0.05	97.890625	0.035	0.076	0.007	0.005	0.089			
+GH54	domainator_rs	matrix_report_threads1	2	0.13	0.08	0.04	97.65234375	0.036	0.077	0.007	0.005	0.09			
+GH54	domainator_rs	build_ssn_threads1	0	0.13	0.1	0.03	97.93359375								
+GH54	domainator_rs	build_ssn_threads1	1	0.14	0.1	0.04	98.109375								
+GH54	domainator_rs	build_ssn_threads1	2	0.14	0.08	0.06	97.89453125								
+GH54	closeness_rs	threads1_incremental	0	2.44	1.58	0.85	1494.3203125	0.028758818					0.153863897	2.257089627	176.0
+GH54	closeness_rs	threads1_incremental	1	2.03	1.63	0.4	1494.5234375	0.030851719					0.160734402	1.8404916569999998	176.0
+GH54	closeness_rs	threads1_incremental	2	2.09	1.64	0.44	1494.58984375	0.03283912					0.168796999	1.881959412	176.0
+GH54	closeness_rs	threads1_full	0	2.15	1.62	0.52	1494.65234375	0.031588419					0.156984292	1.958612757	176.0
+GH54	closeness_rs	threads1_full	1	2.11	1.65	0.45	1494.98828125	0.032195619					0.157871293	1.917305232	176.0
+GH54	closeness_rs	threads1_full	2	2.11	1.6	0.5	1495.0078125	0.030128117					0.155006692	1.9233323549999999	176.0
+GH54	closeness_rs	threads20_incremental	0	0.48	4.29	1.08	1637.5	0.031811319					0.056967136	0.361987825	176.0
+GH54	closeness_rs	threads20_incremental	1	0.5	5.27	1.14	1639.0703125	0.034096921					0.059948037	0.381124137	176.0
+GH54	closeness_rs	threads20_incremental	2	0.48	4.55	1.05	1636.51953125	0.036715322					0.06308154	0.351728618	176.0
+GH54	closeness_rs	threads20_full	0	0.48	4.91	1.1	1648.0859375	0.033617621					0.063903939	0.362320725	176.0
+GH54	closeness_rs	threads20_full	1	0.46	4.82	1.13	1649.89453125	0.026235317					0.052510232	0.361285724	176.0
+GH54	closeness_rs	threads20_full	2	0.46	4.85	1.08	1645.6953125	0.028421618					0.054189934	0.346900315	176.0
 GH54	parity	split_events_identical	0	1.0											
-GH45	domainator_py	matrix_report	0	1.29	1.18	0.1	320.921875	0.203	0.323	0.019	0.098	0.457			
-GH45	domainator_py	matrix_report	1	1.33	1.19	0.13	320.3828125	0.198	0.334	0.019	0.095	0.466			
-GH45	domainator_py	matrix_report	2	1.27	1.13	0.13	320.33984375	0.189	0.331	0.019	0.099	0.466			
-GH45	domainator_py	build_ssn	0	1.6	1.48	0.11	353.515625								
-GH45	domainator_py	build_ssn	1	1.58	1.45	0.13	353.25								
-GH45	domainator_py	build_ssn	2	1.59	1.46	0.12	353.07421875								
-GH45	domainator_rs	matrix_report	0	0.18	0.34	0.11	202.90234375	0.071	0.062	0.014	0.018	0.099			
-GH45	domainator_rs	matrix_report	1	0.18	0.35	0.11	201.94921875	0.069	0.063	0.014	0.018	0.098			
-GH45	domainator_rs	matrix_report	2	0.18	0.34	0.11	203.6640625	0.072	0.063	0.014	0.018	0.099			
-GH45	domainator_rs	build_ssn	0	0.18	0.35	0.11	202.8359375								
-GH45	domainator_rs	build_ssn	1	0.19	0.39	0.08	200.50390625								
-GH45	domainator_rs	build_ssn	2	0.19	0.34	0.13	200.04296875								
-GH45	domainator_rs	matrix_report_threads1	0	0.32	0.22	0.09	196.390625	0.1	0.18	0.014	0.017	0.214			
-GH45	domainator_rs	matrix_report_threads1	1	0.32	0.22	0.1	196.34375	0.11	0.166	0.014	0.018	0.201			
-GH45	domainator_rs	matrix_report_threads1	2	0.31	0.23	0.07	196.1796875	0.099	0.169	0.014	0.018	0.204			
-GH45	domainator_rs	build_ssn_threads1	0	0.31	0.23	0.08	196.48828125								
-GH45	domainator_rs	build_ssn_threads1	1	0.32	0.24	0.07	196.73046875								
-GH45	domainator_rs	build_ssn_threads1	2	0.31	0.24	0.07	196.56640625								
-GH45	closeness_rs	threads1_incremental	0	2.64	2.17	0.46	1216.03125	0.06294541					0.463543257	2.088463523	176.0
-GH45	closeness_rs	threads1_incremental	1	2.57	2.18	0.39	1216.08203125	0.06915089					0.458948734	2.0214492059999998	176.0
-GH45	closeness_rs	threads1_incremental	2	2.53	2.16	0.36	1216.37109375	0.060657291					0.449406035	1.9972772330000002	176.0
-GH45	closeness_rs	threads1_full	0	2.58	2.21	0.36	1236.578125	0.067153029					0.454603299	2.030949801	176.0
-GH45	closeness_rs	threads1_full	1	2.6	2.27	0.31	1236.67578125	0.066094532					0.446505716	2.062374897	176.0
-GH45	closeness_rs	threads1_full	2	2.56	2.26	0.29	1236.83984375	0.065711832					0.448835617	2.020861677	176.0
-GH45	closeness_rs	threads20_incremental	0	0.62	5.39	0.66	1326.65625	0.06224473					0.167296681	0.336938262	176.0
-GH45	closeness_rs	threads20_incremental	1	0.71	5.77	0.81	1317.4375	0.067950333					0.179774587	0.402156794	176.0
-GH45	closeness_rs	threads20_incremental	2	0.64	5.26	0.83	1325.81640625	0.069548934					0.182047388	0.345129667	176.0
-GH45	closeness_rs	threads20_full	0	0.67	5.65	0.75	1328.98828125	0.072199735					0.194653094	0.353035838	176.0
-GH45	closeness_rs	threads20_full	1	0.66	5.36	0.85	1352.73828125	0.068067174					0.1834736	0.357611288	176.0
-GH45	closeness_rs	threads20_full	2	0.63	5.3	0.91	1331.8125	0.068857575					0.175533291	0.338829468	176.0
+GH45	domainator_py	matrix_report	0	1.22	1.14	0.07	320.51171875	0.183	0.304	0.018	0.095	0.433			
+GH45	domainator_py	matrix_report	1	1.28	1.15	0.12	320.796875	0.193	0.332	0.019	0.096	0.464			
+GH45	domainator_py	matrix_report	2	1.4	1.27	0.12	320.19921875	0.229	0.371	0.021	0.111	0.52			
+GH45	domainator_py	build_ssn	0	1.85	1.63	0.2	353.234375								
+GH45	domainator_py	build_ssn	1	1.8	1.55	0.25	353.3203125								
+GH45	domainator_py	build_ssn	2	1.87	1.66	0.21	353.63671875								
+GH45	domainator_rs	matrix_report	0	0.19	0.32	0.14	197.53125	0.069	0.069	0.016	0.018	0.107			
+GH45	domainator_rs	matrix_report	1	0.19	0.41	0.13	201.5546875	0.068	0.074	0.016	0.019	0.113			
+GH45	domainator_rs	matrix_report	2	0.2	0.37	0.16	208.05078125	0.061	0.072	0.021	0.024	0.124			
+GH45	domainator_rs	build_ssn	0	0.2	0.35	0.17	179.7265625								
+GH45	domainator_rs	build_ssn	1	0.18	0.34	0.15	186.515625								
+GH45	domainator_rs	build_ssn	2	0.19	0.37	0.11	184.30859375								
+GH45	domainator_rs	matrix_report_threads1	0	0.43	0.25	0.16	177.41796875	0.112	0.266	0.018	0.018	0.307			
+GH45	domainator_rs	matrix_report_threads1	1	0.33	0.23	0.09	177.734375	0.102	0.186	0.016	0.019	0.225			
+GH45	domainator_rs	matrix_report_threads1	2	0.34	0.24	0.09	177.6015625	0.1	0.185	0.029	0.019	0.237			
+GH45	domainator_rs	build_ssn_threads1	0	0.34	0.24	0.09	177.7421875								
+GH45	domainator_rs	build_ssn_threads1	1	0.33	0.23	0.1	177.90234375								
+GH45	domainator_rs	build_ssn_threads1	2	0.34	0.24	0.09	177.84765625								
+GH45	closeness_rs	threads1_incremental	0	3.25	2.24	1.01	1216.2578125	0.142473089					0.578614561	2.516689173	176.0
+GH45	closeness_rs	threads1_incremental	1	2.54	2.16	0.36	1216.1875	0.072999346					0.442625676	1.998137749	176.0
+GH45	closeness_rs	threads1_incremental	2	2.45	2.05	0.38	1215.953125	0.068992943					0.439832275	1.919308702	176.0
+GH45	closeness_rs	threads1_full	0	2.44	2.06	0.37	1236.8046875	0.066162541					0.410098059	1.941548423	176.0
+GH45	closeness_rs	threads1_full	1	2.52	2.12	0.39	1236.5	0.070740044					0.442943079	1.986967553	176.0
+GH45	closeness_rs	threads1_full	2	2.43	1.99	0.43	1236.76171875	0.057263536					0.393134748	1.957705134	176.0
+GH45	closeness_rs	threads20_incremental	0	0.62	4.99	0.79	1332.30078125	0.067360043					0.178983612	0.33402841	176.0
+GH45	closeness_rs	threads20_incremental	1	0.57	5.06	0.7	1303.40234375	0.066881242					0.160363201	0.305275092	176.0
+GH45	closeness_rs	threads20_incremental	2	0.58	4.96	0.76	1348.6015625	0.065223941					0.163622503	0.309987795	176.0
+GH45	closeness_rs	threads20_full	0	0.61	5.15	0.8	1334.91796875	0.069024944					0.155211997	0.339447014	176.0
+GH45	closeness_rs	threads20_full	1	0.61	5.3	0.72	1366.41796875	0.06336694					0.160201701	0.342156815	176.0
+GH45	closeness_rs	threads20_full	2	0.59	4.93	0.64	1336.3515625	0.068028143					0.157094499	0.329950507	176.0
 GH45	parity	split_events_identical	0	1.0											
-GH19	domainator_py	matrix_report	0	4.32	3.55	0.76	1360.9375	0.813	2.429	0.138	0.272	2.889			
-GH19	domainator_py	matrix_report	1	4.18	3.56	0.61	1360.69921875	0.732	2.362	0.131	0.274	2.819			
-GH19	domainator_py	matrix_report	2	4.04	3.49	0.52	1360.62890625	0.671	2.214	0.14	0.279	2.684			
-GH19	domainator_py	build_ssn	0	4.66	4.0	0.63	1405.55078125								
-GH19	domainator_py	build_ssn	1	4.35	3.85	0.49	1405.21875								
-GH19	domainator_py	build_ssn	2	4.42	3.88	0.52	1405.015625								
-GH19	domainator_rs	matrix_report	0	1.57	3.8	1.16	1223.4296875	0.664	0.708	0.119	0.032	0.878			
-GH19	domainator_rs	matrix_report	1	1.51	3.98	0.9	1206.53515625	0.579	0.73	0.119	0.032	0.901			
-GH19	domainator_rs	matrix_report	2	1.5	3.55	0.87	1221.671875	0.601	0.687	0.121	0.033	0.861			
-GH19	domainator_rs	build_ssn	0	1.51	3.8	1.0	1102.34375								
-GH19	domainator_rs	build_ssn	1	1.48	3.69	0.89	1116.9609375								
-GH19	domainator_rs	build_ssn	2	1.49	3.54	0.88	1092.36328125								
-GH19	domainator_rs	matrix_report_threads1	0	3.31	2.51	0.79	1091.35546875	1.132	1.962	0.126	0.034	2.146			
-GH19	domainator_rs	matrix_report_threads1	1	3.49	2.59	0.89	1091.15234375	1.289	1.969	0.122	0.036	2.15			
-GH19	domainator_rs	matrix_report_threads1	2	3.45	2.54	0.89	1091.23828125	1.223	1.996	0.123	0.034	2.179			
-GH19	domainator_rs	build_ssn_threads1	0	3.46	2.61	0.83	1087.98046875								
-GH19	domainator_rs	build_ssn_threads1	1	3.4	2.53	0.85	1088.20703125								
-GH19	domainator_rs	build_ssn_threads1	2	3.36	2.52	0.82	1088.09765625								
-GH19	closeness_rs	threads1_incremental	0	74.2	71.59	2.58	3147.9921875	0.556336634					5.902702537	67.671724839	171.0
-GH19	closeness_rs	threads1_incremental	1	69.33	66.57	2.72	3147.91015625	0.55109788					5.755313902	62.957246246	171.0
-GH19	closeness_rs	threads1_incremental	2	69.31	66.79	2.49	3148.1484375	0.536784572					5.758384323	62.94710584	171.0
-GH19	closeness_rs	threads1_full	0	81.92	79.28	2.61	3283.35546875	0.533391769					5.742712592	75.571815841	171.0
-GH19	closeness_rs	threads1_full	1	71.22	68.27	2.92	3283.4296875	0.557408781					5.824488433	64.751138017	171.0
-GH19	closeness_rs	threads1_full	2	76.86	73.78	3.06	3283.4609375	0.575054287					6.012103005	70.202436889	171.0
-GH19	closeness_rs	threads20_incremental	0	14.89	217.53	4.33	3500.85546875	0.556719667					2.440517071	11.800424514	171.0
-GH19	closeness_rs	threads20_incremental	1	15.16	221.43	4.18	3296.22265625	0.548001859					2.494807179	12.047056633	171.0
-GH19	closeness_rs	threads20_incremental	2	14.94	217.72	4.18	3445.94140625	0.569394074					2.505803501	11.779694113	171.0
-GH19	closeness_rs	threads20_full	0	15.21	221.75	4.97	3403.48828125	0.559915292					2.561277937	11.990405738	171.0
-GH19	closeness_rs	threads20_full	1	15.44	226.15	5.22	3452.30078125	0.553993174					2.549475324	12.250348876	171.0
-GH19	closeness_rs	threads20_full	2	16.14	237.5	5.87	3423.2890625	0.560289279					2.5777698730000003	12.910623029	171.0
+GH19	domainator_py	matrix_report	0	4.07	3.34	0.72	1360.9375	0.759	2.276	0.125	0.251	2.702			
+GH19	domainator_py	matrix_report	1	3.84	3.36	0.48	1361.078125	0.707	2.146	0.122	0.251	2.568			
+GH19	domainator_py	matrix_report	2	3.87	3.39	0.46	1361.19921875	0.718	2.135	0.121	0.272	2.578			
+GH19	domainator_py	build_ssn	0	4.13	3.76	0.36	1404.578125								
+GH19	domainator_py	build_ssn	1	4.18	3.74	0.42	1405.38671875								
+GH19	domainator_py	build_ssn	2	4.2	3.76	0.42	1405.19140625								
+GH19	domainator_rs	matrix_report	0	1.45	3.34	1.06	1150.78515625	0.538	0.71	0.126	0.031	0.886			
+GH19	domainator_rs	matrix_report	1	1.38	3.5	0.83	1142.65625	0.463	0.694	0.132	0.037	0.883			
+GH19	domainator_rs	matrix_report	2	1.39	3.3	0.91	1288.69140625	0.488	0.676	0.126	0.036	0.859			
+GH19	domainator_rs	build_ssn	0	1.41	3.43	1.01	1147.67578125								
+GH19	domainator_rs	build_ssn	1	1.39	3.37	0.97	1151.43359375								
+GH19	domainator_rs	build_ssn	2	1.36	3.28	0.89	1110.828125								
+GH19	domainator_rs	matrix_report_threads1	0	3.24	2.43	0.74	1093.40625	1.132	1.887	0.127	0.031	2.068			
+GH19	domainator_rs	matrix_report_threads1	1	3.32	2.49	0.78	1093.44140625	1.201	1.879	0.141	0.033	2.074			
+GH19	domainator_rs	matrix_report_threads1	2	3.3	2.52	0.76	1093.1875	1.175	1.906	0.127	0.032	2.087			
+GH19	domainator_rs	build_ssn_threads1	0	3.26	2.51	0.73	1089.5625								
+GH19	domainator_rs	build_ssn_threads1	1	3.28	2.46	0.77	1089.515625								
+GH19	domainator_rs	build_ssn_threads1	2	3.31	2.52	0.77	1089.49609375								
+GH19	closeness_rs	threads1_incremental	0	66.47	63.95	2.46	3148.1484375	0.568889156					5.752922792	60.071237247	171.0
+GH19	closeness_rs	threads1_incremental	1	65.33	62.67	2.61	3148.12890625	0.563009843					5.810033425	58.885445958	171.0
+GH19	closeness_rs	threads1_incremental	2	72.2	69.62	2.52	3147.95703125	0.553403232					5.790424961	65.776088374	171.0
+GH19	closeness_rs	threads1_full	0	72.7	69.93	2.7	3283.69140625	0.581115754					5.711238673	66.333121185	171.0
+GH19	closeness_rs	threads1_full	1	73.09	70.48	2.57	3283.36328125	0.554847232					5.817467679	66.641509909	171.0
+GH19	closeness_rs	threads1_full	2	69.47	66.9	2.52	3282.9921875	0.559448002					5.902818065	62.935281486	171.0
+GH19	closeness_rs	threads20_incremental	0	14.39	215.23	3.66	3392.3515625	0.561075655					2.457537453	11.288555268	171.0
+GH19	closeness_rs	threads20_incremental	1	14.62	220.35	3.71	3343.1328125	0.554732967					2.425001065	11.562625244	171.0
+GH19	closeness_rs	threads20_incremental	2	14.21	214.38	3.54	3404.66796875	0.557118728					2.360212593	11.213835001	171.0
+GH19	closeness_rs	threads20_full	0	13.9	208.45	3.3	3582.6484375	0.545214592					2.369901638	10.903002768	171.0
+GH19	closeness_rs	threads20_full	1	13.91	209.57	3.25	3651.796875	0.534215841					2.353269402	10.943478494	171.0
+GH19	closeness_rs	threads20_full	2	14.29	212.7	3.75	3449.8359375	0.572339135					2.418276214	11.21264257	171.0
 GH19	parity	split_events_identical	0	1.0											
-GH51	domainator_py	matrix_report	0	5.97	5.02	0.95	1857.0078125	0.737	4.079	0.18	0.188	4.5			
-GH51	domainator_py	matrix_report	1	5.63	4.64	0.98	1857.56640625	0.692	3.86	0.183	0.181	4.276			
-GH51	domainator_py	matrix_report	2	5.45	4.43	1.01	1857.39453125	0.695	3.717	0.178	0.172	4.117			
-GH51	domainator_py	build_ssn	0	6.01	5.01	0.98	1909.703125								
-GH51	domainator_py	build_ssn	1	5.97	5.13	0.8	1909.37109375								
-GH51	domainator_py	build_ssn	2	6.06	4.97	1.07	1909.59765625								
-GH51	domainator_rs	matrix_report	0	2.29	5.55	1.6	1701.671875	0.965	1.072	0.165	0.019	1.276			
-GH51	domainator_rs	matrix_report	1	2.31	5.62	1.53	1814.84765625	0.958	1.094	0.159	0.022	1.294			
-GH51	domainator_rs	matrix_report	2	2.14	5.51	1.46	1806.1875	0.803	1.072	0.165	0.02	1.276			
-GH51	domainator_rs	build_ssn	0	2.03	5.44	1.47	1561.6171875								
-GH51	domainator_rs	build_ssn	1	2.04	5.35	1.42	1620.1328125								
-GH51	domainator_rs	build_ssn	2	2.09	5.5	1.34	1592.578125								
-GH51	domainator_rs	matrix_report_threads1	0	4.82	3.5	1.29	1547.16015625	1.741	2.783	0.186	0.019	3.021			
-GH51	domainator_rs	matrix_report_threads1	1	4.92	3.69	1.21	1547.015625	1.821	2.823	0.174	0.02	3.044			
-GH51	domainator_rs	matrix_report_threads1	2	4.83	3.56	1.24	1547.05078125	1.746	2.811	0.171	0.02	3.028			
-GH51	domainator_rs	build_ssn_threads1	0	4.93	3.77	1.12	1546.0625								
-GH51	domainator_rs	build_ssn_threads1	1	4.75	3.62	1.1	1545.98046875								
-GH51	domainator_rs	build_ssn_threads1	2	4.7	3.61	1.06	1546.27734375								
-GH51	closeness_rs	threads1_incremental	0	116.1	109.85	6.22	3633.8203125	0.769230246					9.757671419	105.487295776	171.0
-GH51	closeness_rs	threads1_incremental	1	110.0	104.36	5.57	3633.94140625	0.835495892					9.396635861	99.686753314	171.0
-GH51	closeness_rs	threads1_incremental	2	112.29	106.65	5.57	3633.81640625	0.739924085					9.118261296	102.338737922	171.0
-GH51	closeness_rs	threads1_full	0	115.1	109.57	5.49	3645.36328125	0.769638485					9.222210704	105.03234324	171.0
-GH51	closeness_rs	threads1_full	1	114.56	109.55	4.95	3645.16015625	0.764154597					9.113879699	104.600836107	171.0
-GH51	closeness_rs	threads1_full	2	115.39	110.21	5.15	3645.3203125	0.763994208					9.135532721	105.410344272	171.0
-GH51	closeness_rs	threads20_incremental	0	24.42	350.81	9.55	3179.4765625	0.842034745					4.144885089	19.368846798	171.0
-GH51	closeness_rs	threads20_incremental	1	24.59	352.02	9.69	3296.16796875	0.743589233					4.149998763	19.614976111	171.0
-GH51	closeness_rs	threads20_incremental	2	24.87	363.8	9.76	3229.6640625	0.76018544					3.915485811	20.107190322	171.0
-GH51	closeness_rs	threads20_full	0	24.75	358.5	9.72	3198.3671875	0.741085651					4.128800751	19.785616324	171.0
-GH51	closeness_rs	threads20_full	1	25.78	373.7	11.03	3150.7109375	0.77523386					3.932738427	20.981822529	171.0
-GH51	closeness_rs	threads20_full	2	25.93	373.88	12.71	3207.6328125	0.795550674					3.965879067	21.090241469	171.0
+GH51	domainator_py	matrix_report	0	4.82	4.07	0.73	1856.5390625	0.668	3.187	0.172	0.159	3.565			
+GH51	domainator_py	matrix_report	1	4.84	4.14	0.68	1857.1171875	0.662	3.219	0.168	0.163	3.598			
+GH51	domainator_py	matrix_report	2	4.59	4.08	0.49	1857.171875	0.647	2.965	0.172	0.175	3.364			
+GH51	domainator_py	build_ssn	0	5.29	4.58	0.68	1909.79296875								
+GH51	domainator_py	build_ssn	1	5.51	4.85	0.65	1909.453125								
+GH51	domainator_py	build_ssn	2	5.33	4.69	0.63	1909.984375								
+GH51	domainator_rs	matrix_report	0	2.11	4.67	1.68	1840.3203125	0.844	0.992	0.177	0.018	1.208			
+GH51	domainator_rs	matrix_report	1	1.8	4.63	1.22	1767.15625	0.648	0.898	0.17	0.019	1.109			
+GH51	domainator_rs	matrix_report	2	1.82	4.75	1.18	1716.76953125	0.656	0.909	0.173	0.018	1.121			
+GH51	domainator_rs	build_ssn	0	1.78	4.78	1.17	1586.21875								
+GH51	domainator_rs	build_ssn	1	1.76	4.67	1.26	1547.625								
+GH51	domainator_rs	build_ssn	2	1.81	4.78	1.26	1584.125								
+GH51	domainator_rs	matrix_report_threads1	0	4.53	3.29	1.15	1549.07421875	1.561	2.703	0.179	0.018	2.927			
+GH51	domainator_rs	matrix_report_threads1	1	4.57	3.47	1.07	1549.484375	1.641	2.649	0.176	0.019	2.871			
+GH51	domainator_rs	matrix_report_threads1	2	4.6	3.48	1.07	1549.46875	1.585	2.744	0.178	0.019	2.968			
+GH51	domainator_rs	build_ssn_threads1	0	4.51	3.52	0.96	1547.73828125								
+GH51	domainator_rs	build_ssn_threads1	1	4.58	3.45	1.03	1547.8515625								
+GH51	domainator_rs	build_ssn_threads1	2	4.47	3.48	0.96	1547.96875								
+GH51	closeness_rs	threads1_incremental	0	108.62	103.34	5.21	3634.15625	0.76403202					9.023503858	98.74238837	171.0
+GH51	closeness_rs	threads1_incremental	1	104.46	99.21	5.17	3633.80859375	0.75447527					9.096773597	94.524078776	171.0
+GH51	closeness_rs	threads1_incremental	2	110.11	104.95	5.05	3633.90234375	0.762723751					9.293889108	99.97555273	171.0
+GH51	closeness_rs	threads1_full	0	115.99	111.19	4.71	3645.35546875	0.74631726					9.029968209	106.131632417	171.0
+GH51	closeness_rs	threads1_full	1	115.31	110.38	4.85	3645.4609375	0.756484452					8.97599969	105.49554568799999	171.0
+GH51	closeness_rs	threads1_full	2	114.43	109.55	4.8	3645.30859375	0.756212754					9.242342846	104.342608249	171.0
+GH51	closeness_rs	threads20_incremental	0	22.4	322.63	7.09	3226.73828125	0.774473758					4.022839282	17.522419207	171.0
+GH51	closeness_rs	threads20_incremental	1	22.28	324.43	7.31	3162.0625	0.764314159					4.025329112	17.407787203	171.0
+GH51	closeness_rs	threads20_incremental	2	22.24	325.4	7.21	3169.12109375	0.761833335					3.936603764	17.469744611	171.0
+GH51	closeness_rs	threads20_full	0	22.52	326.53	7.47	3156.69921875	0.769366601					4.000463335	17.658248688	171.0
+GH51	closeness_rs	threads20_full	1	22.67	329.08	7.5	3190.546875	0.758409356					3.978214595	17.856994476	171.0
+GH51	closeness_rs	threads20_full	2	22.7	331.11	7.44	3209.80078125	0.775184547					3.910263253	17.931879348	171.0
 GH51	parity	split_events_identical	0	1.0											

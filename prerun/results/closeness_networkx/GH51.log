@@ -1,12 +1,12 @@
-GH51.hdf: 10086 nodes, 33530398 edges, loaded in 4.71s
+GH51.hdf: 10086 nodes, 33530398 edges, loaded in 4.09s
   t=10: 33530398 edges > --max-edges, skipped
   t=29: 23594806 edges > --max-edges, skipped
   t=48: 17314275 edges > --max-edges, skipped
   t=67: 12115770 edges > --max-edges, skipped
   t=86: 8939312 edges > --max-edges, skipped
-  t=104: 6512794 edges, ok, closeness 4317.80s (all sources), avg nan
-  t=123: 5719626 edges, ok, closeness 2902.87s (all sources), avg nan
-  t=142: 4941805 edges, ok, closeness 1720.93s (all sources), avg nan
-  t=161: 3475922 edges, ok, closeness 968.08s (all sources), avg nan
-  t=180: 1872211 edges, ok, closeness 199.68s (all sources), avg nan
+  t=104: 6512794 edges, ok, closeness 4383.91s (all sources), avg nan
+  t=123: 5719626 edges, ok, closeness 2881.70s (all sources), avg nan
+  t=142: 4941805 edges, ok, closeness 1663.07s (all sources), avg nan
+  t=161: 3475922 edges, ok, closeness 909.03s (all sources), avg nan
+  t=180: 1872211 edges, ok, closeness 185.59s (all sources), avg nan
 wrote results/closeness_networkx/GH51.tsv

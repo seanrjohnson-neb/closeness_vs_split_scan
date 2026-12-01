@@ -8,7 +8,7 @@
   "words": 4,
   "component_jobs": 9912,
   "bfs_batches": 13352,
-  "load_seconds": 0.556348979,
-  "graph_seconds": 2.584149892,
-  "sweep_seconds": 12.638967644
+  "load_seconds": 0.603803404,
+  "graph_seconds": 2.39591158,
+  "sweep_seconds": 11.518122843
 }

@@ -44,7 +44,7 @@ apptainer run hornung_benchmark.sif download
 # 3. Check that everything works: two small networks, a few minutes.
 apptainer run hornung_benchmark.sif runs/smoke smoke
 
-# 4. The full benchmark into a named folder: ~5 h on a 10-core desktop.
+# 4. The full benchmark into a named folder: ~9 h on a 10-core desktop.
 apptainer run hornung_benchmark.sif runs/my_machine all WORK=/local/scratch/hb_work
 ```
 
@@ -76,7 +76,7 @@ output folder you name:
 | pin | value |
 |---|---|
 | `DOMAINATOR_COMMIT` | `e9ad2339eebf08ff2e0ad69eec57d4b7164ff217` |
-| `DOMAINATOREDUX_COMMIT` | `1076d6976efb0540270147666e7ddfe663075ddf` |
+| `DOMAINATOREDUX_COMMIT` | `4fc3a5bddafdc86485e31a13320e96221433f176` |
 | `RUST_TOOLCHAIN` | 1.99.0 |
 | `TARGET_CPU` | `x86-64-v3` (AVX2), for `closeness_rs` |
 | Python packages | [`container/requirements.txt`](container/requirements.txt), on Python 3.13 |
@@ -98,15 +98,15 @@ are already present and valid, it does nothing. `--force` downloads them again.
 
 | target | what it does | time* |
 |---|---|---|
-| `all` (default) | everything below, in order | ~5 h |
+| `all` (default) | everything below, in order | ~9 h |
 | `smoke` | `all` on GH55 and PL26, 1 repeat, tiny baseline samples, 3 synthetic networks | minutes |
 | `sweeps` | exact Rust closeness sweeps of the 7 networks (inputs to the analysis) | 1 min |
 | `bench` | timings: domainator, domainatoredux, Rust closeness (3 repeats) | ~30 min |
-| `baselines` | scipy and networkx closeness timings | ~3 h |
+| `baselines` | scipy and networkx closeness timings | ~2.5 h |
 | `validate` | Rust vs. scipy vs. networkx agreement | seconds |
 | `analyze` | information-content analysis | minutes |
-| `scaling` | synthetic size series: 15 networks up to 80k nodes and 60M edges | ~2 h |
-| `parity` | complete split-event lists, domainator vs. domainatoredux, all 22 networks | minutes |
+| `scaling` | synthetic size series: 18 networks up to 160k nodes and 240M edges, plus spanning-tree file sizes | ~5.5 h |
+| `parity` | complete split-event lists, domainator vs. domainatoredux, all 25 networks | minutes |
 | `figures` | all figures and summary tables | seconds |
 
 \* On the machine in [Pre-run results](#pre-run-results).
@@ -119,7 +119,7 @@ delete its output under `results/`.
 | `WORK` | `<out>/work` | scratch folder |
 | `NETS` | all seven | subset of networks, e.g. `NETS="GH55 GH68"` |
 | `REPEATS` | 3 | repeats per timed command in `bench` |
-| `SCALING_NETWORKS` | all 15 | subset of the synthetic series, e.g. `"A_n2500 B_n5000"` |
+| `SCALING_NETWORKS` | all 18 | subset of the synthetic series, e.g. `"A_n2500 B_n5000"` |
 
 **For timings you can trust:**
 - Put `WORK` on a local disk, not a network or synced folder. The timed tools read their
@@ -179,8 +179,8 @@ Inside each output folder (`prerun/` is one):
 | `results/timing_summary.tsv`, `timing_table.md` | medians per network and method, and the table below |
 | `results/validation.tsv`, `extrapolation_check.tsv` | closeness agreement between implementations; check of the baseline extrapolation |
 | `results/split_event_parity.tsv` | complete split-event lists, domainator vs. domainatoredux |
-| `results/scaling/` | synthetic series: `networks.tsv` (network properties, split-event counts, parity), `timing_runs.tsv`, `summary.tsv`, `exponents.tsv` |
-| `figures/` | `timing`, `scaling`, `information_summary`, and `<FAM>.comparison` per network (PNG + SVG) |
+| `results/scaling/` | synthetic series: `networks.tsv` (network properties, split-event counts, parity), `timing_runs.tsv`, `summary.tsv`, `exponents.tsv`; `file_sizes.tsv` (full vs spanning-tree HDF size and split-event parity, synthetic and real networks) |
+| `figures/` | `timing` (closeness and split events in two panels), `timing_combined` (all methods on one axis; both show measured times only, and `plot_timing.py --extrapolated` adds the extrapolated baselines), `timing_ratios` (closeness ÷ split-event time per real network, all split-event tools on `matrix_report`), `scaling`, `file_sizes` (panel D of `scaling`, on its own), `information_summary`, and `<FAM>.comparison` per network (PNG + SVG) |
 | `logs/` | `make.log` with every command run, plus the timing, scaling and parity logs |
 
 ## Input data
@@ -275,7 +275,7 @@ some are sampled and extrapolated:
 
 The sampling per network is in the `Makefile` (`SCIPY_ARGS_*`, `NX_ARGS_*`). The 5 baselines
 that also ran in full check the extrapolation: the 10-threshold prediction is within
-**0.5–7.7%** of the measured total (`results/extrapolation_check.tsv`).
+**0.1–5.3%** of the measured total (`results/extrapolation_check.tsv`).
 
 ## The Rust closeness implementation (`closeness_rs`)
 
@@ -284,7 +284,7 @@ It computes exact networkx values. The work is organized as follows:
 1. **Reading and graph layout.**
    - The HDF is read with the pure-Rust [`hdf5-pure`](https://crates.io/crates/hdf5-pure)
      crate, the HDF reader domainatoredux uses.
-   - One CSR adjacency is built, with each node's neighbours sorted by descending score. The
+   - One CSR adjacency is built, with each node's neighbors sorted by descending score. The
      edges kept at any threshold are then a prefix of each list, so no graph is rebuilt per
      threshold.
 2. **Exact reuse across thresholds.**
@@ -326,9 +326,9 @@ Local absolute paths in its logs and JSON files are replaced with `<repo>` and `
 | CPU | Intel Core i9-10900K @ 3.70 GHz: 10 cores / 20 threads, AVX2, no AVX-512 |
 | RAM | 31.2 GB |
 | OS | Windows 11 + WSL2, kernel 6.18.58.1-microsoft-standard-WSL2; container OS Debian 13 (trixie) |
-| tools | domainator `e9ad233` (1.0.0-rc.3), domainatoredux `1076d69`, rustc 1.99.0 (`x86-64-v3`), Python 3.13.18 |
+| tools | domainator `e9ad233` (1.0.0-rc.3), domainatoredux `4fc3a5b`, rustc 1.99.0 (`x86-64-v3`), Python 3.13.18 |
 | packages | numpy 2.5.4, scipy 1.18.1, networkx 3.7, numba 0.68.0, h5py 3.16.0, pandas 3.1.0, matplotlib 3.11.2 |
-| run | 2026-11-26, 5 h 08 min |
+| run | 2026-11-28, 8 h 36 min |
 
 The machine was a desktop with an interactive session open but otherwise idle.
 
@@ -342,11 +342,11 @@ The machine was a desktop with an interactive session open but otherwise idle.
   Edge and component counts match at every threshold for every network.
 - **Split events** (`results/split_event_parity.tsv`). domainator and domainatoredux produce
   identical complete split-event lists, using `matrix_report --max_merge_events 0`, on all 7
-  real networks (5 to 6,481 events each) and all 15 synthetic ones (7 to 2,908). Their
+  real networks (5 to 6,481 events each) and all 18 synthetic ones (7 to 7,738). Their
   `split_event_total` counts agree as well.
   - By default `matrix_report` lists the strongest 500 events, plus a few back-filled so that no
     stretch of the threshold axis is empty.
-  - GH19 (6,481) and GH45 (2,797) have more events than that, as do 4 synthetic networks.
+  - GH19 (6,481) and GH45 (2,797) have more events than that, as do 5 synthetic networks.
 - **Reproduction of the paper.**
   - GH55 has its closeness minimum at 1e-11 (0.519) and jumps at 1e-12 (0.914) and 1e-29
     (0.971). These are the paper's chosen thresholds.
@@ -367,16 +367,16 @@ How to read the table:
 | method | GH55 | GH68 | GH54 | PL26 | GH45 | GH19 | GH51 |
 |---|---|---|---|---|---|---|---|
 | *undirected edges* | *0.30 M* | *1.1 M* | *1.3 M* | *1.4 M* | *2.6 M* | *23.5 M* | *33.5 M* |
-| Closeness, networkx (Hornung & Terrapon) | 42 min | 57 min⁽ᵉ⁾ | 11.4 h⁽ᵉ⁾ | 10.9 h⁽ᵉ⁾ | 11.6 h⁽ᵉ⁾ | 7.6 d⁽ᵉ⁾ | 28.5 d⁽ᵉ⁾ |
-| Closeness, scipy BFS | 2.6 min | 7.5 min | 26 min | 33 min | 22 min⁽ᵉ⁾ | 6.5 h⁽ᵉ⁾ | 19.3 h⁽ᵉ⁾ |
-| Closeness, Rust + reuse, 1 thr | 0.37 s | 0.88 s | 2.2 s | 2.2 s | 2.6 s | 69 s | 112 s |
-| Closeness, Rust + reuse, 20 thr | 0.12 s | 0.28 s | 0.53 s | 0.82 s | 0.64 s | 14.9 s | 24.6 s |
-| Split events, domainator `matrix_report` | 0.89 s | 1.0 s | 1.0 s | 1.0 s | 1.3 s | 4.2 s | 5.6 s |
-| Split events, domainator `build_ssn` | 1.3 s | 1.3 s | 1.3 s | 1.3 s | 1.6 s | 4.4 s | 6.0 s |
-| Split events, domainatoredux `matrix_report`, 1 thr | 0.03 s | 0.12 s | 0.15 s | 0.14 s | 0.32 s | 3.5 s | 4.8 s |
-| Split events, domainatoredux `matrix_report`, 10 thr | 0.02 s | 0.07 s | 0.08 s | 0.08 s | 0.18 s | 1.5 s | 2.3 s |
-| Split events, domainatoredux `build_ssn`, 1 thr | 0.04 s | 0.13 s | 0.14 s | 0.15 s | 0.31 s | 3.4 s | 4.8 s |
-| Split events, domainatoredux `build_ssn`, 10 thr | 0.03 s | 0.08 s | 0.09 s | 0.09 s | 0.19 s | 1.5 s | 2.0 s |
+| Closeness, networkx (Hornung & Terrapon) | 36 min | 52 min⁽ᵉ⁾ | 10.8 h⁽ᵉ⁾ | 10.7 h⁽ᵉ⁾ | 11.2 h⁽ᵉ⁾ | 7.7 d⁽ᵉ⁾ | 28.2 d⁽ᵉ⁾ |
+| Closeness, scipy BFS | 2.3 min | 6.8 min | 24 min | 30 min | 21 min⁽ᵉ⁾ | 6.3 h⁽ᵉ⁾ | 18.5 h⁽ᵉ⁾ |
+| Closeness, Rust + reuse, 1 thr | 0.32 s | 0.91 s | 2.1 s | 2.0 s | 2.5 s | 66 s | 109 s |
+| Closeness, Rust + reuse, 20 thr | 0.10 s | 0.23 s | 0.48 s | 0.83 s | 0.58 s | 14.4 s | 22.3 s |
+| Split events, domainator `matrix_report` | 1.0 s | 1.1 s | 0.98 s | 0.97 s | 1.3 s | 3.9 s | 4.8 s |
+| Split events, domainator `build_ssn` | 1.2 s | 1.2 s | 1.2 s | 1.2 s | 1.9 s | 4.2 s | 5.3 s |
+| Split events, domainatoredux `matrix_report`, 1 thr | 0.03 s | 0.11 s | 0.13 s | 0.15 s | 0.34 s | 3.3 s | 4.6 s |
+| Split events, domainatoredux `matrix_report`, 10 thr | 0.02 s | 0.07 s | 0.08 s | 0.08 s | 0.19 s | 1.4 s | 1.8 s |
+| Split events, domainatoredux `build_ssn`, 1 thr | 0.04 s | 0.12 s | 0.14 s | 0.15 s | 0.34 s | 3.3 s | 4.5 s |
+| Split events, domainatoredux `build_ssn`, 10 thr | 0.03 s | 0.07 s | 0.08 s | 0.08 s | 0.19 s | 1.4 s | 1.8 s |
 
 For comparison, the paper reports 12 h for the GH55 sweep, and 5 days plus >120 GB of RAM for
 GH51's 1e-10 network alone.
@@ -385,29 +385,29 @@ What the table shows:
 
 - **Against the closeness code that exists today**, the split-event scan is faster by orders
   of magnitude:
-  - domainator's Python `matrix_report` is **2,800–440,000× faster** than networkx;
-  - it is **180–12,000× faster** than scipy BFS.
+  - domainator's Python `matrix_report` is **2,100–510,000× faster** than networkx;
+  - it is **130–14,000× faster** than scipy BFS.
 
   The gap widens with network size, because a closeness sweep runs one BFS per node at every
   threshold.
 - **Against an optimized closeness implementation** (`closeness_rs`), the gap is smaller but
   still large:
-  - **Rust against Rust, one thread each.** domainatoredux `build_ssn` is **7–24× faster**
-    than the closeness sweep. The ratio grows with network size: 24× on GH51 (4.8 s against
-    112 s).
-  - **Using the whole machine.** Closeness on 20 threads is **3.6–11× slower** than
+  - **Rust against Rust, one thread each.** domainatoredux `build_ssn` is **7.5–24× faster**
+    than the closeness sweep. The ratio grows with network size: 24× on GH51 (4.5 s against
+    109 s).
+  - **Using the whole machine.** Closeness on 20 threads is **3–12× slower** than
     domainatoredux `matrix_report` on its default 10 threads.
-  - **In CPU time**, the 20-thread closeness sweep uses **13–53× the CPU time** of
-    domainatoredux `build_ssn`: 362 CPU-s against 6.9 CPU-s on GH51.
+  - **In CPU time**, the 20-thread closeness sweep uses **12–55× the CPU time** of
+    domainatoredux `build_ssn`: 332 CPU-s against 6.0 CPU-s on GH51.
   - **Against Python.** On the five small networks (≤ 2.6M edges), the 20-thread Rust closeness
     sweep (0.1–0.8 s) is faster in wall time than domainator's Python `matrix_report` (about
     1 s). About 0.7 s of that is start-up: importing Python packages and loading compiled
-    numba kernels. On GH19 and GH51 it is **3.6× and 4.4× slower** than Python.
-- **Threads in domainatoredux.** 10 threads make the scan 1.8–2.3× faster than one thread on
-  GH45, GH19 and GH51. On GH51, `matrix_report` goes from 4.8 s to 2.3 s. Most of the
+    numba kernels. On GH19 and GH51 it is **3.7× and 4.6× slower** than Python.
+- **Threads in domainatoredux.** 10 threads make the scan 1.8–2.5× faster than one thread on
+  GH45, GH19 and GH51. On GH51, `matrix_report` goes from 4.6 s to 1.8 s. Most of the
   remaining time is loading the matrix and sorting edges.
 - **Reuse in `closeness_rs`** changes little: at most about 20% on one thread. On 20 threads it is
-  sometimes slower than recomputing every component (PL26: 0.82 s with reuse, 0.53 s without).
+  sometimes slower than recomputing every component (PL26: 0.83 s with reuse, 0.51 s without).
   Most of a sweep's work is at low thresholds, where every component changes.
 - **Peak memory on GH51:**
   - domainatoredux: 1.5–1.8 GB;
@@ -481,16 +481,16 @@ Sources: `results/scaling/`, `figures/scaling.png`.
 
 The seven real networks stop at about 11k nodes and 33.5M edges. To see how the gap develops
 beyond that, `make scaling` times every method except the scipy and
-networkx baselines on 15 synthetic SSNs.
+networkx baselines on 18 synthetic SSNs.
 
 ![Scaling on synthetic networks](prerun/figures/scaling.png)
 
 **The model** ([`scripts/synth_network.py`](scripts/synth_network.py)):
 - A hierarchical latent family: 8 × 5 × 4 nested groups in 12 dimensions, with sequences drawn
-  around group centres.
+  around group centers.
 - The closest fraction p of all pairs become edges.
 - Each edge's score is its distance rank mapped onto **GH51's empirical score distribution**,
-  including the cap at 181, so tie structure and threshold behaviour resemble a real SSN.
+  including the cap at 181, so tie structure and threshold behavior resemble a real SSN.
 - Thresholds, scoring and every command line are the same as for the real networks: 176
   thresholds, 1e-5 to 1e-180.
 
@@ -498,64 +498,89 @@ networkx baselines on 15 synthetic SSNs.
 
 | series | what grows | nodes | edges | mean degree |
 |---|---|---|---|---|
-| **A**, more sequences of the same family | n, with pair fraction fixed at 0.3 (E ∝ n²) | 2.5k → 20k | 0.94M → 60M | 750 → 6,000 |
-| **B**, more nodes at the same degree | n, with mean degree fixed at 1,000 (E ∝ n) | 5k → 80k | 2.5M → 40M | 1,000 |
+| **A**, more sequences of the same family | n, with pair fraction fixed at 0.3 (E ∝ n²) | 2.5k → 40k | 0.94M → 240M | 750 → 12,000 |
+| **B**, more nodes at the same degree | n, with mean degree fixed at 1,000 (E ∝ n) | 5k → 160k | 2.5M → 80M | 1,000 |
 | **C**, more edges on the same nodes | E, with n fixed at 10,000 | 10k | 1.25M → 40M | 250 → 8,000 |
 
-Each network was timed once. Every run finished, and the peak memory of every tool stayed at or
-below 4.2 GB.
+Each network was timed once, and every run finished.
+- Single-threaded closeness was skipped above 100M edges (A_n28000 and A_n40000), where it
+  would take about 2.5 h and 17 h.
+- Peak memory grows with the edge count. On A_n40000 every tool that reads the full matrix
+  needed 11–13 GB. The runs on spanning trees never needed more than 0.3 GB.
 
 **Fitted log-log exponents** (`results/scaling/exponents.tsv`):
 
 | | A: time ∝ n^x | B: time ∝ n^x | C: time ∝ E^x |
 |---|---|---|---|
-| Rust closeness, 1 thread | **3.3** | not a power law (R² 0.66) | not a power law (R² 0.90) |
-| Rust closeness, 20 threads | **3.2** | not a power law (R² 0.72) | not a power law (R² 0.91) |
-| BFS work model Σ n_c(n_c + 2m_c) | 3.0 | 0.8 | 1.9 |
-| domainator `matrix_report` | 1.4 | 0.9 | 0.6 |
-| domainatoredux `matrix_report`, 10 threads | 2.0 | 1.0 | 0.9 |
-| domainatoredux `build_ssn`, 1 thread | 2.0 | 1.1 | 0.9 |
+| Rust closeness, 1 thread | **3.3** (to 20k nodes) | not a power law (R² 0.79) | not a power law (R² 0.90) |
+| Rust closeness, 20 threads | **3.4** | not a power law (R² 0.82) | not a power law (R² 0.91) |
+| BFS work model Σ n_c(n_c + 2m_c) | 3.0 | 1.0 | 1.9 |
+| domainator `matrix_report` | 1.6 | 0.9 | 0.6 |
+| domainatoredux `matrix_report`, 10 threads | 2.0 | 1.1 | 0.9 |
+| domainatoredux `build_ssn`, 1 thread | 2.1 | 1.1 | 0.9 |
 | domainatoredux `build_ssn`, 10 threads | 1.8 | 1.0 | 0.7 |
+| domainatoredux `matrix_report` on the spanning tree, 10 threads | 0.7 | 1.0 | flat |
 | edges | 2.0 | 1.0 | 1.0 |
 
 1. **Split events cost time linear in E.** domainatoredux follows the edge count in every
    series.
    - domainator's exponents are lower, because its ~1 s start-up is a large part of the small
      runs.
-   - Above 10M edges, domainator is also linear in E: in series A it goes from 4.8 s at 15M
-     edges to 17 s at 60M.
+   - Above 10M edges, domainator is also linear in E: in series A it goes from 4.5 s at 15M
+     edges to 17 s at 60M and 83 s at 240M.
+   - From the spanning tree, which always has n − 1 edges, the scan takes 0.01–0.29 s. Its
+     time is flat in series C, and its exponent in A is below 1 because start-up dominates.
 2. **Closeness cost follows the size of the connected components, not n or E.** Under each
    tick, `figures/scaling.png` shows the largest component at 1e-5.
-   - **Series A stays one component**, so closeness grows as **n^3.3**: one BFS per node, over
-     O(E) = O(n²) edges.
+   - **Series A stays one component**, so closeness grows as **n^3.3–3.4**: one BFS per node,
+     over O(E) = O(n²) edges.
    - **Series B fragments as n grows.** At fixed degree the families separate: B_n40000 has 28
-     components (largest 5.4k), and B_n80000 has 60 (largest 4.8k). On 20 threads, closeness
-     barely changes as n grows from 10k to 40k (14 s, 13 s, 12 s), then rises to 36 s at 80k.
+     components (largest 5.4k), B_n80000 has 60 (largest 4.8k) and B_n160000 has 89 (largest
+     9.6k). On 20 threads, closeness barely changes as n grows from 10k to 40k (14 s, 12 s,
+     11 s), then rises to 34 s at 80k and 157 s at 160k.
    - **Series C rises steeply only while the network goes from fragmented (k = 250, 500) to
-     connected.** From k = 1,000 to 8,000 (8× the edges), closeness on 1 thread rises only 5.4×,
-     from 72 s to 387 s. In very dense graphs the pull BFS finishes in 2–3 levels and stops
-     scanning a node's neighbours early.
+     connected.** From k = 1,000 to 8,000 (8× the edges), closeness on 1 thread rises only 5.6×,
+     from 69 s to 387 s. In very dense graphs the pull BFS finishes in 2–3 levels and stops
+     scanning a node's neighbors early.
 3. **The ratio grows with component size.**
 
-   | closeness ÷ split events | A, 2.5k → 20k nodes | B, 5k → 80k nodes | C, k 250 → 8,000 |
+   | closeness ÷ split events | A, 2.5k → 40k nodes | B, 5k → 160k nodes | C, k 250 → 8,000 |
    |---|---|---|---|
-   | Rust ÷ Rust, 1 thread each (÷ domainatoredux `build_ssn`) | 23× → **334×** | 48× → 26× (peak 95×) | 9× → 71× (peak 127×) |
-   | all threads each (20 vs. 10) | 7× → **124×** | 15× → 10× (peak 34×) | 2× → 34× (peak 48×) |
-   | Rust on 20 threads ÷ domainator `matrix_report` | 0.6× → **27×** | 2.2× → 1.8× (1.4–6.3×) | 0.2× → 7× (peak 10×) |
+   | Rust ÷ Rust, 1 thread each (÷ domainatoredux `build_ssn`) | 26× → **354×** (at 20k) | 49× → 55× (15–97×) | 8× → 75× (peak 132×) |
+   | all threads each (20 vs. 10) | 5× → **656×** | 17× → 24× (7–37×) | 2× → 37× (peak 49×) |
+   | Rust on 20 threads ÷ domainator `matrix_report` | 0.5× → **124×** | 2.3× → 4.7× (1.4–5.9×) | 0.2× → 7× (peak 10×) |
 
    - The ratio grows with n in A, where the single component grows.
-   - It does not grow in B, where the components stay small.
+   - In B it follows the largest component, not n. It falls from 10k to 40k nodes as the
+     network fragments, then rises again at 160k, where the largest component reaches 9.6k.
    - In C it levels off once the network is connected, which matches the expectation:
      closeness is about O(n·E) per threshold, split events O(E log E) in total.
-4. **Closeness is never faster than domainatoredux.** In all 15 networks, with all threads
-   each, closeness is 2–124× slower than domainatoredux `build_ssn`.
+4. **Closeness is never faster than domainatoredux.** In all 18 networks, with all threads
+   each, closeness is 2–656× slower than domainatoredux `build_ssn`.
    - Against domainator's Python `matrix_report`, closeness on 20 threads is faster only on the
      smallest or most fragmented networks: A_n2500, C_k250 and C_k500, all under 2.5M edges.
-   - At 20k nodes and 60M edges (A_n20000):
-     - Rust closeness takes 471 s on 20 threads (8,650 CPU-s), and 49 min on 1 thread;
-     - domainator `matrix_report` takes 17 s;
-     - domainatoredux `matrix_report` and `build_ssn` each take 3.8 s (11 CPU-s). That is
-       about 780× less CPU than the threaded closeness sweep.
+   - At 40k nodes and 240M edges (A_n40000):
+     - Rust closeness takes 2.9 h on 20 threads (201,000 CPU-s);
+     - domainator `matrix_report` takes 83 s;
+     - domainatoredux `matrix_report` takes 14.5 s and `build_ssn` 15.7 s (53 and 57 CPU-s).
+       That is about 3,600× less CPU than the threaded closeness sweep.
+5. **Split events need only the spanning tree; closeness needs the full matrix** (panel D,
+   `results/scaling/file_sizes.tsv`). A single-linkage split event depends only on the
+   maximum spanning forest. So `matrix_report` gives the same split events from an HDF that
+   holds just the forest's n − 1 edges, written by `transform_matrix --mst` or, without ever
+   storing the full matrix, by `seq_dist --mst`. Closeness on that tree would be meaningless.
+   - The split events were identical, full matrix vs spanning tree, in all 25 networks (18
+     synthetic, 7 real). The spanning trees were written by domainatoredux
+     `transform_matrix --mst` (not timed).
+   - A full HDF costs 12 bytes per edge (float64 score and int32 index, upper triangle only),
+     plus about 64 bytes per node for labels. That predicts every full HDF here to within
+     1.1%. So at a fixed density the file grows as n².
+   - GH51 at 10k nodes is 403 MB as a full matrix and 0.74 MB as a spanning tree. At GH51's
+     density at 1e-10 (66% of pairs), 30k nodes would need 3.6 GB and 100k nodes 40 GB. The
+     spanning tree would need 2.3 MB and 7.6 MB.
+   - Measured on A_n40000 (240M edges): 2.9 GB as a full matrix, 2.3 MB as a spanning tree.
+     From the tree, domainatoredux `matrix_report` takes 0.06 s and 41 MB of memory, against
+     14.5 s and 11 GB from the full matrix. domainator takes 3.6 s against 83 s.
 
 ### Where the split-event time goes
 
@@ -563,8 +588,8 @@ Time per stage on GH51, from `--profile_stages`, in seconds:
 
 | stage | domainator | domainatoredux, 1 thread | domainatoredux, 10 threads |
 |---|---|---|---|
-| load matrix | 0.7 | 1.7 | 1.0 |
-| sort edges (`build_edge_table`) | 3.9 | 2.8 | 1.1 |
+| load matrix | 0.7 | 1.6 | 0.7 |
+| sort edges (`build_edge_table`) | 3.2 | 2.7 | 0.9 |
 | spanning tree + split events | 0.2 | 0.2 | 0.2 |
 | render outputs | 0.2 | 0.02 | 0.02 |
 

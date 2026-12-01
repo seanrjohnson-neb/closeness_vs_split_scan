@@ -1,87 +1,87 @@
 network	method	variant	threads	seconds_total	seconds_compute	seconds_load	cpu_seconds	max_rss_mb	basis	nodes	edges	label	x_slower_than_domainator_py_matrix_report
-GH55	closeness_rs	threads1_full	1.0	0.47	0.46102359499999995	0.008976405	0.45	363.6015625	measured, median of 3	1052.0	302970.0	Closeness: Rust MS-BFS, 1 thread	0.5280898876404494
-GH55	closeness_rs	threads1_incremental	1.0	0.37	0.362734795	0.007265205	0.35	306.37109375	measured, median of 3	1052.0	302970.0	Closeness: Rust MS-BFS + reuse, 1 thread	0.4157303370786517
-GH55	closeness_rs	threads20_full	20.0	0.09	0.08241399599999999	0.007586004	0.8999999999999999	373.27734375	measured, median of 3	1052.0	302970.0	Closeness: Rust MS-BFS, 20 threads	0.10112359550561797
-GH55	closeness_rs	threads20_incremental	20.0	0.12	0.113301396	0.006698604	0.72	314.52734375	measured, median of 3	1052.0	302970.0	Closeness: Rust MS-BFS + reuse, 20 threads	0.1348314606741573
-GH55	domainator_py	build_ssn	1.0	1.28			1.28	233.88671875	measured, median of 3	1052.0	302970.0	Split events: domainator build_ssn (Python), 1 thread	1.4382022471910112
-GH55	domainator_py	matrix_report	1.0	0.89	0.827	0.063	0.8899999999999999	199.25390625	measured, median of 3	1052.0	302970.0	Split events: domainator matrix_report (Python), 1 thread	1.0
-GH55	domainator_rs	build_ssn	10.0	0.03			0.05	34.3046875	measured, median of 3	1052.0	302970.0	Split events: domainatoredux build_ssn (Rust), 10 threads	0.033707865168539325
-GH55	domainator_rs	build_ssn_threads1	1.0	0.04			0.03	31.93359375	measured, median of 3	1052.0	302970.0	Split events: domainatoredux build_ssn (Rust), 1 thread	0.0449438202247191
-GH55	domainator_rs	matrix_report	10.0	0.02	0.011000000000000001	0.009	0.04	32.89453125	measured, median of 3	1052.0	302970.0	Split events: domainatoredux matrix_report (Rust), 10 threads	0.02247191011235955
-GH55	domainator_rs	matrix_report_threads1	1.0	0.03	0.019	0.011	0.02	31.7734375	measured, median of 3	1052.0	302970.0	Split events: domainatoredux matrix_report (Rust), 1 thread	0.033707865168539325
-GH55	closeness_scipy	all	1.0	157.7183446204709	157.6383446204709	0.08			measured	1052.0	302970.0	Closeness: scipy BFS	177.21162316906842
-GH55	closeness_networkx	all	1.0	2509.400249360171	2509.320249360171	0.08			measured	1052.0	302970.0	Closeness: networkx (Hornung & Terrapon)	2819.55084197772
-GH68	closeness_rs	threads1_full	1.0	1.0	0.973104887	0.026895113	0.97	683.2265625	measured, median of 3	1510.0	1137111.0	Closeness: Rust MS-BFS, 1 thread	0.9900990099009901
-GH68	closeness_rs	threads1_incremental	1.0	0.88	0.852776587	0.027223413	0.8699999999999999	583.859375	measured, median of 3	1510.0	1137111.0	Closeness: Rust MS-BFS + reuse, 1 thread	0.8712871287128713
-GH68	closeness_rs	threads20_full	20.0	0.27	0.238620985	0.031379015	2.5300000000000002	755.09765625	measured, median of 3	1510.0	1137111.0	Closeness: Rust MS-BFS, 20 threads	0.26732673267326734
-GH68	closeness_rs	threads20_incremental	20.0	0.28	0.24978858500000004	0.030211415	2.3	659.33984375	measured, median of 3	1510.0	1137111.0	Closeness: Rust MS-BFS + reuse, 20 threads	0.27722772277227725
-GH68	domainator_py	build_ssn	1.0	1.3			1.29	281.08984375	measured, median of 3	1510.0	1137111.0	Split events: domainator build_ssn (Python), 1 thread	1.2871287128712872
-GH68	domainator_py	matrix_report	1.0	1.01	0.918	0.092	1.01	248.7421875	measured, median of 3	1510.0	1137111.0	Split events: domainator matrix_report (Python), 1 thread	1.0
-GH68	domainator_rs	build_ssn	10.0	0.08			0.18	95.41015625	measured, median of 3	1510.0	1137111.0	Split events: domainatoredux build_ssn (Rust), 10 threads	0.07920792079207921
-GH68	domainator_rs	build_ssn_threads1	1.0	0.13			0.12	97.10546875	measured, median of 3	1510.0	1137111.0	Split events: domainatoredux build_ssn (Rust), 1 thread	0.12871287128712872
-GH68	domainator_rs	matrix_report	10.0	0.07	0.038000000000000006	0.032	0.17	94.08984375	measured, median of 3	1510.0	1137111.0	Split events: domainatoredux matrix_report (Rust), 10 threads	0.06930693069306931
-GH68	domainator_rs	matrix_report_threads1	1.0	0.12	0.08099999999999999	0.039	0.12	96.91015625	measured, median of 3	1510.0	1137111.0	Split events: domainatoredux matrix_report (Rust), 1 thread	0.1188118811881188
-GH68	closeness_scipy	all	1.0	448.9829086750932	448.6029086750932	0.38			measured	1510.0	1137111.0	Closeness: scipy BFS	444.5375333416764
-GH68	closeness_networkx	all	1.0	3424.625769246751	3424.205769246751	0.42			extrapolated from 10 thresholds x 200 sources	1510.0	1137111.0	Closeness: networkx (Hornung & Terrapon)	3390.718583412625
-PL26	closeness_rs	threads1_full	1.0	2.25	2.216330352	0.033669648	2.23	1598.109375	measured, median of 3	1657.0	1371271.0	Closeness: Rust MS-BFS, 1 thread	2.25
-PL26	closeness_rs	threads1_incremental	1.0	2.2	2.165540167	0.034459833	2.1999999999999997	1598.66796875	measured, median of 3	1657.0	1371271.0	Closeness: Rust MS-BFS + reuse, 1 thread	2.2
-PL26	closeness_rs	threads20_full	20.0	0.53	0.49362798100000005	0.036372019	5.9799999999999995	1764.28125	measured, median of 3	1657.0	1371271.0	Closeness: Rust MS-BFS, 20 threads	0.53
-PL26	closeness_rs	threads20_incremental	20.0	0.82	0.785867751	0.034132249	3.8600000000000003	1718.25	measured, median of 3	1657.0	1371271.0	Closeness: Rust MS-BFS + reuse, 20 threads	0.82
-PL26	domainator_py	build_ssn	1.0	1.28			1.27	292.7421875	measured, median of 3	1657.0	1371271.0	Split events: domainator build_ssn (Python), 1 thread	1.28
-PL26	domainator_py	matrix_report	1.0	1.0	0.9	0.1	1.0	260.58203125	measured, median of 3	1657.0	1371271.0	Split events: domainator matrix_report (Python), 1 thread	1.0
-PL26	domainator_rs	build_ssn	10.0	0.09			0.2	112.29296875	measured, median of 3	1657.0	1371271.0	Split events: domainatoredux build_ssn (Rust), 10 threads	0.09
-PL26	domainator_rs	build_ssn_threads1	1.0	0.15			0.14	113.7265625	measured, median of 3	1657.0	1371271.0	Split events: domainatoredux build_ssn (Rust), 1 thread	0.15
-PL26	domainator_rs	matrix_report	10.0	0.08	0.045	0.035	0.2	111.4921875	measured, median of 3	1657.0	1371271.0	Split events: domainatoredux matrix_report (Rust), 10 threads	0.08
-PL26	domainator_rs	matrix_report_threads1	1.0	0.14	0.09300000000000001	0.047	0.13	113.58203125	measured, median of 3	1657.0	1371271.0	Split events: domainatoredux matrix_report (Rust), 1 thread	0.14
-PL26	closeness_scipy	all	1.0	1961.8336284612074	1961.4336284612073	0.4			measured	1657.0	1371271.0	Closeness: scipy BFS	1961.8336284612074
-PL26	closeness_networkx	all	1.0	39374.88247043276	39374.43247043277	0.45			extrapolated from 10 thresholds x 1657 sources	1657.0	1371271.0	Closeness: networkx (Hornung & Terrapon)	39374.88247043276
-GH54	closeness_rs	threads1_full	1.0	2.17	2.138305684	0.031694316	2.16	1494.89453125	measured, median of 3	1594.0	1269601.0	Closeness: Rust MS-BFS, 1 thread	2.17
-GH54	closeness_rs	threads1_incremental	1.0	2.21	2.179699827	0.030300173	2.19	1494.3515625	measured, median of 3	1594.0	1269601.0	Closeness: Rust MS-BFS + reuse, 1 thread	2.21
-GH54	closeness_rs	threads20_full	20.0	0.5	0.465847689	0.034152311	6.08	1644.234375	measured, median of 3	1594.0	1269601.0	Closeness: Rust MS-BFS, 20 threads	0.5
-GH54	closeness_rs	threads20_incremental	20.0	0.53	0.496485583	0.033514417	5.640000000000001	1649.10546875	measured, median of 3	1594.0	1269601.0	Closeness: Rust MS-BFS + reuse, 20 threads	0.53
-GH54	domainator_py	build_ssn	1.0	1.3			1.3	287.76953125	measured, median of 3	1594.0	1269601.0	Split events: domainator build_ssn (Python), 1 thread	1.3
-GH54	domainator_py	matrix_report	1.0	1.0	0.902	0.098	1.0	255.30859375	measured, median of 3	1594.0	1269601.0	Split events: domainator matrix_report (Python), 1 thread	1.0
-GH54	domainator_rs	build_ssn	10.0	0.09			0.2	105.27734375	measured, median of 3	1594.0	1269601.0	Split events: domainatoredux build_ssn (Rust), 10 threads	0.09
-GH54	domainator_rs	build_ssn_threads1	1.0	0.14			0.14	106.82421875	measured, median of 3	1594.0	1269601.0	Split events: domainatoredux build_ssn (Rust), 1 thread	0.14
-GH54	domainator_rs	matrix_report	10.0	0.08	0.047	0.033	0.18	104.88671875	measured, median of 3	1594.0	1269601.0	Split events: domainatoredux matrix_report (Rust), 10 threads	0.08
-GH54	domainator_rs	matrix_report_threads1	1.0	0.15	0.104	0.046	0.13	106.44921875	measured, median of 3	1594.0	1269601.0	Split events: domainatoredux matrix_report (Rust), 1 thread	0.15
-GH54	closeness_scipy	all	1.0	1560.2594270038978	1559.8694270038977	0.39			measured	1594.0	1269601.0	Closeness: scipy BFS	1560.2594270038978
-GH54	closeness_networkx	all	1.0	41121.61857608935	41121.16857608935	0.45			extrapolated from 10 thresholds x 200 sources	1594.0	1269601.0	Closeness: networkx (Hornung & Terrapon)	41121.61857608935
-GH45	closeness_rs	threads1_full	1.0	2.58	2.513905468	0.066094532	2.57	1236.67578125	measured, median of 3	3200.0	2570368.0	Closeness: Rust MS-BFS, 1 thread	2.0
-GH45	closeness_rs	threads1_incremental	1.0	2.57	2.5070545899999996	0.06294541	2.56	1216.08203125	measured, median of 3	3200.0	2570368.0	Closeness: Rust MS-BFS + reuse, 1 thread	1.9922480620155036
-GH45	closeness_rs	threads20_full	20.0	0.66	0.591142425	0.068857575	6.21	1331.8125	measured, median of 3	3200.0	2570368.0	Closeness: Rust MS-BFS, 20 threads	0.5116279069767442
-GH45	closeness_rs	threads20_incremental	20.0	0.64	0.572049667	0.067950333	6.199999999999999	1325.81640625	measured, median of 3	3200.0	2570368.0	Closeness: Rust MS-BFS + reuse, 20 threads	0.49612403100775193
-GH45	domainator_py	build_ssn	1.0	1.59			1.58	353.25	measured, median of 3	3200.0	2570368.0	Split events: domainator build_ssn (Python), 1 thread	1.2325581395348837
-GH45	domainator_py	matrix_report	1.0	1.29	1.092	0.198	1.31	320.3828125	measured, median of 3	3200.0	2570368.0	Split events: domainator matrix_report (Python), 1 thread	1.0
-GH45	domainator_rs	build_ssn	10.0	0.19			0.45999999999999996	200.50390625	measured, median of 3	3200.0	2570368.0	Split events: domainatoredux build_ssn (Rust), 10 threads	0.14728682170542634
-GH45	domainator_rs	build_ssn_threads1	1.0	0.31			0.31	196.56640625	measured, median of 3	3200.0	2570368.0	Split events: domainatoredux build_ssn (Rust), 1 thread	0.24031007751937983
-GH45	domainator_rs	matrix_report	10.0	0.18	0.109	0.071	0.45	202.90234375	measured, median of 3	3200.0	2570368.0	Split events: domainatoredux matrix_report (Rust), 10 threads	0.13953488372093023
-GH45	domainator_rs	matrix_report_threads1	1.0	0.32	0.22	0.1	0.31	196.34375	measured, median of 3	3200.0	2570368.0	Split events: domainatoredux matrix_report (Rust), 1 thread	0.24806201550387597
-GH45	closeness_scipy	all	1.0	1333.4168613325987	1332.8568613325988	0.56			extrapolated from 10 thresholds x 3200 sources	3200.0	2570368.0	Closeness: scipy BFS	1033.6564816531773
-GH45	closeness_networkx	all	1.0	41654.136575737604	41653.496575737605	0.64			extrapolated from 10 thresholds x 200 sources	3200.0	2570368.0	Closeness: networkx (Hornung & Terrapon)	32290.028353284964
-GH19	closeness_rs	threads1_full	1.0	76.86	76.30259121899999	0.557408781	76.7	3283.4296875	measured, median of 3	11290.0	23516536.0	Closeness: Rust MS-BFS, 1 thread	18.38755980861244
-GH19	closeness_rs	threads1_incremental	1.0	69.33	68.77890212	0.55109788	69.37	3147.9921875	measured, median of 3	11290.0	23516536.0	Closeness: Rust MS-BFS + reuse, 1 thread	16.586124401913878
-GH19	closeness_rs	threads20_full	20.0	15.44	14.880084708	0.559915292	231.37	3423.2890625	measured, median of 3	11290.0	23516536.0	Closeness: Rust MS-BFS, 20 threads	3.6937799043062203
-GH19	closeness_rs	threads20_incremental	20.0	14.94	14.383280333	0.556719667	221.9	3445.94140625	measured, median of 3	11290.0	23516536.0	Closeness: Rust MS-BFS + reuse, 20 threads	3.5741626794258377
-GH19	domainator_py	build_ssn	1.0	4.42			4.4	1405.21875	measured, median of 3	11290.0	23516536.0	Split events: domainator build_ssn (Python), 1 thread	1.0574162679425838
-GH19	domainator_py	matrix_report	1.0	4.18	3.4479999999999995	0.732	4.16	1360.69921875	measured, median of 3	11290.0	23516536.0	Split events: domainator matrix_report (Python), 1 thread	1.0
-GH19	domainator_rs	build_ssn	10.0	1.49			4.58	1102.34375	measured, median of 3	11290.0	23516536.0	Split events: domainatoredux build_ssn (Rust), 10 threads	0.3564593301435407
-GH19	domainator_rs	build_ssn_threads1	1.0	3.4			3.36	1088.09765625	measured, median of 3	11290.0	23516536.0	Split events: domainatoredux build_ssn (Rust), 1 thread	0.8133971291866029
-GH19	domainator_rs	matrix_report	10.0	1.51	0.909	0.601	4.7	1221.671875	measured, median of 3	11290.0	23516536.0	Split events: domainatoredux matrix_report (Rust), 10 threads	0.36124401913875603
-GH19	domainator_rs	matrix_report_threads1	1.0	3.45	2.2270000000000003	1.223	3.43	1091.23828125	measured, median of 3	11290.0	23516536.0	Split events: domainatoredux matrix_report (Rust), 1 thread	0.8253588516746413
-GH19	closeness_scipy	all	1.0	23370.327396342007	23367.017396342006	3.31			extrapolated from 10 thresholds x 500 sources	11290.0	23516536.0	Closeness: scipy BFS	5590.987415392825
-GH19	closeness_networkx	all	1.0	654237.2074714815	654234.0374714815	3.17			extrapolated from 8 thresholds x 50 sources	11290.0	23516536.0	Closeness: networkx (Hornung & Terrapon)	156516.07834245972
-GH51	closeness_rs	threads1_full	1.0	115.1	114.335845403	0.764154597	114.72	3645.3203125	measured, median of 3	10086.0	33530398.0	Closeness: Rust MS-BFS, 1 thread	20.44404973357016
-GH51	closeness_rs	threads1_incremental	1.0	112.29	111.520769754	0.769230246	112.22	3633.8203125	measured, median of 3	10086.0	33530398.0	Closeness: Rust MS-BFS + reuse, 1 thread	19.9449378330373
-GH51	closeness_rs	threads20_full	20.0	25.78	25.00476614	0.77523386	384.72999999999996	3198.3671875	measured, median of 3	10086.0	33530398.0	Closeness: Rust MS-BFS, 20 threads	4.579040852575488
-GH51	closeness_rs	threads20_incremental	20.0	24.59	23.82981456	0.76018544	361.71	3229.6640625	measured, median of 3	10086.0	33530398.0	Closeness: Rust MS-BFS + reuse, 20 threads	4.367673179396093
-GH51	domainator_py	build_ssn	1.0	6.01			5.99	1909.59765625	measured, median of 3	10086.0	33530398.0	Split events: domainator build_ssn (Python), 1 thread	1.0674955595026643
-GH51	domainator_py	matrix_report	1.0	5.63	4.935	0.695	5.619999999999999	1857.39453125	measured, median of 3	10086.0	33530398.0	Split events: domainator matrix_report (Python), 1 thread	1.0
-GH51	domainator_rs	build_ssn	10.0	2.04			6.86	1592.578125	measured, median of 3	10086.0	33530398.0	Split events: domainatoredux build_ssn (Rust), 10 threads	0.3623445825932505
-GH51	domainator_rs	build_ssn_threads1	1.0	4.75			4.720000000000001	1546.0625	measured, median of 3	10086.0	33530398.0	Split events: domainatoredux build_ssn (Rust), 1 thread	0.8436944937833037
-GH51	domainator_rs	matrix_report	10.0	2.29	1.332	0.958	7.08	1806.1875	measured, median of 3	10086.0	33530398.0	Split events: domainatoredux matrix_report (Rust), 10 threads	0.40674955595026646
-GH51	domainator_rs	matrix_report_threads1	1.0	4.83	3.084	1.746	4.8	1547.05078125	measured, median of 3	10086.0	33530398.0	Split events: domainatoredux matrix_report (Rust), 1 thread	0.8579040852575489
-GH51	closeness_scipy	all	1.0	69375.77286764918	69371.22286764918	4.55			extrapolated from 10 thresholds x 500 sources	10086.0	33530398.0	Closeness: scipy BFS	12322.517383241418
-GH51	closeness_networkx	all	1.0	2459732.7807836337	2459728.0707836337	4.71			extrapolated from 5 thresholds x 50 sources	10086.0	33530398.0	Closeness: networkx (Hornung & Terrapon)	436897.47438430437
+GH55	closeness_rs	threads1_full	1.0	0.39	0.382912691	0.007087309	0.4	363.7890625	measured, median of 3	1052.0	302970.0	Closeness: Rust MS-BFS, 1 thread	0.375
+GH55	closeness_rs	threads1_incremental	1.0	0.32	0.312561994	0.007438006	0.32	306.47265625	measured, median of 3	1052.0	302970.0	Closeness: Rust MS-BFS + reuse, 1 thread	0.3076923076923077
+GH55	closeness_rs	threads20_full	20.0	0.07	0.06267059000000001	0.00732941	0.86	371.7265625	measured, median of 3	1052.0	302970.0	Closeness: Rust MS-BFS, 20 threads	0.06730769230769232
+GH55	closeness_rs	threads20_incremental	20.0	0.1	0.09298489	0.00701511	0.63	315.02734375	measured, median of 3	1052.0	302970.0	Closeness: Rust MS-BFS + reuse, 20 threads	0.09615384615384616
+GH55	domainator_py	build_ssn	1.0	1.2			1.1800000000000002	233.875	measured, median of 3	1052.0	302970.0	Split events: domainator build_ssn (Python), 1 thread	1.1538461538461537
+GH55	domainator_py	matrix_report	1.0	1.04	0.9770000000000001	0.063	1.01	199.140625	measured, median of 3	1052.0	302970.0	Split events: domainator matrix_report (Python), 1 thread	1.0
+GH55	domainator_rs	build_ssn	10.0	0.03			0.05	34.69921875	measured, median of 3	1052.0	302970.0	Split events: domainatoredux build_ssn (Rust), 10 threads	0.028846153846153844
+GH55	domainator_rs	build_ssn_threads1	1.0	0.04			0.03	30.44140625	measured, median of 3	1052.0	302970.0	Split events: domainatoredux build_ssn (Rust), 1 thread	0.038461538461538464
+GH55	domainator_rs	matrix_report	10.0	0.02	0.012	0.008	0.03	32.921875	measured, median of 3	1052.0	302970.0	Split events: domainatoredux matrix_report (Rust), 10 threads	0.019230769230769232
+GH55	domainator_rs	matrix_report_threads1	1.0	0.03	0.020999999999999998	0.009	0.03	30.47265625	measured, median of 3	1052.0	302970.0	Split events: domainatoredux matrix_report (Rust), 1 thread	0.028846153846153844
+GH55	closeness_scipy	all	1.0	140.37614853148816	140.29614853148814	0.08			measured	1052.0	302970.0	Closeness: scipy BFS	134.9770658956617
+GH55	closeness_networkx	all	1.0	2179.916274699657	2179.836274699657	0.08			measured	1052.0	302970.0	Closeness: networkx (Hornung & Terrapon)	2096.0733410573625
+GH68	closeness_rs	threads1_full	1.0	0.98	0.952243277	0.027756723	0.9700000000000001	683.203125	measured, median of 3	1510.0	1137111.0	Closeness: Rust MS-BFS, 1 thread	0.8749999999999999
+GH68	closeness_rs	threads1_incremental	1.0	0.91	0.882359277	0.027640723	0.8999999999999999	583.8515625	measured, median of 3	1510.0	1137111.0	Closeness: Rust MS-BFS + reuse, 1 thread	0.8125
+GH68	closeness_rs	threads20_full	20.0	0.26	0.226535877	0.033464123	2.55	766.953125	measured, median of 3	1510.0	1137111.0	Closeness: Rust MS-BFS, 20 threads	0.23214285714285712
+GH68	closeness_rs	threads20_incremental	20.0	0.23	0.20194468100000001	0.028055319	1.9000000000000001	665.86328125	measured, median of 3	1510.0	1137111.0	Closeness: Rust MS-BFS + reuse, 20 threads	0.20535714285714285
+GH68	domainator_py	build_ssn	1.0	1.2			1.1800000000000002	280.94921875	measured, median of 3	1510.0	1137111.0	Split events: domainator build_ssn (Python), 1 thread	1.0714285714285714
+GH68	domainator_py	matrix_report	1.0	1.12	1.0270000000000001	0.093	1.08	248.93359375	measured, median of 3	1510.0	1137111.0	Split events: domainator matrix_report (Python), 1 thread	1.0
+GH68	domainator_rs	build_ssn	10.0	0.07			0.15	86.7109375	measured, median of 3	1510.0	1137111.0	Split events: domainatoredux build_ssn (Rust), 10 threads	0.0625
+GH68	domainator_rs	build_ssn_threads1	1.0	0.12			0.11	89.05078125	measured, median of 3	1510.0	1137111.0	Split events: domainatoredux build_ssn (Rust), 1 thread	0.10714285714285712
+GH68	domainator_rs	matrix_report	10.0	0.07	0.046000000000000006	0.024	0.16	97.140625	measured, median of 3	1510.0	1137111.0	Split events: domainatoredux matrix_report (Rust), 10 threads	0.0625
+GH68	domainator_rs	matrix_report_threads1	1.0	0.11	0.077	0.033	0.11	89.0625	measured, median of 3	1510.0	1137111.0	Split events: domainatoredux matrix_report (Rust), 1 thread	0.09821428571428571
+GH68	closeness_scipy	all	1.0	409.7190813537594	409.3590813537594	0.36			measured	1510.0	1137111.0	Closeness: scipy BFS	365.82060835157085
+GH68	closeness_networkx	all	1.0	3139.8046106881943	3139.3946106881945	0.41			extrapolated from 10 thresholds x 200 sources	1510.0	1137111.0	Closeness: networkx (Hornung & Terrapon)	2803.3969738287446
+PL26	closeness_rs	threads1_full	1.0	2.26	2.2221190739999996	0.037880926	2.3	1598.0859375	measured, median of 3	1657.0	1371271.0	Closeness: Rust MS-BFS, 1 thread	2.3298969072164946
+PL26	closeness_rs	threads1_incremental	1.0	1.96	1.923466575	0.036533425	1.96	1598.84765625	measured, median of 3	1657.0	1371271.0	Closeness: Rust MS-BFS + reuse, 1 thread	2.020618556701031
+PL26	closeness_rs	threads20_full	20.0	0.51	0.473709977	0.036290023	6.0600000000000005	1761.0625	measured, median of 3	1657.0	1371271.0	Closeness: Rust MS-BFS, 20 threads	0.5257731958762887
+PL26	closeness_rs	threads20_incremental	20.0	0.83	0.7932587759999999	0.036741224	3.87	1735.2890625	measured, median of 3	1657.0	1371271.0	Closeness: Rust MS-BFS + reuse, 20 threads	0.8556701030927835
+PL26	domainator_py	build_ssn	1.0	1.24			1.2300000000000002	292.765625	measured, median of 3	1657.0	1371271.0	Split events: domainator build_ssn (Python), 1 thread	1.2783505154639176
+PL26	domainator_py	matrix_report	1.0	0.97	0.866	0.104	0.95	260.1796875	measured, median of 3	1657.0	1371271.0	Split events: domainator matrix_report (Python), 1 thread	1.0
+PL26	domainator_rs	build_ssn	10.0	0.08			0.19	103.9453125	measured, median of 3	1657.0	1371271.0	Split events: domainatoredux build_ssn (Rust), 10 threads	0.08247422680412371
+PL26	domainator_rs	build_ssn_threads1	1.0	0.15			0.14	104.265625	measured, median of 3	1657.0	1371271.0	Split events: domainatoredux build_ssn (Rust), 1 thread	0.15463917525773196
+PL26	domainator_rs	matrix_report	10.0	0.08	0.048	0.032	0.19	114.17578125	measured, median of 3	1657.0	1371271.0	Split events: domainatoredux matrix_report (Rust), 10 threads	0.08247422680412371
+PL26	domainator_rs	matrix_report_threads1	1.0	0.15	0.105	0.045	0.14	103.890625	measured, median of 3	1657.0	1371271.0	Split events: domainatoredux matrix_report (Rust), 1 thread	0.15463917525773196
+PL26	closeness_scipy	all	1.0	1828.165659081177	1827.7756590811769	0.39			measured	1657.0	1371271.0	Closeness: scipy BFS	1884.7068650321412
+PL26	closeness_networkx	all	1.0	38488.19546600749	38487.77546600749	0.42			extrapolated from 10 thresholds x 1657 sources	1657.0	1371271.0	Closeness: networkx (Hornung & Terrapon)	39678.55202681185
+GH54	closeness_rs	threads1_full	1.0	2.11	2.0784115809999997	0.031588419	2.12	1494.98828125	measured, median of 3	1594.0	1269601.0	Closeness: Rust MS-BFS, 1 thread	2.1530612244897958
+GH54	closeness_rs	threads1_incremental	1.0	2.09	2.0591482809999997	0.030851719	2.07	1494.5234375	measured, median of 3	1594.0	1269601.0	Closeness: Rust MS-BFS + reuse, 1 thread	2.13265306122449
+GH54	closeness_rs	threads20_full	20.0	0.46	0.43157838200000004	0.028421618	5.949999999999999	1648.0859375	measured, median of 3	1594.0	1269601.0	Closeness: Rust MS-BFS, 20 threads	0.46938775510204084
+GH54	closeness_rs	threads20_incremental	20.0	0.48	0.445903079	0.034096921	5.63	1637.5	measured, median of 3	1594.0	1269601.0	Closeness: Rust MS-BFS + reuse, 20 threads	0.4897959183673469
+GH54	domainator_py	build_ssn	1.0	1.24			1.23	287.70703125	measured, median of 3	1594.0	1269601.0	Split events: domainator build_ssn (Python), 1 thread	1.2653061224489797
+GH54	domainator_py	matrix_report	1.0	0.98	0.885	0.095	0.98	255.25	measured, median of 3	1594.0	1269601.0	Split events: domainator matrix_report (Python), 1 thread	1.0
+GH54	domainator_rs	build_ssn	10.0	0.08			0.19	95.62890625	measured, median of 3	1594.0	1269601.0	Split events: domainatoredux build_ssn (Rust), 10 threads	0.0816326530612245
+GH54	domainator_rs	build_ssn_threads1	1.0	0.14			0.14	97.93359375	measured, median of 3	1594.0	1269601.0	Split events: domainatoredux build_ssn (Rust), 1 thread	0.14285714285714288
+GH54	domainator_rs	matrix_report	10.0	0.08	0.051000000000000004	0.029	0.2	105.4453125	measured, median of 3	1594.0	1269601.0	Split events: domainatoredux matrix_report (Rust), 10 threads	0.0816326530612245
+GH54	domainator_rs	matrix_report_threads1	1.0	0.13	0.094	0.036	0.13	97.65234375	measured, median of 3	1594.0	1269601.0	Split events: domainatoredux matrix_report (Rust), 1 thread	0.1326530612244898
+GH54	closeness_scipy	all	1.0	1456.9495459767104	1456.5795459767105	0.37			measured	1594.0	1269601.0	Closeness: scipy BFS	1486.6832101803168
+GH54	closeness_networkx	all	1.0	39049.125642578074	39048.705642578076	0.42			extrapolated from 10 thresholds x 200 sources	1594.0	1269601.0	Closeness: networkx (Hornung & Terrapon)	39846.04657405926
+GH45	closeness_rs	threads1_full	1.0	2.44	2.3738374589999998	0.066162541	2.45	1236.76171875	measured, median of 3	3200.0	2570368.0	Closeness: Rust MS-BFS, 1 thread	1.90625
+GH45	closeness_rs	threads1_incremental	1.0	2.54	2.467000654	0.072999346	2.54	1216.1875	measured, median of 3	3200.0	2570368.0	Closeness: Rust MS-BFS + reuse, 1 thread	1.984375
+GH45	closeness_rs	threads20_full	20.0	0.61	0.541971857	0.068028143	5.87	1336.3515625	measured, median of 3	3200.0	2570368.0	Closeness: Rust MS-BFS, 20 threads	0.4765625
+GH45	closeness_rs	threads20_incremental	20.0	0.58	0.513118758	0.066881242	5.75	1332.30078125	measured, median of 3	3200.0	2570368.0	Closeness: Rust MS-BFS + reuse, 20 threads	0.45312499999999994
+GH45	domainator_py	build_ssn	1.0	1.85			1.8399999999999999	353.3203125	measured, median of 3	3200.0	2570368.0	Split events: domainator build_ssn (Python), 1 thread	1.4453125
+GH45	domainator_py	matrix_report	1.0	1.28	1.087	0.193	1.27	320.51171875	measured, median of 3	3200.0	2570368.0	Split events: domainator matrix_report (Python), 1 thread	1.0
+GH45	domainator_rs	build_ssn	10.0	0.19			0.5	184.30859375	measured, median of 3	3200.0	2570368.0	Split events: domainatoredux build_ssn (Rust), 10 threads	0.1484375
+GH45	domainator_rs	build_ssn_threads1	1.0	0.34			0.32999999999999996	177.84765625	measured, median of 3	3200.0	2570368.0	Split events: domainatoredux build_ssn (Rust), 1 thread	0.265625
+GH45	domainator_rs	matrix_report	10.0	0.19	0.122	0.068	0.51	201.5546875	measured, median of 3	3200.0	2570368.0	Split events: domainatoredux matrix_report (Rust), 10 threads	0.1484375
+GH45	domainator_rs	matrix_report_threads1	1.0	0.34	0.23800000000000004	0.102	0.32999999999999996	177.6015625	measured, median of 3	3200.0	2570368.0	Split events: domainatoredux matrix_report (Rust), 1 thread	0.265625
+GH45	closeness_scipy	all	1.0	1278.5460892673311	1277.9960892673312	0.55			extrapolated from 10 thresholds x 3200 sources	3200.0	2570368.0	Closeness: scipy BFS	998.8641322401024
+GH45	closeness_networkx	all	1.0	40306.98551436929	40306.36551436929	0.62			extrapolated from 10 thresholds x 200 sources	3200.0	2570368.0	Closeness: networkx (Hornung & Terrapon)	31489.832433101008
+GH19	closeness_rs	threads1_full	1.0	72.7	72.140551998	0.559448002	72.5	3283.36328125	measured, median of 3	11290.0	23516536.0	Closeness: Rust MS-BFS, 1 thread	18.785529715762273
+GH19	closeness_rs	threads1_incremental	1.0	66.47	65.906990157	0.563009843	66.47	3148.12890625	measured, median of 3	11290.0	23516536.0	Closeness: Rust MS-BFS + reuse, 1 thread	17.175710594315245
+GH19	closeness_rs	threads20_full	20.0	13.91	13.364785408	0.545214592	212.87	3582.6484375	measured, median of 3	11290.0	23516536.0	Closeness: Rust MS-BFS, 20 threads	3.594315245478036
+GH19	closeness_rs	threads20_incremental	20.0	14.39	13.832881272	0.557118728	218.89	3392.3515625	measured, median of 3	11290.0	23516536.0	Closeness: Rust MS-BFS + reuse, 20 threads	3.7183462532299743
+GH19	domainator_py	build_ssn	1.0	4.18			4.18	1405.19140625	measured, median of 3	11290.0	23516536.0	Split events: domainator build_ssn (Python), 1 thread	1.0801033591731266
+GH19	domainator_py	matrix_report	1.0	3.87	3.152	0.718	3.84	1361.078125	measured, median of 3	11290.0	23516536.0	Split events: domainator matrix_report (Python), 1 thread	1.0
+GH19	domainator_rs	build_ssn	10.0	1.39			4.34	1147.67578125	measured, median of 3	11290.0	23516536.0	Split events: domainatoredux build_ssn (Rust), 10 threads	0.35917312661498707
+GH19	domainator_rs	build_ssn_threads1	1.0	3.28			3.28	1089.515625	measured, median of 3	11290.0	23516536.0	Split events: domainatoredux build_ssn (Rust), 1 thread	0.8475452196382428
+GH19	domainator_rs	matrix_report	10.0	1.39	0.9019999999999999	0.488	4.25	1150.78515625	measured, median of 3	11290.0	23516536.0	Split events: domainatoredux matrix_report (Rust), 10 threads	0.35917312661498707
+GH19	domainator_rs	matrix_report_threads1	1.0	3.3	2.125	1.175	3.25	1093.40625	measured, median of 3	11290.0	23516536.0	Split events: domainatoredux matrix_report (Rust), 1 thread	0.8527131782945736
+GH19	closeness_scipy	all	1.0	22658.097767519448	22655.08776751945	3.01			extrapolated from 10 thresholds x 500 sources	11290.0	23516536.0	Closeness: scipy BFS	5854.805624682028
+GH19	closeness_networkx	all	1.0	667295.398633201	667292.218633201	3.18			extrapolated from 8 thresholds x 50 sources	11290.0	23516536.0	Closeness: networkx (Hornung & Terrapon)	172427.75158480645
+GH51	closeness_rs	threads1_full	1.0	115.31	114.553787246	0.756212754	115.17999999999999	3645.35546875	measured, median of 3	10086.0	33530398.0	Closeness: Rust MS-BFS, 1 thread	23.92323651452282
+GH51	closeness_rs	threads1_incremental	1.0	108.62	107.85727624900001	0.762723751	108.51	3633.90234375	measured, median of 3	10086.0	33530398.0	Closeness: Rust MS-BFS + reuse, 1 thread	22.535269709543567
+GH51	closeness_rs	threads20_full	20.0	22.67	21.900633399	0.769366601	336.55	3190.546875	measured, median of 3	10086.0	33530398.0	Closeness: Rust MS-BFS, 20 threads	4.703319502074689
+GH51	closeness_rs	threads20_incremental	20.0	22.28	21.515685841	0.764314159	331.64	3169.12109375	measured, median of 3	10086.0	33530398.0	Closeness: Rust MS-BFS + reuse, 20 threads	4.622406639004149
+GH51	domainator_py	build_ssn	1.0	5.33			5.340000000000001	1909.79296875	measured, median of 3	10086.0	33530398.0	Split events: domainator build_ssn (Python), 1 thread	1.1058091286307052
+GH51	domainator_py	matrix_report	1.0	4.82	4.158	0.662	4.76	1857.1171875	measured, median of 3	10086.0	33530398.0	Split events: domainator matrix_report (Python), 1 thread	1.0
+GH51	domainator_rs	build_ssn	10.0	1.78			6.04	1584.125	measured, median of 3	10086.0	33530398.0	Split events: domainatoredux build_ssn (Rust), 10 threads	0.3692946058091286
+GH51	domainator_rs	build_ssn_threads1	1.0	4.51			4.4399999999999995	1547.8515625	measured, median of 3	10086.0	33530398.0	Split events: domainatoredux build_ssn (Rust), 1 thread	0.9356846473029045
+GH51	domainator_rs	matrix_report	10.0	1.82	1.1640000000000001	0.656	5.89	1767.15625	measured, median of 3	10086.0	33530398.0	Split events: domainatoredux matrix_report (Rust), 10 threads	0.3775933609958506
+GH51	domainator_rs	matrix_report_threads1	1.0	4.57	2.9850000000000003	1.585	4.54	1549.46875	measured, median of 3	10086.0	33530398.0	Split events: domainatoredux matrix_report (Rust), 1 thread	0.9481327800829875
+GH51	closeness_scipy	all	1.0	66581.82209451777	66577.62209451778	4.2			extrapolated from 10 thresholds x 500 sources	10086.0	33530398.0	Closeness: scipy BFS	13813.656036207007
+GH51	closeness_networkx	all	1.0	2438737.776103805	2438733.686103805	4.09			extrapolated from 5 thresholds x 50 sources	10086.0	33530398.0	Closeness: networkx (Hornung & Terrapon)	505962.19421240763
 GH55	paper_networkx	reported		43200.0					reported in the paper: full sweep, one desktop core				
 GH51	paper_networkx	reported_one_threshold		432000.0					reported in the paper: base-cutoff network alone, server				

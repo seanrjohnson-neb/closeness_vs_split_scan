@@ -138,7 +138,7 @@ def silent_runs(st: pd.DataFrame, col: str, top: int):
     return sorted(runs, key=lambda r: r["dC"])[:top]
 
 
-def analyse(fam: str, net: dict, work: Path, args) -> dict:
+def analyze(fam: str, net: dict, work: Path, args) -> dict:
     sw = pd.read_csv(RESULTS / f"closeness/{fam}.tsv", sep="\t")
     merges, tree, timing = mst_merges(work / f"{fam}.hdf")
     k = args.min_split
@@ -246,8 +246,8 @@ def main(argv=None) -> int:
     nets = args.networks or list(cfg["networks"])
     summary, peaks, silent = [], [], []
     for fam in nets:
-        print(f"analysing {fam}", flush=True)
-        s, pk, si = analyse(fam, cfg["networks"][fam], args.work, args)
+        print(f"analyzing {fam}", flush=True)
+        s, pk, si = analyze(fam, cfg["networks"][fam], args.work, args)
         (RESULTS / "information").mkdir(parents=True, exist_ok=True)
         (RESULTS / f"information/{fam}.json").write_text(
             json.dumps({"summary": s, "peaks": pk.to_dict("records"), "silent": si},

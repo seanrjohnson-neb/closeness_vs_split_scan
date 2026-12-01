@@ -9,8 +9,11 @@ network=A_n10000	split_event_total=45	listed_py=45	listed_rs=45	totals_equal=Tru
 network=A_n14000	split_event_total=41	listed_py=41	listed_rs=41	totals_equal=True	lists_identical=True
 network=A_n20000	split_event_total=42	listed_py=42	listed_rs=42	totals_equal=True	lists_identical=True
 network=A_n2500	split_event_total=56	listed_py=56	listed_rs=56	totals_equal=True	lists_identical=True
+network=A_n28000	split_event_total=41	listed_py=41	listed_rs=41	totals_equal=True	lists_identical=True
+network=A_n40000	split_event_total=39	listed_py=39	listed_rs=39	totals_equal=True	lists_identical=True
 network=A_n5000	split_event_total=47	listed_py=47	listed_rs=47	totals_equal=True	lists_identical=True
 network=B_n10000	split_event_total=213	listed_py=213	listed_rs=213	totals_equal=True	lists_identical=True
+network=B_n160000	split_event_total=7738	listed_py=7738	listed_rs=7738	totals_equal=True	lists_identical=True
 network=B_n20000	split_event_total=428	listed_py=428	listed_rs=428	totals_equal=True	lists_identical=True
 network=B_n40000	split_event_total=1098	listed_py=1098	listed_rs=1098	totals_equal=True	lists_identical=True
 network=B_n5000	split_event_total=121	listed_py=121	listed_rs=121	totals_equal=True	lists_identical=True

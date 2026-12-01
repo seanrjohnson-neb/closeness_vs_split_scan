@@ -7,8 +7,8 @@
 //! (W = 4 is one ymm register).
 //!
 //! Each level picks a direction (Beamer-style):
-//! * push: every frontier node ORs its frontier bits into its neighbours' `next`;
-//! * pull: every node not yet reached by all sources ORs its neighbours' frontier
+//! * push: every frontier node ORs its frontier bits into its neighbors' `next`;
+//! * pull: every node not yet reached by all sources ORs its neighbors' frontier
 //!   bits, stopping as soon as every still-missing source has been found.
 //!
 //! SSNs are dense (GH55: mean degree ~570), so after the first level pull with early

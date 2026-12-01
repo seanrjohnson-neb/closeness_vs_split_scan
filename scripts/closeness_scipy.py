@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Vectorised closeness sweep with scipy BFS, timed.
+"""Vectorized closeness sweep with scipy BFS, timed.
 
 Uses ``common.average_closeness`` (scipy ``shortest_path(unweighted=True)`` in row
 chunks, as in the SSN manuscript's closeness report script), on the same graphs and

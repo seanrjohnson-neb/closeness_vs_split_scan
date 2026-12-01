@@ -28,7 +28,9 @@ def main() -> int:
     ap.add_argument("--domainatoredux", default="domainatoredux")
     a = ap.parse_args()
     hdfs = [a.work / f"{fam}.hdf" for fam in load_config()["networks"]]
-    hdfs += sorted((a.work / "synth").glob("*.hdf"))
+    # not the spanning trees bench_scaling writes beside each network (<name>.mst.hdf)
+    hdfs += sorted(h for h in (a.work / "synth").glob("*.hdf")
+                   if not h.name.endswith((".mst.hdf", ".tmp.hdf")))
     out = a.work / "parity_uncapped"
     out.mkdir(parents=True, exist_ok=True)
     rows = []

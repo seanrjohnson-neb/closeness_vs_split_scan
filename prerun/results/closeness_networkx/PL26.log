@@ -1,12 +1,12 @@
-PL26.hdf: 1657 nodes, 1371271 edges, loaded in 0.45s
-  t=5: 1371271 edges, ok, closeness 0.54s (all sources), avg 0.999502
-  t=24: 1339290 edges, ok, closeness 85.45s (all sources), avg 0.981566
-  t=44: 1330583 edges, ok, closeness 307.72s (all sources), avg 0.953206
-  t=63: 1330547 edges, ok, closeness 306.99s (all sources), avg 0.998403
-  t=83: 1330204 edges, ok, closeness 308.74s (all sources), avg 0.998154
-  t=102: 1324103 edges, ok, closeness 312.36s (all sources), avg 0.994038
-  t=122: 1281720 edges, ok, closeness 294.61s (all sources), avg 0.967308
-  t=141: 1205406 edges, ok, closeness 267.48s (all sources), avg 0.922559
-  t=161: 988125 edges, ok, closeness 192.99s (all sources), avg 0.811549
-  t=180: 802631 edges, ok, closeness 123.56s (all sources), avg 0.724857
+PL26.hdf: 1657 nodes, 1371271 edges, loaded in 0.42s
+  t=5: 1371271 edges, ok, closeness 0.49s (all sources), avg 0.999502
+  t=24: 1339290 edges, ok, closeness 88.65s (all sources), avg 0.981566
+  t=44: 1330583 edges, ok, closeness 293.62s (all sources), avg 0.953206
+  t=63: 1330547 edges, ok, closeness 299.89s (all sources), avg 0.998403
+  t=83: 1330204 edges, ok, closeness 297.82s (all sources), avg 0.998154
+  t=102: 1324103 edges, ok, closeness 296.62s (all sources), avg 0.994038
+  t=122: 1281720 edges, ok, closeness 294.24s (all sources), avg 0.967308
+  t=141: 1205406 edges, ok, closeness 265.73s (all sources), avg 0.922559
+  t=161: 988125 edges, ok, closeness 190.68s (all sources), avg 0.811549
+  t=180: 802631 edges, ok, closeness 123.00s (all sources), avg 0.724857
 wrote results/closeness_networkx/PL26.tsv

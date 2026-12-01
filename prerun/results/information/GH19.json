@@ -6,9 +6,9 @@
     "grid_steps": 170,
     "mst_merges": 11286,
     "domainator_py_inprocess": {
-      "load_and_edge_table_s": 2.9247150340816006,
-      "max_tree_s": 0.12387303193099797,
-      "component_summary_s": 0.04750662704464048
+      "load_and_edge_table_s": 2.7783095750492066,
+      "max_tree_s": 0.12264514400158077,
+      "component_summary_s": 0.04469732497818768
     },
     "split_steps_any": 167,
     "split_steps_ge10": 133,

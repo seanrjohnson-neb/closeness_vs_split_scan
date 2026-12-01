@@ -2,9 +2,9 @@
 """Generate a synthetic SSN as a domainator HDF score matrix.
 
 Model: a fixed hierarchical "sequence space" in 12 dimensions:
-8 families x 5 subfamilies x 4 groups. Each level offsets its centre from its
+8 families x 5 subfamilies x 4 groups. Each level offsets its center from its
 parent's, with spreads of 1.0, 0.45 and 0.2. Points are drawn around their group
-centre with spread 0.1, and the group weights are Dirichlet-distributed. The
+center with spread 0.1, and the group weights are Dirichlet-distributed. The
 hierarchy is fixed by ``--hierarchy-seed``, so networks of different sizes sample
 the *same* family, only more or less densely.
 
@@ -41,12 +41,12 @@ QUANTILES = RESULTS / "scaling/score_quantiles.json"
 
 def hierarchy(seed: int):
     rng = np.random.default_rng(seed)
-    centres = np.zeros((1, DIM))
+    centers = np.zeros((1, DIM))
     for b, s in zip(BRANCH, SPREAD):
-        centres = (np.repeat(centres, b, axis=0)
-                   + rng.normal(0, s, (len(centres) * b, DIM)))
-    weights = rng.dirichlet(np.full(len(centres), 0.7))
-    return centres, weights
+        centers = (np.repeat(centers, b, axis=0)
+                   + rng.normal(0, s, (len(centers) * b, DIM)))
+    weights = rng.dirichlet(np.full(len(centers), 0.7))
+    return centers, weights
 
 
 def score_quantiles(reference_hdf: Path, k: int = 2001) -> np.ndarray:
@@ -104,10 +104,10 @@ def main(argv=None) -> int:
     t0 = time.perf_counter()
     n = args.nodes
     p = args.pair_fraction if args.pair_fraction is not None else args.mean_degree / (n - 1)
-    centres, weights = hierarchy(args.hierarchy_seed)
+    centers, weights = hierarchy(args.hierarchy_seed)
     rng = np.random.default_rng(args.seed)
-    leaf = rng.choice(len(centres), n, p=weights)
-    x = (centres[leaf] + rng.normal(0, LEAF_SPREAD, (n, DIM))).astype(np.float64)
+    leaf = rng.choice(len(centers), n, p=weights)
+    x = (centers[leaf] + rng.normal(0, LEAF_SPREAD, (n, DIM))).astype(np.float64)
     i, j, d = close_pairs(x, p, args.seed)
     # rank by distance: closest pair -> highest score quantile
     order = np.argsort(d, kind="stable")
@@ -115,12 +115,18 @@ def main(argv=None) -> int:
     u[order] = (np.arange(len(d)) + 0.5) / len(d)
     qs = score_quantiles(args.reference)
     score = np.interp(1.0 - u, np.linspace(0, 1, len(qs)), qs)
-    csr = sp.csr_array((np.r_[score, score], (np.r_[i, j], np.r_[j, i])), shape=(n, n))
+    n_edges = len(d)
+    del d, u, order
+    # close_pairs returns i < j only, so this is the upper triangle of a symmetric matrix;
+    # writing it with symmetric=True stores exactly what the full symmetric matrix would,
+    # at half the peak memory (the 240M-edge networks need it)
+    csr = sp.csr_array((score, (i, j)), shape=(n, n))
+    del score, i, j
     labels = [f"s{k}" for k in range(n)]
     args.out.parent.mkdir(parents=True, exist_ok=True)
-    DataMatrix(csr, labels, labels, data_type="score", copy_data=False).write(str(args.out), "hdf")
-    info = dict(nodes=n, edges=int(len(d)), pair_fraction=p, mean_degree=2 * len(d) / n,
-                groups=len(centres), groups_used=int(len(np.unique(leaf))),
+    DataMatrix.write_hdf(csr, str(args.out), labels, labels, data_type="score", symmetric=True)
+    info = dict(nodes=n, edges=int(n_edges), pair_fraction=p, mean_degree=2 * n_edges / n,
+                groups=len(centers), groups_used=int(len(np.unique(leaf))),
                 hierarchy_seed=args.hierarchy_seed, seed=args.seed,
                 reference=str(args.reference), seconds=time.perf_counter() - t0)
     args.out.with_suffix(".json").write_text(json.dumps(info, indent=2) + "\n")

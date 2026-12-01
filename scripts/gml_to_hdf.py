@@ -9,7 +9,7 @@ each decompressed chunk straight into numpy arrays.
 
 Scores are ``-log10(evalue)``. BLAST prints e-values below ~1e-180 as ``0.0``;
 those map to ``--zero-evalue-score`` (default 181, one step above the floor).
-Directed pairs are symmetrised by keeping the max score (min e-value), which is
+Directed pairs are symmetrized by keeping the max score (min e-value), which is
 domainator's ``agg=max`` SSN convention. Self loops are dropped. Every node in
 the GML is kept, including nodes with no edges.
 

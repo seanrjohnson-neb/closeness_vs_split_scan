@@ -4,15 +4,15 @@
 #     apptainer run hornung_benchmark.sif <out-dir> [target ...] [VAR=value ...]
 # which calls this Makefile with OUT=<out-dir> and DATA=<repo>/data/hdf.
 #
-#   make all        everything below, in order (~5 h on a 10-core desktop)
+#   make all        everything below, in order (~9 h on a 10-core desktop)
 #   make smoke      a few-minute end-to-end check on two small networks
 #
 #   make sweeps     exact Rust closeness sweeps of the 7 networks (inputs to the analysis)
 #   make bench      timings: domainator (Python), domainatoredux, Rust closeness (~30 min)
-#   make baselines  scipy and networkx closeness timings (~3 h)
+#   make baselines  scipy and networkx closeness timings (~2.5 h)
 #   make validate   Rust vs scipy vs networkx closeness agreement
 #   make analyze    information-content analysis
-#   make scaling    synthetic size series (~2 h)
+#   make scaling    synthetic size series, spanning-tree file sizes (~5.5 h)
 #   make parity     complete split-event lists, domainator vs domainatoredux, every network
 #   make figures    all figures and summary tables
 #
@@ -132,9 +132,10 @@ analyze: $(R)/information_summary.tsv
 $(R)/information_summary.tsv: $(NETS:%=$(R)/closeness/%.tsv) $(NETS:%=$(WORK)/%.hdf)
 	$(PY) $(S)/analyze_information.py --work $(WORK)
 
-# Synthetic networks are generated into $(WORK)/synth (up to 60M edges each; not kept).
+# Synthetic networks are generated into $(WORK)/synth (up to 240M edges each; not kept).
 scaling: $(R)/scaling/networks.tsv
-$(R)/scaling/networks.tsv: $(WORK)/GH51.hdf $(WORK)/.warm $(OUT)/system.json
+# GH51 is the score reference for the synthetic networks; NETS are measured for file_sizes.tsv
+$(R)/scaling/networks.tsv: $(sort $(WORK)/GH51.hdf $(NETS:%=$(WORK)/%.hdf)) $(WORK)/.warm $(OUT)/system.json
 	mkdir -p $(@D) && set -o pipefail && $(PY) $(S)/bench_scaling.py --work $(WORK)/synth \
 	    --closeness-bin $(CLOSENESS) --domainatoredux $(DUX) \
 	    $(if $(SCALING_NETWORKS),--networks $(SCALING_NETWORKS)) 2>&1 | tee $(OUT)/logs/scaling.log

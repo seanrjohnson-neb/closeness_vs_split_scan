@@ -1,136 +1,222 @@
-{"nodes": 2500, "edges": 937639, "pair_fraction": 0.3, "mean_degree": 750.1112, "groups": 160, "groups_used": 146, "hierarchy_seed": 0, "seed": 1, "reference": "<work>/prerun_work/GH51.hdf", "seconds": 4.543368460959755}
-{"nodes": 10000, "edges": 1248097, "pair_fraction": 0.025002500250025, "mean_degree": 249.6194, "groups": 160, "groups_used": 152, "hierarchy_seed": 0, "seed": 1, "reference": "<work>/prerun_work/GH51.hdf", "seconds": 1.2504254200030118}
-{"nodes": 5000, "edges": 2499071, "pair_fraction": 0.20004000800160032, "mean_degree": 999.6284, "groups": 160, "groups_used": 150, "hierarchy_seed": 0, "seed": 1, "reference": "<work>/prerun_work/GH51.hdf", "seconds": 1.2539147220086306}
-{"nodes": 10000, "edges": 2493686, "pair_fraction": 0.05000500050005, "mean_degree": 498.7372, "groups": 160, "groups_used": 152, "hierarchy_seed": 0, "seed": 1, "reference": "<work>/prerun_work/GH51.hdf", "seconds": 1.6095721590099856}
-{"nodes": 5000, "edges": 3746093, "pair_fraction": 0.3, "mean_degree": 1498.4372, "groups": 160, "groups_used": 150, "hierarchy_seed": 0, "seed": 1, "reference": "<work>/prerun_work/GH51.hdf", "seconds": 1.7410017070360482}
-{"nodes": 10000, "edges": 5002064, "pair_fraction": 0.1000100010001, "mean_degree": 1000.4128, "groups": 160, "groups_used": 152, "hierarchy_seed": 0, "seed": 1, "reference": "<work>/prerun_work/GH51.hdf", "seconds": 2.5402115219039842}
-{"nodes": 20000, "edges": 10030457, "pair_fraction": 0.050002500125006254, "mean_degree": 1003.0457, "groups": 160, "groups_used": 156, "hierarchy_seed": 0, "seed": 1, "reference": "<work>/prerun_work/GH51.hdf", "seconds": 5.457096711033955}
-{"nodes": 10000, "edges": 9999343, "pair_fraction": 0.2000200020002, "mean_degree": 1999.8686, "groups": 160, "groups_used": 152, "hierarchy_seed": 0, "seed": 1, "reference": "<work>/prerun_work/GH51.hdf", "seconds": 4.277975721983239}
-{"nodes": 10000, "edges": 14996392, "pair_fraction": 0.3, "mean_degree": 2999.2784, "groups": 160, "groups_used": 152, "hierarchy_seed": 0, "seed": 1, "reference": "<work>/prerun_work/GH51.hdf", "seconds": 6.305727950995788}
-{"nodes": 40000, "edges": 19975307, "pair_fraction": 0.025000625015625392, "mean_degree": 998.76535, "groups": 160, "groups_used": 158, "hierarchy_seed": 0, "seed": 1, "reference": "<work>/prerun_work/GH51.hdf", "seconds": 14.537269397987984}
-{"nodes": 10000, "edges": 20000353, "pair_fraction": 0.4000400040004, "mean_degree": 4000.0706, "groups": 160, "groups_used": 152, "hierarchy_seed": 0, "seed": 1, "reference": "<work>/prerun_work/GH51.hdf", "seconds": 8.228503774967976}
-{"nodes": 14000, "edges": 29393399, "pair_fraction": 0.3, "mean_degree": 4199.057, "groups": 160, "groups_used": 153, "hierarchy_seed": 0, "seed": 1, "reference": "<work>/prerun_work/GH51.hdf", "seconds": 13.97217568999622}
-{"nodes": 80000, "edges": 40141009, "pair_fraction": 0.01250015625195315, "mean_degree": 1003.525225, "groups": 160, "groups_used": 159, "hierarchy_seed": 0, "seed": 1, "reference": "<work>/prerun_work/GH51.hdf", "seconds": 55.80525503202807}
-{"nodes": 10000, "edges": 39998461, "pair_fraction": 0.8000800080008, "mean_degree": 7999.6922, "groups": 160, "groups_used": 152, "hierarchy_seed": 0, "seed": 1, "reference": "<work>/prerun_work/GH51.hdf", "seconds": 20.17170259600971}
-{"nodes": 20000, "edges": 59971507, "pair_fraction": 0.3, "mean_degree": 5997.1507, "groups": 160, "groups_used": 156, "hierarchy_seed": 0, "seed": 1, "reference": "<work>/prerun_work/GH51.hdf", "seconds": 32.38673065393232}
-A_n2500   closeness_rs   threads20      rep0 wall      0.63s ok
-A_n2500   closeness_rs   threads1       rep0 wall      3.05s ok
-A_n2500   domainator_rs  build_ssn      rep0 wall      0.09s ok
+{"nodes": 2500, "edges": 937639, "pair_fraction": 0.3, "mean_degree": 750.1112, "groups": 160, "groups_used": 146, "hierarchy_seed": 0, "seed": 1, "reference": "<work>/prerun_work/GH51.hdf", "seconds": 4.576663214014843}
+{"nodes": 10000, "edges": 1248097, "pair_fraction": 0.025002500250025, "mean_degree": 249.6194, "groups": 160, "groups_used": 152, "hierarchy_seed": 0, "seed": 1, "reference": "<work>/prerun_work/GH51.hdf", "seconds": 1.072377101983875}
+{"nodes": 5000, "edges": 2499071, "pair_fraction": 0.20004000800160032, "mean_degree": 999.6284, "groups": 160, "groups_used": 150, "hierarchy_seed": 0, "seed": 1, "reference": "<work>/prerun_work/GH51.hdf", "seconds": 1.1345795759698376}
+{"nodes": 10000, "edges": 2493686, "pair_fraction": 0.05000500050005, "mean_degree": 498.7372, "groups": 160, "groups_used": 152, "hierarchy_seed": 0, "seed": 1, "reference": "<work>/prerun_work/GH51.hdf", "seconds": 1.2916296160547063}
+{"nodes": 5000, "edges": 3746093, "pair_fraction": 0.3, "mean_degree": 1498.4372, "groups": 160, "groups_used": 150, "hierarchy_seed": 0, "seed": 1, "reference": "<work>/prerun_work/GH51.hdf", "seconds": 1.3544647990493104}
+{"nodes": 10000, "edges": 5002064, "pair_fraction": 0.1000100010001, "mean_degree": 1000.4128, "groups": 160, "groups_used": 152, "hierarchy_seed": 0, "seed": 1, "reference": "<work>/prerun_work/GH51.hdf", "seconds": 2.013360947021283}
+{"nodes": 20000, "edges": 10030457, "pair_fraction": 0.050002500125006254, "mean_degree": 1003.0457, "groups": 160, "groups_used": 156, "hierarchy_seed": 0, "seed": 1, "reference": "<work>/prerun_work/GH51.hdf", "seconds": 4.215827623032965}
+{"nodes": 10000, "edges": 9999343, "pair_fraction": 0.2000200020002, "mean_degree": 1999.8686, "groups": 160, "groups_used": 152, "hierarchy_seed": 0, "seed": 1, "reference": "<work>/prerun_work/GH51.hdf", "seconds": 3.2102528960676864}
+{"nodes": 10000, "edges": 14996392, "pair_fraction": 0.3, "mean_degree": 2999.2784, "groups": 160, "groups_used": 152, "hierarchy_seed": 0, "seed": 1, "reference": "<work>/prerun_work/GH51.hdf", "seconds": 4.4561857810476795}
+{"nodes": 40000, "edges": 19975307, "pair_fraction": 0.025000625015625392, "mean_degree": 998.76535, "groups": 160, "groups_used": 158, "hierarchy_seed": 0, "seed": 1, "reference": "<work>/prerun_work/GH51.hdf", "seconds": 11.577288041007705}
+{"nodes": 10000, "edges": 20000353, "pair_fraction": 0.4000400040004, "mean_degree": 4000.0706, "groups": 160, "groups_used": 152, "hierarchy_seed": 0, "seed": 1, "reference": "<work>/prerun_work/GH51.hdf", "seconds": 5.7748313379706815}
+{"nodes": 14000, "edges": 29393399, "pair_fraction": 0.3, "mean_degree": 4199.057, "groups": 160, "groups_used": 153, "hierarchy_seed": 0, "seed": 1, "reference": "<work>/prerun_work/GH51.hdf", "seconds": 8.602698510978371}
+{"nodes": 80000, "edges": 40141009, "pair_fraction": 0.01250015625195315, "mean_degree": 1003.525225, "groups": 160, "groups_used": 159, "hierarchy_seed": 0, "seed": 1, "reference": "<work>/prerun_work/GH51.hdf", "seconds": 35.19330231891945}
+{"nodes": 10000, "edges": 39998461, "pair_fraction": 0.8000800080008, "mean_degree": 7999.6922, "groups": 160, "groups_used": 152, "hierarchy_seed": 0, "seed": 1, "reference": "<work>/prerun_work/GH51.hdf", "seconds": 10.987610252923332}
+{"nodes": 20000, "edges": 59971507, "pair_fraction": 0.3, "mean_degree": 5997.1507, "groups": 160, "groups_used": 156, "hierarchy_seed": 0, "seed": 1, "reference": "<work>/prerun_work/GH51.hdf", "seconds": 17.90223636000883}
+{"nodes": 160000, "edges": 80498639, "pair_fraction": 0.006250039062744142, "mean_degree": 1006.2329875, "groups": 160, "groups_used": 159, "hierarchy_seed": 0, "seed": 1, "reference": "<work>/prerun_work/GH51.hdf", "seconds": 121.61305503593758}
+{"nodes": 28000, "edges": 117536958, "pair_fraction": 0.3, "mean_degree": 8395.497, "groups": 160, "groups_used": 156, "hierarchy_seed": 0, "seed": 1, "reference": "<work>/prerun_work/GH51.hdf", "seconds": 36.191800136934035}
+{"nodes": 40000, "edges": 240078198, "pair_fraction": 0.3, "mean_degree": 12003.9099, "groups": 160, "groups_used": 158, "hierarchy_seed": 0, "seed": 1, "reference": "<work>/prerun_work/GH51.hdf", "seconds": 78.75927009701263}
+A_n2500   closeness_rs   threads20      rep0 wall      0.59s ok
+A_n2500   closeness_rs   threads1       rep0 wall      2.89s ok
+A_n2500   domainator_rs  build_ssn      rep0 wall      0.11s ok
 A_n2500   domainator_rs  matrix_report  rep0 wall      0.06s ok
-A_n2500   domainator_rs  build_ssn_threads1 rep0 wall      0.13s ok
-A_n2500   domainator_rs  matrix_report_threads1 rep0 wall      0.11s ok
-A_n2500   domainator_py  matrix_report  rep0 wall      1.08s ok
+A_n2500   domainator_rs  build_ssn_threads1 rep0 wall      0.11s ok
+A_n2500   domainator_rs  matrix_report_threads1 rep0 wall      0.10s ok
+A_n2500   domainator_py  matrix_report  rep0 wall      1.09s ok
+A_n2500   domainator_rs  matrix_report_mst rep0 wall      0.01s ok
+A_n2500   domainator_py  matrix_report_mst rep0 wall      0.97s ok
 A_n2500: split events identical py/rs: True (56)
-C_k250    closeness_rs   threads20      rep0 wall      0.38s ok
-C_k250    closeness_rs   threads1       rep0 wall      2.10s ok
-C_k250    domainator_rs  build_ssn      rep0 wall      0.19s ok
-C_k250    domainator_rs  matrix_report  rep0 wall      0.12s ok
+C_k250    closeness_rs   threads20      rep0 wall      0.36s ok
+C_k250    closeness_rs   threads1       rep0 wall      1.86s ok
+C_k250    domainator_rs  build_ssn      rep0 wall      0.18s ok
+C_k250    domainator_rs  matrix_report  rep0 wall      0.10s ok
 C_k250    domainator_rs  build_ssn_threads1 rep0 wall      0.24s ok
 C_k250    domainator_rs  matrix_report_threads1 rep0 wall      0.18s ok
-C_k250    domainator_py  matrix_report  rep0 wall      1.62s ok
+C_k250    domainator_py  matrix_report  rep0 wall      1.61s ok
+C_k250    domainator_rs  matrix_report_mst rep0 wall      0.03s ok
+C_k250    domainator_py  matrix_report_mst rep0 wall      1.43s ok
 C_k250: split events identical py/rs: True (500)
-B_n5000   closeness_rs   threads20      rep0 wall      3.17s ok
-B_n5000   closeness_rs   threads1       rep0 wall     16.68s ok
-B_n5000   domainator_rs  build_ssn      rep0 wall      0.21s ok
-B_n5000   domainator_rs  matrix_report  rep0 wall      0.17s ok
-B_n5000   domainator_rs  build_ssn_threads1 rep0 wall      0.35s ok
-B_n5000   domainator_rs  matrix_report_threads1 rep0 wall      0.30s ok
-B_n5000   domainator_py  matrix_report  rep0 wall      1.46s ok
+B_n5000   closeness_rs   threads20      rep0 wall      3.22s ok
+B_n5000   closeness_rs   threads1       rep0 wall     16.12s ok
+B_n5000   domainator_rs  build_ssn      rep0 wall      0.19s ok
+B_n5000   domainator_rs  matrix_report  rep0 wall      0.15s ok
+B_n5000   domainator_rs  build_ssn_threads1 rep0 wall      0.33s ok
+B_n5000   domainator_rs  matrix_report_threads1 rep0 wall      0.29s ok
+B_n5000   domainator_py  matrix_report  rep0 wall      1.40s ok
+B_n5000   domainator_rs  matrix_report_mst rep0 wall      0.01s ok
+B_n5000   domainator_py  matrix_report_mst rep0 wall      1.06s ok
 B_n5000: split events identical py/rs: True (121)
-C_k500    closeness_rs   threads20      rep0 wall      1.05s ok
-C_k500    closeness_rs   threads1       rep0 wall      5.24s ok
-C_k500    domainator_rs  build_ssn      rep0 wall      0.25s ok
-C_k500    domainator_rs  matrix_report  rep0 wall      0.19s ok
-C_k500    domainator_rs  build_ssn_threads1 rep0 wall      0.43s ok
-C_k500    domainator_rs  matrix_report_threads1 rep0 wall      0.34s ok
-C_k500    domainator_py  matrix_report  rep0 wall      1.84s ok
+C_k500    closeness_rs   threads20      rep0 wall      1.03s ok
+C_k500    closeness_rs   threads1       rep0 wall      4.70s ok
+C_k500    domainator_rs  build_ssn      rep0 wall      0.24s ok
+C_k500    domainator_rs  matrix_report  rep0 wall      0.17s ok
+C_k500    domainator_rs  build_ssn_threads1 rep0 wall      0.39s ok
+C_k500    domainator_rs  matrix_report_threads1 rep0 wall      0.33s ok
+C_k500    domainator_py  matrix_report  rep0 wall      1.76s ok
+C_k500    domainator_rs  matrix_report_mst rep0 wall      0.03s ok
+C_k500    domainator_py  matrix_report_mst rep0 wall      1.43s ok
 C_k500: split events identical py/rs: True (500)
-A_n5000   closeness_rs   threads20      rep0 wall      4.97s ok
-A_n5000   closeness_rs   threads1       rep0 wall     22.75s ok
-A_n5000   domainator_rs  build_ssn      rep0 wall      0.26s ok
-A_n5000   domainator_rs  matrix_report  rep0 wall      0.24s ok
-A_n5000   domainator_rs  build_ssn_threads1 rep0 wall      0.47s ok
-A_n5000   domainator_rs  matrix_report_threads1 rep0 wall      0.50s ok
-A_n5000   domainator_py  matrix_report  rep0 wall      1.56s ok
+A_n5000   closeness_rs   threads20      rep0 wall      4.54s ok
+A_n5000   closeness_rs   threads1       rep0 wall     20.59s ok
+A_n5000   domainator_rs  build_ssn      rep0 wall      0.25s ok
+A_n5000   domainator_rs  matrix_report  rep0 wall      0.22s ok
+A_n5000   domainator_rs  build_ssn_threads1 rep0 wall      0.48s ok
+A_n5000   domainator_rs  matrix_report_threads1 rep0 wall      0.45s ok
+A_n5000   domainator_py  matrix_report  rep0 wall      1.60s ok
+A_n5000   domainator_rs  matrix_report_mst rep0 wall      0.01s ok
+A_n5000   domainator_py  matrix_report_mst rep0 wall      1.04s ok
 A_n5000: split events identical py/rs: True (47)
-B_n10000  closeness_rs   threads20      rep0 wall     14.41s ok
-B_n10000  closeness_rs   threads1       rep0 wall     71.94s ok
-B_n10000  domainator_rs  build_ssn      rep0 wall      0.42s ok
-B_n10000  domainator_rs  matrix_report  rep0 wall      0.35s ok
-B_n10000  domainator_rs  build_ssn_threads1 rep0 wall      0.76s ok
-B_n10000  domainator_rs  matrix_report_threads1 rep0 wall      0.70s ok
-B_n10000  domainator_py  matrix_report  rep0 wall      2.27s ok
+B_n10000  closeness_rs   threads20      rep0 wall     13.55s ok
+B_n10000  closeness_rs   threads1       rep0 wall     68.69s ok
+B_n10000  domainator_rs  build_ssn      rep0 wall      0.37s ok
+B_n10000  domainator_rs  matrix_report  rep0 wall      0.31s ok
+B_n10000  domainator_rs  build_ssn_threads1 rep0 wall      0.71s ok
+B_n10000  domainator_rs  matrix_report_threads1 rep0 wall      0.68s ok
+B_n10000  domainator_py  matrix_report  rep0 wall      2.29s ok
+B_n10000  domainator_rs  matrix_report_mst rep0 wall      0.02s ok
+B_n10000  domainator_py  matrix_report_mst rep0 wall      1.37s ok
 B_n10000: split events identical py/rs: True (213)
-B_n20000  closeness_rs   threads20      rep0 wall     12.88s ok
-B_n20000  closeness_rs   threads1       rep0 wall     68.17s ok
-B_n20000  domainator_rs  build_ssn      rep0 wall      0.82s ok
-B_n20000  domainator_rs  matrix_report  rep0 wall      0.76s ok
-B_n20000  domainator_rs  build_ssn_threads1 rep0 wall      1.59s ok
-B_n20000  domainator_rs  matrix_report_threads1 rep0 wall      1.46s ok
-B_n20000  domainator_py  matrix_report  rep0 wall      4.13s ok
+B_n20000  closeness_rs   threads20      rep0 wall     12.28s ok
+B_n20000  closeness_rs   threads1       rep0 wall     66.21s ok
+B_n20000  domainator_rs  build_ssn      rep0 wall      0.76s ok
+B_n20000  domainator_rs  matrix_report  rep0 wall      0.66s ok
+B_n20000  domainator_rs  build_ssn_threads1 rep0 wall      1.62s ok
+B_n20000  domainator_rs  matrix_report_threads1 rep0 wall      1.42s ok
+B_n20000  domainator_py  matrix_report  rep0 wall      4.01s ok
+B_n20000  domainator_rs  matrix_report_mst rep0 wall      0.04s ok
+B_n20000  domainator_py  matrix_report_mst rep0 wall      2.07s ok
 B_n20000: split events identical py/rs: True (428)
-C_k2000   closeness_rs   threads20      rep0 wall     31.18s ok
-C_k2000   closeness_rs   threads1       rep0 wall    190.15s ok
-C_k2000   domainator_rs  build_ssn      rep0 wall      0.71s ok
-C_k2000   domainator_rs  matrix_report  rep0 wall      0.66s ok
-C_k2000   domainator_rs  build_ssn_threads1 rep0 wall      1.50s ok
-C_k2000   domainator_rs  matrix_report_threads1 rep0 wall      1.45s ok
-C_k2000   domainator_py  matrix_report  rep0 wall      3.46s ok
+C_k2000   closeness_rs   threads20      rep0 wall     30.54s ok
+C_k2000   closeness_rs   threads1       rep0 wall    175.99s ok
+C_k2000   domainator_rs  build_ssn      rep0 wall      0.65s ok
+C_k2000   domainator_rs  matrix_report  rep0 wall      0.60s ok
+C_k2000   domainator_rs  build_ssn_threads1 rep0 wall      1.33s ok
+C_k2000   domainator_rs  matrix_report_threads1 rep0 wall      1.35s ok
+C_k2000   domainator_py  matrix_report  rep0 wall      3.33s ok
+C_k2000   domainator_rs  matrix_report_mst rep0 wall      0.02s ok
+C_k2000   domainator_py  matrix_report_mst rep0 wall      1.42s ok
 C_k2000: split events identical py/rs: True (114)
-A_n10000  closeness_rs   threads20      rep0 wall     47.59s ok
-A_n10000  closeness_rs   threads1       rep0 wall    238.33s ok
-A_n10000  domainator_rs  build_ssn      rep0 wall      0.99s ok
-A_n10000  domainator_rs  matrix_report  rep0 wall      0.97s ok
-A_n10000  domainator_rs  build_ssn_threads1 rep0 wall      2.17s ok
-A_n10000  domainator_rs  matrix_report_threads1 rep0 wall      2.14s ok
-A_n10000  domainator_py  matrix_report  rep0 wall      4.84s ok
+A_n10000  closeness_rs   threads20      rep0 wall     45.76s ok
+A_n10000  closeness_rs   threads1       rep0 wall    225.45s ok
+A_n10000  domainator_rs  build_ssn      rep0 wall      0.91s ok
+A_n10000  domainator_rs  matrix_report  rep0 wall      0.92s ok
+A_n10000  domainator_rs  build_ssn_threads1 rep0 wall      2.01s ok
+A_n10000  domainator_rs  matrix_report_threads1 rep0 wall      2.07s ok
+A_n10000  domainator_py  matrix_report  rep0 wall      4.50s ok
+A_n10000  domainator_rs  matrix_report_mst rep0 wall      0.02s ok
+A_n10000  domainator_py  matrix_report_mst rep0 wall      1.44s ok
 A_n10000: split events identical py/rs: True (45)
-B_n40000  closeness_rs   threads20      rep0 wall     11.67s ok
-B_n40000  closeness_rs   threads1       rep0 wall     50.07s ok
-B_n40000  domainator_rs  build_ssn      rep0 wall      1.76s ok
-B_n40000  domainator_rs  matrix_report  rep0 wall      1.48s ok
-B_n40000  domainator_rs  build_ssn_threads1 rep0 wall      3.43s ok
-B_n40000  domainator_rs  matrix_report_threads1 rep0 wall      3.19s ok
-B_n40000  domainator_py  matrix_report  rep0 wall      8.42s ok
+B_n40000  closeness_rs   threads20      rep0 wall     10.82s ok
+B_n40000  closeness_rs   threads1       rep0 wall     47.64s ok
+B_n40000  domainator_rs  build_ssn      rep0 wall      1.65s ok
+B_n40000  domainator_rs  matrix_report  rep0 wall      1.43s ok
+B_n40000  domainator_rs  build_ssn_threads1 rep0 wall      3.24s ok
+B_n40000  domainator_rs  matrix_report_threads1 rep0 wall      3.06s ok
+B_n40000  domainator_py  matrix_report  rep0 wall      7.82s ok
+B_n40000  domainator_rs  matrix_report_mst rep0 wall      0.08s ok
+B_n40000  domainator_py  matrix_report_mst rep0 wall      3.34s ok
 B_n40000: split events identical py/rs: True (500)
-C_k4000   closeness_rs   threads20      rep0 wall     59.09s ok
-C_k4000   closeness_rs   threads1       rep0 wall    304.45s ok
-C_k4000   domainator_rs  build_ssn      rep0 wall      1.24s ok
-C_k4000   domainator_rs  matrix_report  rep0 wall      1.26s ok
-C_k4000   domainator_rs  build_ssn_threads1 rep0 wall      2.80s ok
-C_k4000   domainator_rs  matrix_report_threads1 rep0 wall      2.85s ok
-C_k4000   domainator_py  matrix_report  rep0 wall      6.02s ok
+C_k4000   closeness_rs   threads20      rep0 wall     56.32s ok
+C_k4000   closeness_rs   threads1       rep0 wall    294.69s ok
+C_k4000   domainator_rs  build_ssn      rep0 wall      1.16s ok
+C_k4000   domainator_rs  matrix_report  rep0 wall      1.19s ok
+C_k4000   domainator_rs  build_ssn_threads1 rep0 wall      2.58s ok
+C_k4000   domainator_rs  matrix_report_threads1 rep0 wall      2.76s ok
+C_k4000   domainator_py  matrix_report  rep0 wall      5.81s ok
+C_k4000   domainator_rs  matrix_report_mst rep0 wall      0.02s ok
+C_k4000   domainator_py  matrix_report_mst rep0 wall      1.38s ok
 C_k4000: split events identical py/rs: True (33)
-A_n14000  closeness_rs   threads20      rep0 wall    146.66s ok
-A_n14000  closeness_rs   threads1       rep0 wall    873.73s ok
-A_n14000  domainator_rs  build_ssn      rep0 wall      1.99s ok
-A_n14000  domainator_rs  matrix_report  rep0 wall      1.94s ok
-A_n14000  domainator_rs  build_ssn_threads1 rep0 wall      4.27s ok
-A_n14000  domainator_rs  matrix_report_threads1 rep0 wall      4.46s ok
-A_n14000  domainator_py  matrix_report  rep0 wall     10.56s ok
+A_n14000  closeness_rs   threads20      rep0 wall    136.77s ok
+A_n14000  closeness_rs   threads1       rep0 wall    840.32s ok
+A_n14000  domainator_rs  build_ssn      rep0 wall      1.63s ok
+A_n14000  domainator_rs  matrix_report  rep0 wall      1.64s ok
+A_n14000  domainator_rs  build_ssn_threads1 rep0 wall      3.97s ok
+A_n14000  domainator_rs  matrix_report_threads1 rep0 wall      4.17s ok
+A_n14000  domainator_py  matrix_report  rep0 wall      8.55s ok
+A_n14000  domainator_rs  matrix_report_mst rep0 wall      0.02s ok
+A_n14000  domainator_py  matrix_report_mst rep0 wall      1.66s ok
 A_n14000: split events identical py/rs: True (41)
-B_n80000  closeness_rs   threads20      rep0 wall     35.74s ok
-B_n80000  closeness_rs   threads1       rep0 wall    184.73s ok
-B_n80000  domainator_rs  build_ssn      rep0 wall      3.72s ok
-B_n80000  domainator_rs  matrix_report  rep0 wall      3.12s ok
-B_n80000  domainator_rs  build_ssn_threads1 rep0 wall      7.04s ok
-B_n80000  domainator_rs  matrix_report_threads1 rep0 wall      6.63s ok
-B_n80000  domainator_py  matrix_report  rep0 wall     19.33s ok
+B_n80000  closeness_rs   threads20      rep0 wall     34.41s ok
+B_n80000  closeness_rs   threads1       rep0 wall    175.81s ok
+B_n80000  domainator_rs  build_ssn      rep0 wall      3.20s ok
+B_n80000  domainator_rs  matrix_report  rep0 wall      2.76s ok
+B_n80000  domainator_rs  build_ssn_threads1 rep0 wall      6.88s ok
+B_n80000  domainator_rs  matrix_report_threads1 rep0 wall      6.38s ok
+B_n80000  domainator_py  matrix_report  rep0 wall     16.20s ok
+B_n80000  domainator_rs  matrix_report_mst rep0 wall      0.15s ok
+B_n80000  domainator_py  matrix_report_mst rep0 wall      6.17s ok
 B_n80000: split events identical py/rs: True (500)
-C_k8000   closeness_rs   threads20      rep0 wall     80.48s ok
-C_k8000   closeness_rs   threads1       rep0 wall    387.08s ok
-C_k8000   domainator_rs  build_ssn      rep0 wall      2.40s ok
-C_k8000   domainator_rs  matrix_report  rep0 wall      2.62s ok
-C_k8000   domainator_rs  build_ssn_threads1 rep0 wall      5.44s ok
-C_k8000   domainator_rs  matrix_report_threads1 rep0 wall      5.66s ok
-C_k8000   domainator_py  matrix_report  rep0 wall     11.25s ok
+C_k8000   closeness_rs   threads20      rep0 wall     77.29s ok
+C_k8000   closeness_rs   threads1       rep0 wall    386.91s ok
+C_k8000   domainator_rs  build_ssn      rep0 wall      2.09s ok
+C_k8000   domainator_rs  matrix_report  rep0 wall      2.16s ok
+C_k8000   domainator_rs  build_ssn_threads1 rep0 wall      5.19s ok
+C_k8000   domainator_rs  matrix_report_threads1 rep0 wall      5.38s ok
+C_k8000   domainator_py  matrix_report  rep0 wall     11.10s ok
+C_k8000   domainator_rs  matrix_report_mst rep0 wall      0.02s ok
+C_k8000   domainator_py  matrix_report_mst rep0 wall      1.38s ok
 C_k8000: split events identical py/rs: True (7)
-A_n20000  closeness_rs   threads20      rep0 wall    471.05s ok
-A_n20000  closeness_rs   threads1       rep0 wall   2919.33s ok
-A_n20000  domainator_rs  build_ssn      rep0 wall      3.80s ok
-A_n20000  domainator_rs  matrix_report  rep0 wall      3.76s ok
-A_n20000  domainator_rs  build_ssn_threads1 rep0 wall      8.74s ok
-A_n20000  domainator_rs  matrix_report_threads1 rep0 wall      8.86s ok
-A_n20000  domainator_py  matrix_report  rep0 wall     17.28s ok
+A_n20000  closeness_rs   threads20      rep0 wall    461.10s ok
+A_n20000  closeness_rs   threads1       rep0 wall   2792.47s ok
+A_n20000  domainator_rs  build_ssn      rep0 wall      3.16s ok
+A_n20000  domainator_rs  matrix_report  rep0 wall      3.35s ok
+A_n20000  domainator_rs  build_ssn_threads1 rep0 wall      7.88s ok
+A_n20000  domainator_rs  matrix_report_threads1 rep0 wall      8.47s ok
+A_n20000  domainator_py  matrix_report  rep0 wall     17.42s ok
+A_n20000  domainator_rs  matrix_report_mst rep0 wall      0.03s ok
+A_n20000  domainator_py  matrix_report_mst rep0 wall      2.21s ok
 A_n20000: split events identical py/rs: True (42)
-wrote <repo>/prerun/results/scaling/timing_runs.tsv and <repo>/prerun/results/scaling/networks.tsv
+B_n160000 closeness_rs   threads20      rep0 wall    157.47s ok
+B_n160000 closeness_rs   threads1       rep0 wall    788.17s ok
+B_n160000 domainator_rs  build_ssn      rep0 wall      6.69s ok
+B_n160000 domainator_rs  matrix_report  rep0 wall      5.89s ok
+B_n160000 domainator_rs  build_ssn_threads1 rep0 wall     14.28s ok
+B_n160000 domainator_rs  matrix_report_threads1 rep0 wall     13.41s ok
+B_n160000 domainator_py  matrix_report  rep0 wall     33.55s ok
+B_n160000 domainator_rs  matrix_report_mst rep0 wall      0.29s ok
+B_n160000 domainator_py  matrix_report_mst rep0 wall     11.89s ok
+B_n160000: split events identical py/rs: True (500)
+A_n28000  closeness_rs   threads20      rep0 wall   1437.07s ok
+A_n28000  domainator_rs  build_ssn      rep0 wall      6.16s ok
+A_n28000  domainator_rs  matrix_report  rep0 wall      6.76s ok
+A_n28000  domainator_rs  build_ssn_threads1 rep0 wall     17.73s ok
+A_n28000  domainator_rs  matrix_report_threads1 rep0 wall     17.41s ok
+A_n28000  domainator_py  matrix_report  rep0 wall     33.67s ok
+A_n28000  domainator_rs  matrix_report_mst rep0 wall      0.04s ok
+A_n28000  domainator_py  matrix_report_mst rep0 wall      2.70s ok
+A_n28000: split events identical py/rs: True (41)
+A_n40000  closeness_rs   threads20      rep0 wall  10324.69s ok
+A_n40000  domainator_rs  build_ssn      rep0 wall     15.73s ok
+A_n40000  domainator_rs  matrix_report  rep0 wall     14.49s ok
+A_n40000  domainator_rs  build_ssn_threads1 rep0 wall     39.02s ok
+A_n40000  domainator_rs  matrix_report_threads1 rep0 wall     39.76s ok
+A_n40000  domainator_py  matrix_report  rep0 wall     83.27s ok
+A_n40000  domainator_rs  matrix_report_mst rep0 wall      0.06s ok
+A_n40000  domainator_py  matrix_report_mst rep0 wall      3.64s ok
+A_n40000: split events identical py/rs: True (39)
+A_n2500   full      11.4 MB   spanning tree   0.15 MB   split events identical: True
+C_k250    full      15.4 MB   spanning tree   0.57 MB   split events identical: True
+B_n5000   full      30.2 MB   spanning tree   0.29 MB   split events identical: True
+C_k500    full      30.4 MB   spanning tree   0.57 MB   split events identical: True
+A_n5000   full      45.2 MB   spanning tree   0.29 MB   split events identical: True
+B_n10000  full      60.5 MB   spanning tree   0.57 MB   split events identical: True
+B_n20000  full     121.3 MB   spanning tree   1.13 MB   split events identical: True
+C_k2000   full     120.5 MB   spanning tree   0.57 MB   split events identical: True
+A_n10000  full     180.4 MB   spanning tree   0.57 MB   split events identical: True
+B_n40000  full     241.5 MB   spanning tree   2.25 MB   split events identical: True
+C_k4000   full     240.5 MB   spanning tree   0.57 MB   split events identical: True
+A_n14000  full     353.3 MB   spanning tree   0.80 MB   split events identical: True
+B_n80000  full     485.2 MB   spanning tree   4.49 MB   split events identical: True
+C_k8000   full     480.5 MB   spanning tree   0.57 MB   split events identical: True
+A_n20000  full     720.6 MB   spanning tree   1.13 MB   split events identical: True
+B_n160000 full     973.1 MB   spanning tree   8.97 MB   split events identical: True
+A_n28000  full    1411.7 MB   spanning tree   1.58 MB   split events identical: True
+A_n40000  full    2882.7 MB   spanning tree   2.25 MB   split events identical: True
+GH55      full       3.7 MB   spanning tree   0.09 MB   split events identical: True
+GH68      full      13.7 MB   spanning tree   0.12 MB   split events identical: True
+PL26      full      16.6 MB   spanning tree   0.13 MB   split events identical: True
+GH54      full      15.3 MB   spanning tree   0.13 MB   split events identical: True
+GH45      full      31.0 MB   spanning tree   0.24 MB   split events identical: True
+GH19      full     282.9 MB   spanning tree   0.82 MB   split events identical: True
+GH51      full     403.0 MB   spanning tree   0.74 MB   split events identical: True
+wrote <repo>/prerun/results/scaling/timing_runs.tsv, <repo>/prerun/results/scaling/networks.tsv and <repo>/prerun/results/scaling/file_sizes.tsv

@@ -7,7 +7,9 @@ figures/timing_combined  every method on one axis, closeness in the upper half o
                          network's row and split events in the lower half;
 figures/timing_ratios    closeness time ÷ split-event time per network, the real-network
                          counterpart of the bottom row of figures/scaling (matrix_report
-                         for every split-event tool).
+                         for every split-event tool);
+figures/memory_combined  timing_combined with peak RSS on the x axis instead of wall time
+                         (only the methods timed under /usr/bin/time have a peak RSS).
 
 Times are end-to-end wall time, matrix load included. Symbols follow plot_comparison.TOOLS, shared with the other figures:
 color = method (blue closeness, aqua split events), marker = implementation,
@@ -39,6 +41,9 @@ from plot_comparison import DASHED, TOOLS, T, blend, style, tool_style
 TICKS = [(0.01, "10 ms"), (0.1, "0.1 s"), (1, "1 s"), (10, "10 s"), (60, "1 min"),
          (600, "10 min"), (3600, "1 h"), (86400, "1 day"),
          (2592000, "30 days")]
+MEM_TICKS = [(10, "10 MB"), (100, "100 MB"), (1024, "1 GB"), (10240, "10 GB"),
+             (102400, "100 GB"), (1048576, "1 TB")]
+PAPER_GH51_RAM_MB = 120 * 1024   # Hornung & Terrapon: >120 GB for GH51's 1e-10 network alone
 
 
 def main() -> int:
@@ -112,14 +117,14 @@ def main() -> int:
         if title:
             ax.set_title(title, fontsize=10, color=T["ink"], loc="left")
 
-    def points(ax, series, offsets):
+    def points(ax, series, offsets, col="seconds_total"):
         for (name, s, tool, threads1), off in zip(series, offsets):
             for fam in nets:
-                if fam not in s.index:
+                if fam not in s.index or not np.isfinite(s.loc[fam, col]):
                     continue
                 r = s.loc[fam]
                 extrap = str(r.basis).startswith("extrapolated")
-                ax.plot([r.seconds_total], [y[fam] + off], zorder=4,
+                ax.plot([r[col]], [y[fam] + off], zorder=4,
                         **{**tool_style(tool, threads1, extrap), "linestyle": "none"})
 
     def paper_marks(ax, below=False):
@@ -148,11 +153,11 @@ def main() -> int:
             leg.get_title().set_color(T["ink"])
         return leg
 
-    def axes_finish(axes):
-        axes[0].set_xlim(lo, hi)
+    def axes_finish(axes, xlim=None, xticks=None):
+        axes[0].set_xlim(*(xlim or (lo, hi)))
         for ax in axes:
-            ax.set_xticks([v for v, _ in ticks])
-            ax.set_xticklabels([l for _, l in ticks], fontsize=8)
+            ax.set_xticks([v for v, _ in xticks or ticks])
+            ax.set_xticklabels([l for _, l in xticks or ticks], fontsize=8)
             ax.minorticks_off()
         axes[0].set_yticks(range(len(nets)))
         axes[0].set_yticklabels([f"{f}  ({edges[f]/1e6:.1f}M edges)" for f in nets],
@@ -205,6 +210,45 @@ def main() -> int:
              color=T["secondary"], va="top", linespacing=1.5)
     fig.subplots_adjust(left=0.17, right=0.975, top=0.824, bottom=0.253)
     save(fig, "timing_combined")
+
+    # 2b. the same layout with peak RSS instead of wall time. networkx and scipy run without
+    #     /usr/bin/time, so they have no peak RSS and are left out.
+    has_rss = lambda series: [t for t in series if t[1].max_rss_mb.notna().any()]
+    mleft, mright = has_rss(left), has_rss(right)
+    mlo = df.max_rss_mb.min() / 2
+    mhi = max(df.max_rss_mb.max(), PAPER_GH51_RAM_MB if "GH51" in y else 0) * 3
+    mticks = [(v, l) for v, l in MEM_TICKS if mlo <= v <= mhi]
+    fig, ax = plt.subplots(figsize=(10.0, 6.0))
+    fig.patch.set_facecolor(T["page"])
+    setup(ax)
+    for yy in np.arange(len(nets) - 1) + 0.5:
+        ax.axhline(yy, color=T["grid"], linewidth=0.8, zorder=0)
+    points(ax, mleft, np.linspace(0.36, 0.06, len(mleft)), col="max_rss_mb")
+    points(ax, mright, np.linspace(-0.06, -0.36, len(mright)), col="max_rss_mb")
+    mextra = []
+    if "GH51" in y:
+        ax.plot([PAPER_GH51_RAM_MB], [y["GH51"]], linestyle="none", marker="x", markersize=7,
+                color=T["muted"], markeredgewidth=1.6, zorder=3)
+        ax.annotate("paper: >120 GB, 1e-10 network alone", xy=(PAPER_GH51_RAM_MB, y["GH51"]),
+                    xytext=(5, -7), textcoords="offset points", ha="right", va="top",
+                    fontsize=7.5, color=T["muted"])
+        mextra = extra[-1:]
+    axes_finish([ax], (mlo, mhi), mticks)
+    legend(ax, handles(mleft) + mextra, (0, -0.075), 1, "Closeness sweep, every integer threshold")
+    ax.add_artist(ax.get_legend())
+    legend(ax, handles(mright), (0.5, -0.075), 1, "Split-event scan, all thresholds at once")
+    missing = [n.split(",")[0] for n, *_ in left + right if (n, *_) not in mleft + mright]
+    msub = (f"Peak resident set size (max RSS from /usr/bin/time), matrix load included.  "
+            f"{hw['cpu']}, {hw['logical_cpus']} logical CPUs, {hw['mem_gb']:.0f} GB.\n"
+            f"Color = method; shape = implementation; hollow = 1 thread.\n"
+            f"Closeness sweep: {thr_note}."
+            + (f"\nNot shown: {' and '.join(missing)}, which run without memory measurement."
+               if missing else ""))
+    fig.text(0.01, 0.984, "Peak memory: closeness sweep vs. domainator split-event scan",
+             fontsize=13, fontweight="bold", color=T["ink"], va="top")
+    fig.text(0.01, 0.941, msub, fontsize=8.5, color=T["secondary"], va="top", linespacing=1.5)
+    fig.subplots_adjust(left=0.17, right=0.975, top=0.80, bottom=0.205)
+    save(fig, "memory_combined")
 
     # 3. closeness ÷ split-event time per network, like the bottom row of figures/scaling
     def ratio_style(denominator, threads1):

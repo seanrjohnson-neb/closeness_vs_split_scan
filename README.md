@@ -180,7 +180,7 @@ Inside each output folder (`prerun/` is one):
 | `results/validation.tsv`, `extrapolation_check.tsv` | closeness agreement between implementations; check of the baseline extrapolation |
 | `results/split_event_parity.tsv` | complete split-event lists, domainator vs. domainatoredux |
 | `results/scaling/` | synthetic series: `networks.tsv` (network properties, split-event counts, parity), `timing_runs.tsv`, `summary.tsv`, `exponents.tsv`; `file_sizes.tsv` (full vs spanning-tree HDF size and split-event parity, synthetic and real networks) |
-| `figures/` | `timing` (closeness and split events in two panels), `timing_combined` (all methods on one axis; both show measured times only, and `plot_timing.py --extrapolated` adds the extrapolated baselines), `timing_ratios` (closeness ÷ split-event time per real network, all split-event tools on `matrix_report`), `scaling`, `file_sizes` (panel D of `scaling`, on its own), `information_summary`, and `<FAM>.comparison` per network (PNG + SVG) |
+| `figures/` | `timing` (closeness and split events in two panels), `timing_combined` (all methods on one axis; both show measured times only, and `plot_timing.py --extrapolated` adds the extrapolated baselines), `timing_ratios` (closeness ÷ split-event time per real network, all split-event tools on `matrix_report`), `memory_combined` (`timing_combined` with peak RSS on the x axis; networkx and scipy are not shown because they run without memory measurement), `scaling`, `file_sizes` (panel D of `scaling`, on its own), `information_summary`, and `<FAM>.comparison` per network (PNG + SVG) |
 | `logs/` | `make.log` with every command run, plus the timing, scaling and parity logs |
 
 ## Input data
